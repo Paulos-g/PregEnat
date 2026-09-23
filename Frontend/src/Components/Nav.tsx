@@ -1,0 +1,106 @@
+import { useState } from "react";
+import {
+  FaBars,
+  FaHome,
+  FaRegClock,
+  FaRegFile,
+  FaRegHeart,
+  FaRegQuestionCircle,
+  FaRegUser,
+  FaTimes,
+} from "react-icons/fa";
+import PregEnat from "../assets/PregEnatLogo.png";
+
+const navItems = [
+  { label: "Home", icon: FaHome },
+  { label: "Pregnancy", icon: FaRegHeart },
+  { label: "Nutrition", icon: FaRegClock },
+  { label: "Baby Care", icon: FaRegUser },
+  { label: "Resource", icon: FaRegFile },
+  { label: "About", icon: FaRegQuestionCircle },
+];
+
+function Nav() {
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+
+  return (
+    <header className="fixed inset-x-0 top-0 z-50 py-0.5">
+      <nav
+        className="relative mx-auto flex min-h-[90px] w-[calc(100%-2px)] max-w-[1848px] items-center border border-white/45 bg-[#fff7fc]/[.58] px-6 py-2 shadow-[0_8px_28px_rgb(148_70_111_/_12%)] backdrop-blur-[18px] min-[1051px]:px-[8vw]"
+        aria-label="Main navigation"
+      >
+        <a
+          className="flex min-w-[210px] items-center gap-2.5 text-[#d21e67] min-[1051px]:min-w-[245px]"
+          href="#home"
+          aria-label="PregEnat home"
+        >
+          <span
+            className="grid size-11 place-items-center text-[2rem] text-[#f7a5c8] min-[1051px]:size-[58px] min-[1051px]:text-[2.5rem]"
+            aria-hidden="true"
+          >
+            <div className="">
+              <img src={PregEnat} alt="PregEnat logo" />
+            </div>
+          </span>
+          <span>
+            <strong className="block font-serif text-[1.35rem] leading-none min-[1051px]:text-[1.7rem]">
+              <span className="text-pink-400">Preg</span>
+              <span className="text-blue-400">Enat</span>
+            </strong>
+            <small className="mt-1 block text-[0.58rem] font-bold uppercase tracking-[0.08em] text-[#f05a9b] min-[1051px]:text-[0.72rem]">
+              Your journey begins
+            </small>
+          </span>
+        </a>
+
+        <button
+          className={`ml-auto hidden border-0 bg-transparent p-2 text-2xl text-[#d21e67] transition-transform duration-200 max-[760px]:block ${isMenuOpen ? "rotate-90 scale-[.88]" : ""}`}
+          type="button"
+          aria-expanded={isMenuOpen}
+          aria-controls="primary-menu"
+          aria-label={
+            isMenuOpen ? "Close navigation menu" : "Open navigation menu"
+          }
+          onClick={() => setIsMenuOpen((open) => !open)}
+        >
+          {isMenuOpen ? <FaTimes /> : <FaBars />}
+        </button>
+
+        <div
+          className={`absolute left-3 right-3 top-[calc(100%+8px)] grid origin-top gap-[18px] overflow-hidden rounded-[18px] border border-white/55 bg-[#fff7fc]/[.78] px-[18px] shadow-[0_16px_30px_rgb(148_70_111_/_16%)] backdrop-blur-xl transition-[opacity,transform,visibility,padding] duration-200 min-[761px]:static min-[761px]:flex min-[761px]:flex-1 min-[761px]:items-center min-[761px]:justify-between min-[761px]:gap-6 min-[761px]:overflow-visible min-[761px]:rounded-none min-[761px]:border-0 min-[761px]:bg-transparent min-[761px]:p-0 min-[761px]:shadow-none min-[761px]:backdrop-blur-0 ${isMenuOpen ? "visible translate-y-0 scale-100 py-[18px] opacity-100" : "invisible -translate-y-2.5 scale-[.96] py-0 opacity-0 min-[761px]:visible min-[761px]:translate-y-0 min-[761px]:scale-100 min-[761px]:opacity-100"}`}
+          id="primary-menu"
+        >
+          <div className="flex flex-col items-stretch gap-0.5 min-[761px]:flex-1 min-[761px]:flex-row min-[761px]:items-center min-[761px]:justify-center min-[761px]:gap-[clamp(18px,2.4vw,42px)] min-[1051px]:gap-[clamp(18px,2.4vw,42px)]">
+            {navItems.map(({ label, icon: Icon }) => (
+              <a
+                className="inline-flex items-center gap-2.5 px-2 py-2.5 text-pink-400! transition duration-200 hover:-translate-y-0.5 hover:text-pink-600 focus-visible:-translate-y-0.5 min-[761px]:py-2 min-[761px]:[&>span]:hidden min-[1051px]:gap-[9px] min-[1051px]:[&>span]:inline"
+                href={`#${label.toLowerCase().replace(" ", "-")}`}
+                key={label}
+                onClick={() => setIsMenuOpen(false)}
+              >
+                <Icon className="text-pink-400" aria-hidden="true" />
+                <span>{label}</span>
+              </a>
+            ))}
+          </div>
+          <div className="grid grid-cols-2 gap-2.5 min-[761px]:flex min-[761px]:gap-3.5">
+            <a
+              className="rounded-full border-2  bg-blue-400! px-3.5 py-2.5 text-center font-bold whitespace-nowrap text-white! transition hover:-translate-y-0.5 focus-visible:-translate-y-0.5 min-[761px]:px-[26px]"
+              href="#sign-in"
+            >
+              Sign In
+            </a>
+            <a
+              className="rounded-full border-2 border-[#ec559b] bg-[#ec559b] px-3.5 py-2.5 text-center font-bold whitespace-nowrap text-white transition hover:-translate-y-0.5 focus-visible:-translate-y-0.5 min-[761px]:px-[26px]"
+              href="#register"
+            >
+              Register
+            </a>
+          </div>
+        </div>
+      </nav>
+    </header>
+  );
+}
+
+export default Nav;
