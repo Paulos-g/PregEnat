@@ -2,6 +2,7 @@ import Nav from "../Components/Nav";
 import HeadText from "../Components/HeadText";
 import DateCalc from "../Components/DateCalc";
 import PregnancyTips from "../Components/PregnancyTips";
+import Reminder from "../Components/Reminder";
 import Footer from "../Components/Footer";
 
 function Pregnancy() {
@@ -16,6 +17,7 @@ function Pregnancy() {
         />
         <DateCalc />
         <PregnancyTips />
+        <Reminder />
       </main>
       <Footer />
     </div>

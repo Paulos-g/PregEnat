@@ -1,5 +1,3 @@
-function Reminder() {
-  return <></>;
-}
+import Reminder from "./Reminder";
 
 export default Reminder;
