@@ -4,7 +4,7 @@ import DateCalc from "../Components/DateCalc";
 import PregnancyTips from "../Components/PregnancyTips";
 import Reminder from "../Components/Reminder";
 import Accordion from "../Components/Accordion";
-
+import Emergency from "../Components/Emergency";
 import Footer from "../Components/Footer";
 
 function Pregnancy() {
@@ -25,20 +25,8 @@ function Pregnancy() {
         <DateCalc />
         <PregnancyTips />
         <Reminder />
-        <HeadText
-          sText="Got Questions?"
-          head="Frequently Asked Questions
-"
-          description="Answers to the questions every expectant mother asks."
-        />
         <Accordion />
-
-        <HeadText
-          sText="STAY SAFE"
-          head="Emergency Contacts
-"
-          description="Save these numbers now. In an emergency, every second counts. Always seek professional medical advice when in doubt."
-        />
+        <Emergency />
       </main>
       <Footer />
     </div>
