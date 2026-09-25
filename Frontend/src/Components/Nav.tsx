@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import {
   FaBars,
   FaHome,
@@ -12,12 +13,12 @@ import {
 import PregEnat from "../assets/PregEnatLogo.png";
 
 const navItems = [
-  { label: "Home", icon: FaHome },
-  { label: "Pregnancy", icon: FaRegHeart },
-  { label: "Nutrition", icon: FaRegClock },
-  { label: "Baby Care", icon: FaRegUser },
-  { label: "Resource", icon: FaRegFile },
-  { label: "About", icon: FaRegQuestionCircle },
+  { label: "Home", icon: FaHome, path: "/" },
+  { label: "Pregnancy", icon: FaRegHeart, path: "/pregnancy" },
+  { label: "Nutrition", icon: FaRegClock, path: "/#nutrition" },
+  { label: "Baby Care", icon: FaRegUser, path: "/#baby-care" },
+  { label: "Resource", icon: FaRegFile, path: "/#resource" },
+  { label: "About", icon: FaRegQuestionCircle, path: "/#about" },
 ];
 
 function Nav() {
@@ -29,9 +30,9 @@ function Nav() {
         className="relative mx-auto flex min-h-[90px] w-[calc(100%-2px)] max-w-[1848px] items-center border border-white/45 bg-[#fff7fc]/[.58] px-6 py-2 shadow-[0_8px_28px_rgb(148_70_111_/_12%)] backdrop-blur-[18px] min-[1051px]:px-[8vw]"
         aria-label="Main navigation"
       >
-        <a
+        <Link
           className="flex min-w-[210px] items-center gap-2.5 text-[#d21e67] min-[1051px]:min-w-[245px]"
-          href="#home"
+          to="/"
           aria-label="PregEnat home"
         >
           <span
@@ -51,7 +52,7 @@ function Nav() {
               Your journey begins
             </small>
           </span>
-        </a>
+        </Link>
 
         <button
           className={`ml-auto hidden border-0 bg-transparent p-2 text-2xl text-[#d21e67] transition-transform duration-200 max-[760px]:block ${isMenuOpen ? "rotate-90 scale-[.88]" : ""}`}
@@ -71,16 +72,16 @@ function Nav() {
           id="primary-menu"
         >
           <div className="flex flex-col items-stretch gap-0.5 min-[761px]:flex-1 min-[761px]:flex-row min-[761px]:items-center min-[761px]:justify-center min-[761px]:gap-[clamp(18px,2.4vw,42px)] min-[1051px]:gap-[clamp(18px,2.4vw,42px)]">
-            {navItems.map(({ label, icon: Icon }) => (
-              <a
+            {navItems.map(({ label, icon: Icon, path }) => (
+              <Link
                 className="inline-flex items-center gap-2.5 px-2 py-2.5 text-pink-400! transition duration-200 hover:-translate-y-0.5 hover:text-pink-600 focus-visible:-translate-y-0.5 min-[761px]:py-2 min-[761px]:[&>span]:hidden min-[1051px]:gap-[9px] min-[1051px]:[&>span]:inline"
-                href={`#${label.toLowerCase().replace(" ", "-")}`}
+                to={path}
                 key={label}
                 onClick={() => setIsMenuOpen(false)}
               >
                 <Icon className="text-pink-400" aria-hidden="true" />
                 <span>{label}</span>
-              </a>
+              </Link>
             ))}
           </div>
           <div className="grid grid-cols-2 gap-2.5 min-[761px]:flex min-[761px]:gap-3.5">

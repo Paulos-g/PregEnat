@@ -17,6 +17,9 @@
     }
   }
 }
+@theme {
+  --font-playfair: "Playfair Display", serif;
+}
 
 html,
 body {
