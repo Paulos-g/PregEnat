@@ -4,7 +4,7 @@ import Header from "./Header";
 
 function Cta() {
   return (
-    <section className="relative overflow-hidden bg-[radial-gradient(circle_at_12%_30%,rgb(255_225_240/70%),transparent_38%),radial-gradient(circle_at_88%_24%,rgb(207_239_255/72%),transparent_42%),linear-gradient(135deg,rgb(255_247_251),rgb(243_248_255)_55%,rgb(255_255_255))] px-6 pb-32 pt-28 min-[900px]:px-10 min-[1100px]:pb-36 min-[1100px]:pt-32">
+    <section className="relative overflow-hidden bg-[radial-gradient(circle_at_12%_30%,rgb(255_225_240/70%),transparent_38%),radial-gradient(circle_at_88%_24%,rgb(207_239_255/72%),transparent_42%),linear-gradient(135deg,rgb(255_247_251),rgb(243_248_255)_55%,rgb(255_255_255))] px-6 pb-24 pt-28 min-[900px]:px-10 min-[1100px]:pb-28 min-[1100px]:pt-32">
       <div className="relative z-1 mx-auto grid w-full max-w-375 items-center gap-14 min-[900px]:grid-cols-[0.95fr_1.05fr]">
         <div>
           <Header
@@ -61,10 +61,6 @@ function Cta() {
           </div>
         </div>
       </div>
-      <div
-        aria-hidden="true"
-        className="absolute -bottom-20 left-[-10%] h-32 w-[120%] rounded-[50%_50%_0_0/65%_65%_0_0] bg-[#180914]"
-      />
     </section>
   );
 }

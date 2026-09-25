@@ -25,8 +25,14 @@ const companyLinks = ["About Us", "Our Team", "Blog", "Contact Us"];
 
 function Footer() {
   return (
-    <footer className="relative bg-[linear-gradient(110deg,#180b1a,#0d1425)] px-6 pb-6 pt-28 text-slate-400 min-[900px]:px-10">
-      <div className="mx-auto grid w-full max-w-[1540px] gap-12 min-[700px]:grid-cols-2 min-[1100px]:grid-cols-[1.3fr_1fr_1fr_1fr]">
+    <footer className="relative mt-20 bg-[linear-gradient(110deg,#180b1a,#0d1425)] px-6 pb-6 pt-24 text-slate-400 min-[900px]:px-10">
+      {/* Global Top Curved Arch Overlay */}
+      <div
+        aria-hidden="true"
+        className="absolute -top-16 left-[-10%] h-24 sm:h-28 md:h-32 w-[120%] rounded-[50%_50%_0_0/65%_65%_0_0] bg-[#180b1a] pointer-events-none"
+      />
+
+      <div className="relative z-10 mx-auto grid w-full max-w-[1540px] gap-12 min-[700px]:grid-cols-2 min-[1100px]:grid-cols-[1.3fr_1fr_1fr_1fr]">
         <div>
           <a
             className="flex items-center gap-3"
@@ -63,7 +69,7 @@ function Footer() {
         <FooterColumn title="Health & Care" links={careLinks} />
         <FooterColumn title="Company" links={companyLinks} />
       </div>
-      <div className="mx-auto mt-14 flex w-full max-w-[1540px] flex-col gap-5 border-t border-slate-700/70 pt-6 text-sm min-[800px]:flex-row min-[800px]:items-center min-[800px]:justify-between">
+      <div className="relative z-10 mx-auto mt-14 flex w-full max-w-[1540px] flex-col gap-5 border-t border-slate-700/70 pt-6 text-sm min-[800px]:flex-row min-[800px]:items-center min-[800px]:justify-between">
         <p>
           © 2026 PregEnat. All rights reserved. Made with{" "}
           <span className="text-pink-400">♥</span> for mothers everywhere.
