@@ -1,6 +1,7 @@
 import Nav from "../Components/Nav";
 import Footer from "../Components/Footer";
 import NutritionIntroSection from "../Components/Nutrition-intro-section";
+import NutritionCardSection from "../Components/Nutrition-card";
 
 function Nutrition() {
   return (
@@ -8,6 +9,7 @@ function Nutrition() {
       <Nav />
       <main className="pt-[90px]">
         <NutritionIntroSection />
+        <NutritionCardSection />
       </main>
       <Footer />
     </div>
