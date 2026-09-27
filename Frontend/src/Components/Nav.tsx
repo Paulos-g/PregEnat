@@ -15,7 +15,7 @@ import PregEnat from "../assets/PregEnatLogo.png";
 const navItems = [
   { label: "Home", icon: FaHome, path: "/" },
   { label: "Pregnancy", icon: FaRegHeart, path: "/pregnancy" },
-  { label: "Nutrition", icon: FaRegClock, path: "/#nutrition" },
+  { label: "Nutrition", icon: FaRegClock, path: "/nutrition" },
   { label: "Baby Care", icon: FaRegUser, path: "/#baby-care" },
   { label: "Resource", icon: FaRegFile, path: "/#resource" },
   { label: "About", icon: FaRegQuestionCircle, path: "/#about" },
