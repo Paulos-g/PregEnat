@@ -88,15 +88,6 @@ const NutritionCardSection: React.FC = () => {
           ))}
         </div>
       </div>
-
-      {/* Floating Scroll to Top Button */}
-      <button
-        onClick={scrollToTop}
-        aria-label="Scroll to top"
-        className="fixed bottom-8 right-8 z-40 p-4 bg-[#ec559b] hover:bg-[#d83f85] text-white rounded-full shadow-lg transition-all duration-300 hover:scale-110 focus:outline-none focus:ring-4 focus:ring-pink-200"
-      >
-        <FaArrowUp className="w-5 h-5" />
-      </button>
     </section>
   );
 };

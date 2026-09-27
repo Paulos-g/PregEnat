@@ -4,7 +4,6 @@ function Supplements() {
   return (
     <section className="relative overflow-hidden bg-gradient-to-r from-[#fdf0f5] via-[#faebf3] to-[#f7e6f0] py-16 lg:py-24 px-6 sm:px-10 lg:px-16">
       <div className="mx-auto max-w-7xl grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
-        
         {/* Left Column: Heading */}
         <div className="lg:col-span-4">
           <div className="inline-flex items-center rounded-full bg-[#fce7f3] border border-pink-200/80 px-4 py-1.5 mb-6 shadow-xs">
@@ -19,7 +18,9 @@ function Supplements() {
           </h2>
 
           <p className="text-[#8c5777] text-sm sm:text-base leading-relaxed max-w-md">
-            A good prenatal vitamin covers most bases, but some mothers need additional supplementation based on blood tests and individual needs.
+            A good prenatal vitamin covers most bases, but some mothers need
+            additional supplementation based on blood tests and individual
+            needs.
           </p>
         </div>
 
@@ -46,7 +47,6 @@ function Supplements() {
             ))}
           </div>
         </div>
-
       </div>
     </section>
   );
