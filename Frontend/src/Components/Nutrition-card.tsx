@@ -1,15 +1,17 @@
-import React from "react";
 import { FaArrowUp } from "react-icons/fa";
-import { nutrientCardsData, type NutrientCardData } from "../Data/NutritionData";
+import {
+  nutrientCardsData,
+  type NutrientCardData,
+} from "../Data/NutritionData";
 
-export const NutritionCardItem: React.FC<NutrientCardData> = ({
+export function NutritionCardItem({
   title,
   subtitle,
   dosage,
   emojiIcon,
   sources,
   theme,
-}) => {
+}: NutrientCardData) {
   return (
     <div
       className={`relative flex flex-col justify-between p-6 sm:p-7 rounded-3xl border ${theme.cardBg} ${theme.cardBorder} shadow-xs hover:shadow-md transition-all duration-300 hover:-translate-y-1`}
@@ -31,7 +33,9 @@ export const NutritionCardItem: React.FC<NutrientCardData> = ({
         <h3 className="font-serif text-2xl sm:text-3xl font-semibold text-[#3b1227] tracking-tight mb-1">
           {title}
         </h3>
-        <p className={`text-xs sm:text-sm font-medium ${theme.subtitleColor} mb-6`}>
+        <p
+          className={`text-xs sm:text-sm font-medium ${theme.subtitleColor} mb-6`}
+        >
           {subtitle}
         </p>
       </div>
@@ -54,9 +58,9 @@ export const NutritionCardItem: React.FC<NutrientCardData> = ({
       </div>
     </div>
   );
-};
+}
 
-const NutritionCardSection: React.FC = () => {
+function NutritionCardSection() {
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
@@ -77,7 +81,8 @@ const NutritionCardSection: React.FC = () => {
           </h2>
 
           <p className="text-[#8c5777] text-base sm:text-lg leading-relaxed">
-            During pregnancy, your nutritional needs increase significantly. Here are the most critical nutrients and exactly where to find them.
+            During pregnancy, your nutritional needs increase significantly.
+            Here are the most critical nutrients and exactly where to find them.
           </p>
         </div>
 
@@ -90,6 +95,6 @@ const NutritionCardSection: React.FC = () => {
       </div>
     </section>
   );
-};
+}
 
 export default NutritionCardSection;
