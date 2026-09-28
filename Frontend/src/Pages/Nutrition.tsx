@@ -7,6 +7,8 @@ import AvoidingFoods from "../Components/Avoiding-foods";
 import CarouselCard from "../Components/Carousel-card";
 import Supplements from "../Components/Supplements";
 import Head from "../Components/HeadText";
+import { babySupplementData } from "../Data/BabySupplementData";
+import BabySupplement from "../Components/Baby-supplement";
 
 function Nutrition() {
   return (
@@ -40,6 +42,13 @@ function Nutrition() {
           description="Babies need specific vitamins and supplements that aren't always present in sufficient amounts from food alone. Always consult your paediatrician before starting any supplement.
 "
         />
+        <section className="mx-auto w-full max-w-7xl px-6 pb-24 min-[1100px]:px-10">
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3 lg:gap-8">
+            {babySupplementData.map((supplement) => (
+              <BabySupplement key={supplement.title} {...supplement} />
+            ))}
+          </div>
+        </section>
       </main>
       <Footer />
     </div>
