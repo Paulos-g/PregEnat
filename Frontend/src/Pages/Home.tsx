@@ -5,7 +5,9 @@ import Card from "../Components/Card";
 import { cardFeaturesData } from "../Data/CardDescription";
 import Cta from "../Components/Cta";
 import Footer from "../Components/Footer";
-
+import { useEffect } from "react";
+import AOS from "aos";
+import "aos/dist/aos.css";
 const cardColors = [
   "border-pink-200 bg-pink-50 text-pink-600",
   "border-sky-200 bg-sky-50 text-sky-600",
@@ -14,6 +16,12 @@ const cardColors = [
 ];
 
 function Home() {
+  useEffect(() => {
+    AOS.init({
+      duration: 1200,
+      once: true,
+    });
+  }, []);
   return (
     <>
       <main
@@ -21,20 +29,29 @@ function Home() {
         id="home"
       >
         <Nav />
-        <HeroDescription />
+        <div data-aos="fade-up">
+          <HeroDescription />
+        </div>
       </main>
-      <Title
-        sText="Everything you need"
-        Btext="Care that grows with you"
-        description="PregEnat walks beside you from the first week of pregnancy through your baby's first birthday - and every tender moment in between."
-      />
+      <div data-aos="fade-up">
+        <Title
+          sText="Everything you need"
+          Btext="Care that grows with you"
+          description="PregEnat walks beside you from the first week of pregnancy through your baby's first birthday - and every tender moment in between."
+        />
+      </div>
+
       <section className="mx-auto grid w-full max-w-[1540px] grid-cols-1 gap-6 px-6 pb-24 min-[760px]:grid-cols-2 min-[1200px]:grid-cols-4">
         {cardFeaturesData.map((card, index) => (
-          <Card {...card} colorClass={cardColors[index]} key={card.title} />
+          <div key={card.title} data-aos="fade-up" data-aos-delay={index * 150}>
+            <Card {...card} colorClass={cardColors[index]} />
+          </div>
         ))}
       </section>
       <Cta />
-      <Footer />
+      <div data-aos="fade-up">
+        <Footer />
+      </div>
     </>
   );
 }
