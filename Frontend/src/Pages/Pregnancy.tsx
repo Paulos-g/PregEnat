@@ -12,11 +12,14 @@ function Pregnancy() {
     <div className="min-h-screen bg-white">
       <Nav />
       <main className="pt-[90px] pb-16">
+        {" "}
+        <br /> <br />
         <HeadText
           sText="PREGNANCY JOURNEY"
           head="Your Pregnancy Guide & Tracker"
           description="Calculate your due date, discover trimester nutrition, and access essential care information — all in one place."
-        />
+        />{" "}
+        <br /> <br />
         <HeadText
           sText="Plan Ahead"
           head="Due Date Calculator"

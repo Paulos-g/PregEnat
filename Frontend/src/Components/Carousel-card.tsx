@@ -1,10 +1,13 @@
 import { useState } from "react";
 import { FaCheckCircle, FaTimesCircle, FaTag } from "react-icons/fa";
 import Babyeat from "../assets/babyeat.avif";
-import { nutritionStages, type NutritionStageData } from "../Data/NutritionCardData";
+import {
+  nutritionStages,
+  type NutritionStageData,
+} from "../Data/NutritionCardData";
 
 function CarouselCard() {
-  const [activeId, setActiveId] = useState<string>(nutritionStages[0].id);
+  const [activeId, setActiveId] = useState(nutritionStages[0].id);
 
   const activeStage = nutritionStages.find(
     (stage) => stage.id === activeId,
@@ -94,14 +97,20 @@ function CarouselCard() {
           {/* Right Column: Supplements, Tips & Image */}
           <div className="flex flex-col gap-6">
             {/* Supplements Box */}
-            <div className={`rounded-2xl border p-6 ${activeStage.theme.bgGradient} bg-opacity-30 border-opacity-50`}>
-              <div className={`mb-4 flex items-center gap-2 text-sm font-bold uppercase tracking-widest ${activeStage.theme.iconText}`}>
+            <div
+              className={`rounded-2xl border p-6 ${activeStage.theme.bgGradient} bg-opacity-30 border-opacity-50`}
+            >
+              <div
+                className={`mb-4 flex items-center gap-2 text-sm font-bold uppercase tracking-widest ${activeStage.theme.iconText}`}
+              >
                 <FaTag /> Supplements
               </div>
               <ul className="grid gap-3">
                 {activeStage.supplements.map((supp) => (
                   <li key={supp.id} className="flex items-start gap-3">
-                    <FaCheckCircle className={`mt-0.5 shrink-0 ${activeStage.theme.iconText}`} />
+                    <FaCheckCircle
+                      className={`mt-0.5 shrink-0 ${activeStage.theme.iconText}`}
+                    />
                     <span className="text-sm text-[#8c5777]">{supp.text}</span>
                   </li>
                 ))}
