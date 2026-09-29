@@ -46,11 +46,14 @@ function Accordion() {
 
   return (
     <section className="mx-auto my-16 w-full max-w-5xl px-4 sm:px-6">
-      <HeadText
-        sText="COMMON QUESTIONS"
-        head="Frequently Asked Questions"
-        description="Find clear answers to common questions about pregnancy care, symptoms, and health."
-      />
+      <div data-aos="fade-up">
+        {" "}
+        <HeadText
+          sText="COMMON QUESTIONS"
+          head="Frequently Asked Questions"
+          description="Find clear answers to common questions about pregnancy care, symptoms, and health."
+        />
+      </div>
 
       <div className="mt-10 space-y-4">
         {faqData.map((item, index) => {
@@ -58,6 +61,8 @@ function Accordion() {
           return (
             <div
               key={item.id}
+              data-aos="fade-up"
+              data-aos-delay={index * 100}
               onClick={() => toggleAccordion(index)}
               className={`rounded-2xl border p-5 sm:p-6 shadow-xs transition-all duration-300 cursor-pointer ${
                 isOpen

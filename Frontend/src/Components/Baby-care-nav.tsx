@@ -10,7 +10,6 @@ interface BabyCareNavProps {
   onSelect: (id: string) => void;
 }
 
-// ─── Component ────────────────────────────────────────────────────────────────
 function BabyCareNav({ items, activeId, onSelect }: BabyCareNavProps) {
   return (
     <nav

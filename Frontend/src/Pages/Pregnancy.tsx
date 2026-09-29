@@ -49,7 +49,9 @@ function Pregnancy() {
         <Accordion />
         <Emergency />
       </main>
-      <Footer />
+      <div data-aos="fade-up">
+        <Footer />
+      </div>
     </div>
   );
 }
