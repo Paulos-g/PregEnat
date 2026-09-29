@@ -5,16 +5,22 @@ import { FaAppleAlt } from "react-icons/fa";
 function PregnancyTips() {
   return (
     <section className="w-full py-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-      <HeadText
-        sText="NOURISH YOUR JOURNEY"
-        head="Nutrition by Trimester"
-        description="Your body's needs change each trimester. Here's what to eat and why it matters for you and your baby."
-      />
+      <div data-aos="fade-up" data-aos-delay="400">
+        {" "}
+        <HeadText
+          sText="NOURISH YOUR JOURNEY"
+          head="Nutrition by Trimester"
+          description="Your body's needs change each trimester. Here's what to eat and why it matters for you and your baby."
+        />
+      </div>
 
       <div className="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 items-stretch">
-        {trimesterTipsData.map((card) => (
+        {trimesterTipsData.map((card, idx) => (
           <div
             key={card.id}
+            data-aos="fade-up"
+            data-aos-delay={idx * 200}
+            data-aos-duration="800"
             className={`group relative flex flex-col justify-between rounded-3xl p-6 sm:p-8 border ${card.theme.cardBg} ${card.theme.cardBorder} ${card.theme.hoverBorder} ${card.theme.hoverShadow} transition-all duration-300 ease-out hover:-translate-y-2.5 hover:scale-[1.01] cursor-pointer`}
           >
             <div>
