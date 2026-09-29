@@ -5,6 +5,7 @@ import Home from "./Pages/Home.tsx";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import Pregnancy from "./Pages/Pregnancy.tsx";
 import Nutrition from "./Pages/Nutrition.tsx";
+import BabyCare from "./Pages/Baby-care.tsx";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
@@ -13,6 +14,7 @@ createRoot(document.getElementById("root")!).render(
         <Route path="/" element={<Home />} />
         <Route path="/pregnancy" element={<Pregnancy />} />
         <Route path="/nutrition" element={<Nutrition />} />
+        <Route path="/baby-care" element={<BabyCare />} />
       </Routes>
     </BrowserRouter>
   </StrictMode>,

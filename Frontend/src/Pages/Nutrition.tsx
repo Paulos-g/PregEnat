@@ -18,7 +18,6 @@ function Nutrition() {
         <NutritionIntroSection />
         <NutritionCardSection />
         <PregnancyFoods />
-        <CarouselCard />
         <AvoidingFoods />
         <Supplements /> <br /> <br />
         <Head
