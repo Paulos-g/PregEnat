@@ -8,6 +8,7 @@ import Nutrition from "./Pages/Nutrition.tsx";
 import BabyCare from "./Pages/Baby-care.tsx";
 import Resource from "./Pages/Resources.tsx";
 import SignIn from "./Pages/Sign-in.tsx";
+import Register from "./Pages/Register.tsx";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
@@ -19,6 +20,7 @@ createRoot(document.getElementById("root")!).render(
         <Route path="/baby-care" element={<BabyCare />} />
         <Route path="/resource" element={<Resource />} />
         <Route path="/login" element={<SignIn />} />
+        <Route path="/register" element={<Register />} />
       </Routes>
     </BrowserRouter>
   </StrictMode>,
