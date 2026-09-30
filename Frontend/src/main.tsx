@@ -7,6 +7,7 @@ import Pregnancy from "./Pages/Pregnancy.tsx";
 import Nutrition from "./Pages/Nutrition.tsx";
 import BabyCare from "./Pages/Baby-care.tsx";
 import Resource from "./Pages/Resources.tsx";
+import SignIn from "./Pages/Sign-in.tsx";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
@@ -17,6 +18,7 @@ createRoot(document.getElementById("root")!).render(
         <Route path="/nutrition" element={<Nutrition />} />
         <Route path="/baby-care" element={<BabyCare />} />
         <Route path="/resource" element={<Resource />} />
+        <Route path="/login" element={<SignIn />} />
       </Routes>
     </BrowserRouter>
   </StrictMode>,
