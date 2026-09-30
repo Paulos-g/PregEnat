@@ -1,5 +1,7 @@
 import Nav from "../Components/Nav";
 import ResourceIntroSection from "../Components/Resource-intro-section";
+import EmergencyPhoneCard from "../Components/Emergency-phone-card";
+import WhatToDo from "../Components/What-to-do";
 import { useEffect } from "react";
 import AOS from "aos";
 import "aos/dist/aos.css";
@@ -18,6 +20,8 @@ function Resource() {
         <Nav />
       </div>
       <ResourceIntroSection />
+      <EmergencyPhoneCard />
+      <WhatToDo />
     </>
   );
 }
