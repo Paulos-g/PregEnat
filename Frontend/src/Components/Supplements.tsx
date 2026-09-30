@@ -5,7 +5,7 @@ function Supplements() {
     <section className="relative overflow-hidden bg-gradient-to-r from-[#fdf0f5] via-[#faebf3] to-[#f7e6f0] py-16 lg:py-24 px-6 sm:px-10 lg:px-16">
       <div className="mx-auto max-w-7xl grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
         {/* Left Column: Heading */}
-        <div className="lg:col-span-4">
+        <div data-aos="fade-right" className="lg:col-span-4">
           <div className="inline-flex items-center rounded-full bg-[#fce7f3] border border-pink-200/80 px-4 py-1.5 mb-6 shadow-xs">
             <span className="text-xs font-extrabold tracking-widest text-[#be185d] uppercase">
               FOR MOTHERS
@@ -27,10 +27,12 @@ function Supplements() {
         {/* Right Column: 6 Supplement Cards Grid (3 cols x 2 rows) - STATIC NO HOVER ANIMATIONS */}
         <div className="lg:col-span-8">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {supplementsData.map((item) => (
+            {supplementsData.map((item, idx) => (
               <div
                 key={item.id}
                 className="bg-white/90 backdrop-blur-xs rounded-2xl p-4 sm:p-5 border border-white/80 shadow-2xs flex items-center gap-3.5"
+                data-aos="fade-upt"
+                data-aos-delay={idx * 100}
               >
                 <div className="text-3xl p-2 bg-[#faf5f8] rounded-xl flex items-center justify-center min-w-[48px] min-h-[48px]">
                   {item.emoji}

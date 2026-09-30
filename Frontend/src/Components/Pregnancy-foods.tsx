@@ -4,9 +4,12 @@ function PregnancyFoods() {
   return (
     <section className="relative overflow-hidden bg-gradient-to-br from-[#fcf0f7] via-[#f7eaf7] to-[#e8f4fc] py-16 lg:py-24 px-6 sm:px-10 lg:px-16">
       <div className="mx-auto max-w-7xl grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-start">
-        
         {/* Left Column: Heading & Daily Goal */}
-        <div className="lg:col-span-4 flex flex-col justify-between h-full">
+        <div
+          data-aos="fade-right"
+          data-aos-delay="200"
+          className="lg:col-span-4 flex flex-col justify-between h-full"
+        >
           <div>
             {/* Badge */}
             <div className="inline-flex items-center self-start rounded-full bg-[#dcfce7] border border-[#bbf7d0] px-4 py-1.5 mb-6 shadow-xs">
@@ -23,7 +26,8 @@ function PregnancyFoods() {
 
             {/* Description */}
             <p className="text-[#8c5777] text-base sm:text-lg leading-relaxed max-w-md mb-8">
-              These 12 foods deliver the most nutritional value per bite. Aim to include at least 4–6 of these in your daily meals.
+              These 12 foods deliver the most nutritional value per bite. Aim to
+              include at least 4–6 of these in your daily meals.
             </p>
           </div>
 
@@ -44,9 +48,11 @@ function PregnancyFoods() {
         {/* Right Column: 12 Superfood Cards (4 Columns Grid) */}
         <div className="lg:col-span-8">
           <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-4.5">
-            {pregnancyFoodsData.map((food) => (
+            {pregnancyFoodsData.map((food, idx) => (
               <div
                 key={food.id}
+                data-aos="fade-up"
+                data-aos-delay={idx * 100}
                 className="group bg-white/90 backdrop-blur-xs rounded-2xl p-5 border border-white/90 shadow-2xs hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 cursor-pointer flex flex-col justify-between min-h-[160px]"
               >
                 <div>
@@ -68,7 +74,6 @@ function PregnancyFoods() {
             ))}
           </div>
         </div>
-
       </div>
     </section>
   );

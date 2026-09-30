@@ -17,9 +17,11 @@ function CarouselCard() {
     <section className="relative mx-auto w-full max-w-6xl px-6 py-12">
       {/* Top Navigation */}
       <nav className="mb-6 flex flex-wrap justify-center gap-3">
-        {nutritionStages.map((stage) => (
+        {nutritionStages.map((stage, idx) => (
           <button
             key={stage.id}
+            data-aos="fade-up"
+            data-aos-delay={idx * 100}
             onClick={() => setActiveId(stage.id)}
             className={`flex items-center gap-2 rounded-full px-6 py-2.5 text-sm font-bold transition-all ${
               activeId === stage.id
@@ -34,7 +36,10 @@ function CarouselCard() {
       </nav>
 
       {/* Card Container */}
-      <div className="overflow-hidden rounded-[2rem] border border-gray-100 bg-white shadow-xl">
+      <div
+        data-aos="fade-up"
+        className="overflow-hidden rounded-[2rem] border border-gray-100 bg-white shadow-xl"
+      >
         {/* Header Section */}
         <div className={`px-8 py-10 sm:px-12 ${activeStage.theme.bgGradient}`}>
           <div className="flex items-start gap-6">
@@ -63,9 +68,11 @@ function CarouselCard() {
               Foods Guide
             </h3>
             <div className="grid gap-4">
-              {activeStage.foods.map((food) => (
+              {activeStage.foods.map((food, idx) => (
                 <div
                   key={food.id}
+                  data-aos="fade-upt"
+                  data-aos-delay={idx * 100}
                   className={`flex items-start gap-4 rounded-xl border p-4 ${
                     food.isAllowed
                       ? "border-green-100 bg-green-50/50"
@@ -106,8 +113,13 @@ function CarouselCard() {
                 <FaTag /> Supplements
               </div>
               <ul className="grid gap-3">
-                {activeStage.supplements.map((supp) => (
-                  <li key={supp.id} className="flex items-start gap-3">
+                {activeStage.supplements.map((supp, idx) => (
+                  <li
+                    key={supp.id}
+                    data-aos="fade-upt"
+                    data-aos-delay={idx * 100}
+                    className="flex items-start gap-3"
+                  >
                     <FaCheckCircle
                       className={`mt-0.5 shrink-0 ${activeStage.theme.iconText}`}
                     />

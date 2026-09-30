@@ -31,36 +31,44 @@ function Nutrition() {
         <PregnancyFoods />
         <AvoidingFoods />
         <Supplements /> <br /> <br />
-        <Head
-          sText="BABY CARE NUTRITION"
-          head={
-            <>
-              Feeding Your <span className="text-blue-400">Baby</span>
-            </>
-          }
-          description="From first milk feeds to self-feeding family meals — a complete stage-by-stage guide to nourishing your baby from birth to 12 months.
-"
-        />
+        <div data-aos="fade-up">
+          <Head
+            sText="BABY CARE NUTRITION"
+            head={
+              <>
+                Feeding Your <span className="text-blue-400">Baby</span>
+              </>
+            }
+            description="From first milk feeds to self-feeding family meals — a complete stage-by-stage guide to nourishing your baby from birth to 12 months."
+          />
+        </div>
         <CarouselCard />
-        <Head
-          sText="Supplement Guide"
-          head={
-            <>
-              Baby Care <span className="text-blue-400">Supplements</span>
-            </>
-          }
-          description="Babies need specific vitamins and supplements that aren't always present in sufficient amounts from food alone. Always consult your paediatrician before starting any supplement.
-"
-        />
+        <div data-aos="fade-up">
+          {" "}
+          <Head
+            sText="Supplement Guide"
+            head={
+              <>
+                Baby Care <span className="text-blue-400">Supplements</span>
+              </>
+            }
+            description="Babies need specific vitamins and supplements that aren't always present in sufficient amounts from food alone. Always consult your paediatrician before starting any supplement."
+          />
+        </div>
         <section className="mx-auto w-full max-w-7xl px-6 pb-24 min-[1100px]:px-10">
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3 lg:gap-8">
-            {babySupplementData.map((supplement) => (
-              <BabySupplement key={supplement.title} {...supplement} />
+            {babySupplementData.map((supplement, idx) => (
+              <div data-aos="fade-up" data-aos-delay={idx * 100}>
+                {" "}
+                <BabySupplement key={supplement.title} {...supplement} />
+              </div>
             ))}
           </div>
         </section>
       </main>
-      <Footer />
+      <div data-aos="fade-up">
+        <Footer />
+      </div>
     </div>
   );
 }
