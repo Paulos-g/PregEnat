@@ -20,7 +20,7 @@ function Pregnancy() {
   return (
     <div className="min-h-screen bg-white">
       <Nav />
-      <main className="pt-[90px] pb-16">
+      <main className="pt-22.5 pb-16">
         {" "}
         <br /> <br />
         <div data-aos="fade-up">

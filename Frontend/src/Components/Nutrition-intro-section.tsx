@@ -30,7 +30,11 @@ function NutritionIntroSection() {
           {/* Metrics / Stat Cards */}
           <div className="flex flex-wrap gap-3 sm:gap-5">
             {/* Card 1 */}
-            <div className="bg-white/80 backdrop-blur-md border border-white/90 rounded-2xl p-4 sm:p-5 text-center shadow-xs min-w-[110px] sm:min-w-[130px] flex-1 max-w-[160px] transition-transform duration-300 hover:-translate-y-1">
+            <div
+              data-aos="fade-right"
+              data-aos-delay="200"
+              className="bg-white/80 backdrop-blur-md border border-white/90 rounded-2xl p-4 sm:p-5 text-center shadow-xs min-w-[110px] sm:min-w-[130px] flex-1 max-w-[160px] transition-transform duration-300 hover:-translate-y-1"
+            >
               <div className="font-serif text-2xl sm:text-3xl font-bold text-[#d82470]">
                 27<sup className="text-lg sm:text-xl font-normal">+</sup>
               </div>
@@ -40,7 +44,11 @@ function NutritionIntroSection() {
             </div>
 
             {/* Card 2 */}
-            <div className="bg-white/80 backdrop-blur-md border border-white/90 rounded-2xl p-4 sm:p-5 text-center shadow-xs min-w-[110px] sm:min-w-[130px] flex-1 max-w-[160px] transition-transform duration-300 hover:-translate-y-1">
+            <div
+              data-aos="fade-right"
+              data-aos-delay="800"
+              className="bg-white/80 backdrop-blur-md border border-white/90 rounded-2xl p-4 sm:p-5 text-center shadow-xs min-w-[110px] sm:min-w-[130px] flex-1 max-w-[160px] transition-transform duration-300 hover:-translate-y-1"
+            >
               <div className="font-serif text-2xl sm:text-3xl font-bold text-[#1f7095]">
                 40
               </div>
@@ -50,7 +58,11 @@ function NutritionIntroSection() {
             </div>
 
             {/* Card 3 */}
-            <div className="bg-white/80 backdrop-blur-md border border-white/90 rounded-2xl p-4 sm:p-5 text-center shadow-xs min-w-[110px] sm:min-w-[130px] flex-1 max-w-[160px] transition-transform duration-300 hover:-translate-y-1">
+            <div
+              data-aos="fade-right"
+              data-aos-delay="1200"
+              className="bg-white/80 backdrop-blur-md border border-white/90 rounded-2xl p-4 sm:p-5 text-center shadow-xs min-w-[110px] sm:min-w-[130px] flex-1 max-w-[160px] transition-transform duration-300 hover:-translate-y-1"
+            >
               <div className="font-serif text-2xl sm:text-3xl font-bold text-[#7d3b8c]">
                 12mo
               </div>

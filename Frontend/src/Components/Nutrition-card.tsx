@@ -69,7 +69,10 @@ function NutritionCardSection() {
     <section className="relative py-16 lg:py-24 px-6 sm:px-10 lg:px-16 bg-white">
       <div className="mx-auto max-w-7xl">
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-14 lg:mb-16">
+        <div
+          data-aos="fade-up"
+          className="text-center max-w-3xl mx-auto mb-14 lg:mb-16"
+        >
           <div className="inline-flex items-center rounded-full bg-pink-100/70 border border-pink-200/60 px-4 py-1.5 mb-5 shadow-xs">
             <span className="text-xs sm:text-sm font-bold tracking-widest text-[#ce2974] uppercase">
               ESSENTIAL NUTRIENTS
@@ -88,8 +91,11 @@ function NutritionCardSection() {
 
         {/* Cards Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
-          {nutrientCardsData.map((card) => (
-            <NutritionCardItem key={card.id} {...card} />
+          {nutrientCardsData.map((card, idx) => (
+            <div data-aos="fade-up" data-aos-delay={idx * 200}>
+              {" "}
+              <NutritionCardItem key={card.id} {...card} />
+            </div>
           ))}
         </div>
       </div>

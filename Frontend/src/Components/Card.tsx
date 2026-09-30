@@ -16,7 +16,6 @@ function Card({
     <article
       className={`group flex min-h-[14rem] sm:min-h-112.5 flex-col rounded-4xl border p-8 shadow-sm transition duration-500 ease-out hover:-translate-y-2 hover:scale-[1.02] hover:shadow-[0_24px_45px_rgb(91_56_110/16%)] ${colorClass}`}
     >
-    >
       <div className="grid size-15 place-items-center rounded-2xl bg-white text-2xl shadow-[0_10px_22px_rgb(91_56_110/10%)] transition duration-500 ease-out group-hover:rotate-6 group-hover:scale-110 group-hover:shadow-[0_14px_28px_rgb(91_56_110/16%)]">
         <Icon aria-hidden="true" />
       </div>

@@ -9,13 +9,24 @@ import Supplements from "../Components/Supplements";
 import Head from "../Components/HeadText";
 import { babySupplementData } from "../Data/BabySupplementData";
 import BabySupplement from "../Components/Baby-supplement";
-
+import AOS from "aos";
+import "aos/dist/aos.css";
+import { useEffect } from "react";
 function Nutrition() {
+  useEffect(() => {
+    AOS.init({
+      duration: 1200,
+      once: true,
+    });
+  }, []);
   return (
     <div className="min-h-screen bg-white">
       <Nav />
       <main className="pt-[90px]">
-        <NutritionIntroSection />
+        <div data-aos="fade-up">
+          {" "}
+          <NutritionIntroSection />
+        </div>
         <NutritionCardSection />
         <PregnancyFoods />
         <AvoidingFoods />
