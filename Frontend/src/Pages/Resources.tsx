@@ -1,4 +1,24 @@
+import Nav from "../Components/Nav";
+import ResourceIntroSection from "../Components/Resource-intro-section";
+import { useEffect } from "react";
+import AOS from "aos";
+import "aos/dist/aos.css";
 function Resource() {
-  return <></>;
+  useEffect(() => {
+    AOS.init({
+      duration: 1200,
+      once: true,
+    });
+  }, []);
+  return (
+    <>
+      {" "}
+      <div className="mb-[80px]">
+        {" "}
+        <Nav />
+      </div>
+      <ResourceIntroSection />
+    </>
+  );
 }
 export default Resource;
