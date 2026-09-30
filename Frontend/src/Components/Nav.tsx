@@ -16,7 +16,7 @@ const navItems = [
   { label: "Home", icon: FaHome, path: "/" },
   { label: "Pregnancy", icon: FaRegHeart, path: "/pregnancy" },
   { label: "Nutrition", icon: FaRegClock, path: "/nutrition" },
-  { label: "BabyCare", icon: FaRegUser, path: "/baby-care" },
+  { label: "Baby Care", icon: FaRegUser, path: "/baby-care" },
   { label: "Resource", icon: FaRegFile, path: "/resource" },
   { label: "About", icon: FaRegQuestionCircle, path: "/#about" },
 ];
@@ -86,16 +86,11 @@ function Nav() {
           </div>
           <div className="grid grid-cols-2 gap-2.5 min-[761px]:flex min-[761px]:gap-3.5">
             <a
-              className="rounded-full border-2  bg-blue-400! px-3.5 py-2.5 text-center font-bold whitespace-nowrap text-white! transition hover:-translate-y-0.5 focus-visible:-translate-y-0.5 min-[761px]:px-[26px]"
+              className="group relative overflow-hidden rounded-full border border-white/40 bg-gradient-to-br from-blue-400 via-blue-500 to-blue-600 px-3.5 py-2.5 text-center font-bold whitespace-nowrap text-white shadow-[0_6px_20px_rgba(59,130,246,0.35)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_10px_28px_rgba(59,130,246,0.45)] focus-visible:-translate-y-0.5 min-[761px]:px-[26px]"
               href="#sign-in"
             >
-              Sign In
-            </a>
-            <a
-              className="rounded-full border-2 border-[#ec559b] bg-[#ec559b] px-3.5 py-2.5 text-center font-bold whitespace-nowrap text-white transition hover:-translate-y-0.5 focus-visible:-translate-y-0.5 min-[761px]:px-[26px]"
-              href="#register"
-            >
-              Register
+              <span className="absolute inset-x-0 top-0 h-1/2 bg-white/20" />
+              <span className="relative z-10">Sign In</span>
             </a>
           </div>
         </div>
