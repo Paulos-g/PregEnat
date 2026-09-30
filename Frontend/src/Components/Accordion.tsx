@@ -47,7 +47,6 @@ function Accordion() {
   return (
     <section className="mx-auto my-16 w-full max-w-5xl px-4 sm:px-6">
       <div data-aos="fade-up">
-        {" "}
         <HeadText
           sText="COMMON QUESTIONS"
           head="Frequently Asked Questions"
@@ -61,8 +60,8 @@ function Accordion() {
           return (
             <div
               key={item.id}
-              data-aos="fade-up"
-              data-aos-delay={index * 100}
+              // data-aos="fade-up"
+              // data-aos-delay={index * 50}
               onClick={() => toggleAccordion(index)}
               className={`rounded-2xl border p-5 sm:p-6 shadow-xs transition-all duration-300 cursor-pointer ${
                 isOpen
