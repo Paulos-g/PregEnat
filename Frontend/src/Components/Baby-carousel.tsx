@@ -7,7 +7,7 @@ import {
   type BabyCareCategory,
 } from "../Data/Baby-care-carousel-info";
 
-// ─── Category card ────────────────────────────────────────────────────────────
+// ─── Category card ────────────────
 // Renders one of the six development-category panels (Physical, Cognitive, etc.)
 function CategoryCard({ category }: { category: BabyCareCategory }) {
   return (
@@ -38,7 +38,10 @@ function CategoryCard({ category }: { category: BabyCareCategory }) {
       {/* Bullet items */}
       <ul className="flex flex-col gap-2">
         {category.items.map((item) => (
-          <li key={item} className="flex items-start gap-2 text-sm text-[#8c5777]">
+          <li
+            key={item}
+            className="flex items-start gap-2 text-sm text-[#8c5777]"
+          >
             <FaCheckCircle
               className="mt-0.5 shrink-0 text-[#ee4389] text-base"
               aria-hidden="true"
@@ -105,25 +108,14 @@ function BabyCareCarousel() {
           className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5"
           style={{ animation: "babyCareCardIn 0.4s ease both" }}
         >
-          {activeStage.categories.map((category) => (
-            <CategoryCard key={category.id} category={category} />
+          {activeStage.categories.map((category, idx) => (
+            <div data-aos="fade-up" data-aos-delay={idx * 100}>
+              {" "}
+              <CategoryCard key={category.id} category={category} />
+            </div>
           ))}
         </div>
       </div>
-
-      {/* Inline keyframes — CSS transitions only, no extra library needed */}
-      <style>{`
-        @keyframes babyCareCardIn {
-          from {
-            opacity: 0;
-            transform: translateY(14px);
-          }
-          to {
-            opacity: 1;
-            transform: translateY(0);
-          }
-        }
-      `}</style>
     </section>
   );
 }

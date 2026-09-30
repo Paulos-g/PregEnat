@@ -17,10 +17,10 @@ function BabyCareNav({ items, activeId, onSelect }: BabyCareNavProps) {
       className="w-full overflow-x-auto pb-1"
     >
       <ul className="flex min-w-max items-center justify-center gap-2 sm:gap-3 px-4 sm:px-0">
-        {items.map((item) => {
+        {items.map((item, idx) => {
           const isActive = item.id === activeId;
           return (
-            <li key={item.id}>
+            <li key={item.id} data-aos="fade-up" data-aos-delay={idx * 100}>
               <button
                 type="button"
                 aria-pressed={isActive}

@@ -50,20 +50,21 @@ function BabyCareInput() {
 
   return (
     <section className="py-14 lg:py-20 px-6 sm:px-10 lg:px-16 bg-white">
-      {/* ── Section heading via HeadText ── */}
-      <Head
-        sText="BABY DASHBOARD"
-        head={
-          <>
-            Your Baby&apos;s{" "}
-            <span className="text-[#ee4389]">Profile</span>
-          </>
-        }
-        description="Enter your baby's information to get personalised development and feeding guidance."
-      />
+      <div data-aos="fade-up">
+        {" "}
+        <Head
+          sText="BABY DASHBOARD"
+          head={
+            <>
+              Your Baby&apos;s <span className="text-[#ee4389]">Profile</span>
+            </>
+          }
+          description="Enter your baby's information to get personalised development and feeding guidance."
+        />
+      </div>
 
       {/* ── Form card ── */}
-      <div className="mx-auto w-full max-w-2xl">
+      <div data-aos="fade-up" className="mx-auto w-full max-w-2xl">
         <div className="rounded-3xl bg-[#f0edf8] border border-[#e2d9f3] p-7 sm:p-9 shadow-sm">
           {/* Card sub-heading */}
           <h3 className="font-serif text-xl sm:text-2xl font-semibold text-[#3b1227] mb-7">
@@ -103,7 +104,9 @@ function BabyCareInput() {
                     }`}
                     aria-pressed={sex === "Girl"}
                   >
-                    <span role="img" aria-label="girl">👶</span>
+                    <span role="img" aria-label="girl">
+                      👶
+                    </span>
                     Girl
                   </button>
 
@@ -118,7 +121,9 @@ function BabyCareInput() {
                     }`}
                     aria-pressed={sex === "Boy"}
                   >
-                    <span role="img" aria-label="boy">👶</span>
+                    <span role="img" aria-label="boy">
+                      👶
+                    </span>
                     Boy
                   </button>
                 </div>
