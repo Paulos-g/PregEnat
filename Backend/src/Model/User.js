@@ -24,15 +24,13 @@ const Userschema = mongoose.schema(
       lowercase: true,
       trim: true,
     },
-    phone: {
-      type: String,
-      required: true,
-      trim: true,
-    },
     password: {
       type: String,
       required: true,
       minlength: 8,
+    },
+    googleId: {
+      type: String,
     },
     role: {
       type: String,

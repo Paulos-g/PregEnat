@@ -14,10 +14,10 @@ try {
 const app = express();
 
 const port = 5000;
-
 connectDB();
+
 app.get("/", (req, res) => {
   res.send(`Hello from backend ${port}`);
 });
 
-app.listen(port, () => console.log(`server started on port ${port}`));
+app.listen(port, () => console.log(`serve started on port ${port}`));
