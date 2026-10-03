@@ -19,6 +19,20 @@ export const register = async (req, res) => {
     });
     await newUser.save();
 
+    const accesToken = jwt.sign(
+      { id: newUser._id, role: newUser.role },
+      process.env.JWT_SECRET_KEY,
+      {
+        expiresIn: "1d",
+      },
+    );
+
+    res.cookie("accesToken", accesToken, {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === "production",
+      maxAge: 24 * 60 * 60 * 1000,
+    });
+
     res.status(201).json({
       message: "User registered successfully",
       user: {
