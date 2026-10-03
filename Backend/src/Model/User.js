@@ -1,7 +1,7 @@
 import mongoose from "mongoose";
 
 // The blue print
-const Userschema = mongoose.schema(
+const Userschema = mongoose.Schema(
   {
     firstname: {
       type: String,
@@ -10,7 +10,6 @@ const Userschema = mongoose.schema(
       minlength: 2,
       maxlength: 50,
     },
-
     email: {
       type: String,
       required: true,
