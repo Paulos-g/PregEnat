@@ -1,7 +1,11 @@
 import jwt from "jsonwebtoken";
 import bcryptjs from "bcryptjs";
 import User from "../Model/User.js";
+import dotenv from "dotenv";
+import { Strategy as GoogleStrategy } from "passport-google-oauth20";
+import passport from "passport";
 
+dotenv.config();
 export const register = async (req, res) => {
   try {
     const { firstname, email, password } = req.body;
@@ -43,5 +47,64 @@ export const register = async (req, res) => {
     });
   } catch (error) {
     console.error(error, "Error at registration");
+  }
+};
+
+//Passport js have taken wuklena behalf
+// of me to access google
+
+passport.use(
+  new GoogleStrategy(
+    {
+      clientID: process.env.GOOGLE_CLIENT_ID,
+      clientSecret: process.env.GOOGLE_CLIENT_SECRETE,
+      callbackURL: "http://localhost:5000/api/auth/google/callback",
+    },
+
+    async (accessToken, refreshToken, profile, done) => {
+      try {
+        const email = profile.emails[0].value;
+        let user = await User.findOne({ email });
+        if (!user) {
+          user = await User.create({
+            firstname: profile.name.givenName,
+            email,
+            googleIf: profile.id,
+          });
+        }
+        return done(null, user);
+      } catch (error) {
+        return done(error, null);
+      }
+    },
+  ),
+);
+
+export const googleCallback = async (req, res) => {
+  try {
+    const user = req.user;
+    const accesToken = jwt.sign(
+      {
+        id: user._id,
+        role: user.role,
+      },
+      process.env.JWT_SECRET_KEY,
+      {
+        expiresIn: "1d",
+      },
+    );
+
+    res.cookie("accesToken", accesToken, {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === "production",
+      maxAge: 24 * 60 * 60 * 1000,
+    });
+    return res.redirect("http://localhost:5173/");
+  } catch (error) {
+    console.error("Google callback error:", error);
+
+    return res.status(500).json({
+      message: "Google authentication failed",
+    });
   }
 };
