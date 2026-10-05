@@ -11,6 +11,12 @@ import {
   FaTimes,
 } from "react-icons/fa";
 import PregEnat from "../assets/PregEnatLogo.png";
+import { useEffect } from "react";
+type User = {
+  _id: string;
+  firstname: string;
+  email: string;
+};
 
 const navItems = [
   { label: "Home", icon: FaHome, path: "/" },
@@ -23,7 +29,30 @@ const navItems = [
 
 function Nav() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [user, setUser] = useState<User | null>(null); // i used the angles to tell that im accepting object
 
+  useEffect(() => {
+    const fetchUser = async () => {
+      try {
+        const res = await fetch("http://localhost:5000/api/auth/me", {
+          credentials: "include",
+        });
+
+        if (!res.ok) {
+          setUser(null);
+          return;
+        }
+
+        const data = await res.json();
+        setUser(data.user);
+      } catch (error) {
+        console.error("Error fetching user:", error);
+        setUser(null);
+      }
+    };
+
+    fetchUser();
+  }, []);
   return (
     <header className="fixed inset-x-0 top-0 z-50 py-0.5">
       <nav
@@ -84,15 +113,17 @@ function Nav() {
               </Link>
             ))}
           </div>
-          <div className="grid grid-cols-2 gap-2.5 min-[761px]:flex min-[761px]:gap-3.5">
-            <a
-              className="group relative overflow-hidden rounded-full border border-white/40 bg-gradient-to-br from-blue-400 via-blue-500 to-blue-600 px-3.5 py-2.5 text-center font-bold whitespace-nowrap text-white shadow-[0_6px_20px_rgba(59,130,246,0.35)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_10px_28px_rgba(59,130,246,0.45)] focus-visible:-translate-y-0.5 min-[761px]:px-[26px]"
-              href="login"
-            >
-              <span className="absolute inset-x-0 top-0 h-1/2 bg-white/20" />
-              <span className="relative z-10">Sign In</span>
-            </a>
-          </div>
+          {user === null ? (
+            <div className="grid grid-cols-2 gap-2.5 min-[761px]:flex min-[761px]:gap-3.5">
+              <a
+                className="group relative overflow-hidden rounded-full border border-white/40 bg-gradient-to-br from-blue-400 via-blue-500 to-blue-600 px-3.5 py-2.5 text-center font-bold whitespace-nowrap text-white shadow-[0_6px_20px_rgba(59,130,246,0.35)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_10px_28px_rgba(59,130,246,0.45)] focus-visible:-translate-y-0.5 min-[761px]:px-[26px]"
+                href="login"
+              >
+                <span className="absolute inset-x-0 top-0 h-1/2 bg-white/20" />
+                <span className="relative z-10">Sign In</span>
+              </a>
+            </div>
+          ) : null}
         </div>
       </nav>
     </header>
