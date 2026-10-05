@@ -123,7 +123,14 @@ function Nav() {
                 <span className="relative z-10">Sign In</span>
               </a>
             </div>
-          ) : null}
+          ) : (
+            <div>
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-indigo-600 text-lg font-semibold text-white">
+                {user.firstname.charAt(0).toUpperCase()}
+              </div>
+              <p>{user.firstname}</p>
+            </div>
+          )}
         </div>
       </nav>
     </header>
