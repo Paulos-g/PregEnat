@@ -27,7 +27,7 @@ function Nav() {
   return (
     <header className="fixed inset-x-0 top-0 z-50 py-0.5">
       <nav
-        className="relative mx-auto flex min-h-22.5 w-[calc(100%-2px)] max-w-[1848px] items-center border border-white/45 bg-[#fff7fc]/[.58] px-6 py-2 shadow-[0_8px_28px_rgb(148_70_111_/_12%)] backdrop-blur-[5px] min-[1051px]:px-[8vw]"
+        className=" sticky top-0 z-50 relative mx-auto flex min-h-22.5 w-[calc(100%-2px)] max-w-[1848px] items-center border border-white/45 bg-[#fff7fc]/[.58] px-6 py-2 shadow-[0_8px_28px_rgb(148_70_111_/_12%)] backdrop-blur-[5px] min-[1051px]:px-[8vw]"
         aria-label="Main navigation"
       >
         <Link

@@ -8,6 +8,7 @@ import Footer from "../Components/Footer";
 import { useEffect } from "react";
 import AOS from "aos";
 import "aos/dist/aos.css";
+import Profile from "../Components/Profile";
 const cardColors = [
   "border-pink-200 bg-pink-50 text-pink-600",
   "border-sky-200 bg-sky-50 text-sky-600",
@@ -29,7 +30,8 @@ function Home() {
         id="home"
       >
         <Nav />
-        <div data-aos="fade-up">
+        <div className="pt-24" data-aos="fade-up">
+          <Profile />
           <HeroDescription />
         </div>
       </main>
