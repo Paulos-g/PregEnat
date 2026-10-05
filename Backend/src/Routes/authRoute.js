@@ -1,6 +1,11 @@
 import express from "express";
-import { register, googleCallback } from "../Controllers/authController.js";
+import {
+  register,
+  googleCallback,
+  getMe,
+} from "../Controllers/authController.js";
 import passport from "passport";
+import { authMiddleware } from "../Middleware/authMiddleware.js";
 const router = express.Router();
 
 router.post("/register", register);
@@ -21,5 +26,5 @@ router.get(
   }),
   googleCallback,
 );
-
+router.get("/me", authMiddleware, getMe);
 export default router;

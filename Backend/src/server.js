@@ -5,6 +5,7 @@ import { setServers } from "node:dns/promises";
 import authRoute from "./Routes/authRoute.js";
 import cookieParser from "cookie-parser";
 import passport from "passport";
+import cors from "cors";
 try {
   setServers(["1.1.1.1", "8.8.8.8"]); // used because the DNS resolver of windows is unable to resolve the mongodb domain.
 } catch (err) {
@@ -12,8 +13,14 @@ try {
 }
 
 // dotenv.config(); // to make the env key work here
-
 const app = express();
+
+app.use(
+  cors({
+    origin: "http://localhost:5173",
+    credentials: true,
+  }),
+); // cors: because browser block request from another port by default and cors allows this port(domain).
 
 app.use(express.json());
 
@@ -29,6 +36,7 @@ app.get("/", (req, res) => {
   res.send(`Hello from backend ${port}`);
 });
 
+app.use("/api/auth", authRoute);
 app.use("/api/auth", authRoute);
 app.use("/api/auth", authRoute);
 app.use("/api/auth", authRoute);
