@@ -24,6 +24,10 @@ const Userschema = mongoose.Schema(
     googleId: {
       type: String,
     },
+    onboardingCompleted: {
+      type: Boolean,
+      default: false,
+    },
     role: {
       type: String,
       enum: ["guest", "admin"],
