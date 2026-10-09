@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, NavLink } from "react-router-dom";
 import {
   FaBars,
   FaHome,
@@ -102,15 +102,25 @@ function Nav() {
         >
           <div className="flex flex-col items-stretch gap-0.5 min-[761px]:flex-1 min-[761px]:flex-row min-[761px]:items-center min-[761px]:justify-center min-[761px]:gap-[clamp(18px,2.4vw,42px)] min-[1051px]:gap-[clamp(18px,2.4vw,42px)]">
             {navItems.map(({ label, icon: Icon, path }) => (
-              <Link
-                className="inline-flex items-center gap-2.5 px-2 py-2.5 text-pink-400! transition duration-200 hover:-translate-y-0.5 hover:text-pink-600 focus-visible:-translate-y-0.5 min-[761px]:py-2 min-[761px]:[&>span]:hidden min-[1051px]:gap-[9px] min-[1051px]:[&>span]:inline"
+              <NavLink
                 to={path}
                 key={label}
+                end={path === "/"}
                 onClick={() => setIsMenuOpen(false)}
               >
-                <Icon className="text-pink-400" aria-hidden="true" />
-                <span>{label}</span>
-              </Link>
+                {({ isActive }) => (
+                  <span
+                    className={`inline-flex items-center gap-2.5 px-2 py-2.5 transition duration-200 hover:-translate-y-0.5 focus-visible:-translate-y-0.5 min-[761px]:py-2 min-[761px]:[&>span]:hidden min-[1051px]:gap-[9px] min-[1051px]:[&>span]:inline ${
+                      isActive
+                        ? "text-pink-700! font-bold underline underline-offset-4 decoration-2 decoration-pink-600"
+                        : "text-pink-400! hover:text-pink-600"
+                    }`}
+                  >
+                    <Icon className={isActive ? "text-pink-700" : "text-pink-400"} aria-hidden="true" />
+                    <span>{label}</span>
+                  </span>
+                )}
+              </NavLink>
             ))}
           </div>
           {user === null ? (

@@ -51,7 +51,6 @@ function BabyCareInput() {
   return (
     <section className="py-14 lg:py-20 px-6 sm:px-10 lg:px-16 bg-white">
       <div data-aos="fade-up">
-        {" "}
         <Head
           sText="BABY DASHBOARD"
           head={
@@ -105,7 +104,7 @@ function BabyCareInput() {
                     aria-pressed={sex === "Girl"}
                   >
                     <span role="img" aria-label="girl">
-                      👶
+                      👧
                     </span>
                     Girl
                   </button>
