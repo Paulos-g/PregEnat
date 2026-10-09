@@ -5,9 +5,7 @@ import "aos/dist/aos.css";
 import Nav from "../Components/Nav";
 import Footer from "../Components/Footer";
 import { journeys } from "../Data/Journey-card";
-// ─── Journey card data (content only — no styling) ────────────────────────────
 
-// ─── Component ────────────────────────────────────────────────────────────────
 function Journey() {
   const navigate = useNavigate();
 
