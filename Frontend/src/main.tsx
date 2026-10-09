@@ -9,6 +9,8 @@ import BabyCare from "./Pages/Baby-care.tsx";
 import Resource from "./Pages/Resources.tsx";
 import SignIn from "./Pages/Sign-in.tsx";
 import Register from "./Pages/Register.tsx";
+import Journey from "./Pages/Journey.tsx";
+import ChildJourney from "./Pages/Child-Journey.tsx";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
@@ -21,6 +23,8 @@ createRoot(document.getElementById("root")!).render(
         <Route path="/resource" element={<Resource />} />
         <Route path="/login" element={<SignIn />} />
         <Route path="/register" element={<Register />} />
+        <Route path="/journey" element={<Journey />} />
+        <Route path="/child-journey" element={<ChildJourney />} />
       </Routes>
     </BrowserRouter>
   </StrictMode>,

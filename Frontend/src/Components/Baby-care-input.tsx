@@ -43,7 +43,7 @@ function BabyCareInput() {
     return "bg-[#b8b0c8] hover:bg-[#a09ab8] shadow-[0_8px_24px_rgb(160_154_184_/_25%)]";
   })();
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = (e) => {
     e.preventDefault();
     // Form submission handler — extend as needed
   };

@@ -116,7 +116,10 @@ function Nav() {
                         : "text-pink-400! hover:text-pink-600"
                     }`}
                   >
-                    <Icon className={isActive ? "text-pink-700" : "text-pink-400"} aria-hidden="true" />
+                    <Icon
+                      className={isActive ? "text-pink-700" : "text-pink-400"}
+                      aria-hidden="true"
+                    />
                     <span>{label}</span>
                   </span>
                 )}
