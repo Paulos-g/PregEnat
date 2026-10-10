@@ -1,6 +1,6 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Head from "./HeadText";
-
+import api from "../lib/axios.js";
 // Age range options matching the reference dropdown
 const AGE_OPTIONS = [
   "Newborn (0–1 month)",
@@ -18,6 +18,11 @@ const AGE_OPTIONS = [
 ];
 
 type Sex = "Girl" | "Boy" | null;
+type User = {
+  _id: string;
+  firstname: string;
+  email: string;
+};
 
 // Shared label style matching the reference's uppercase pink tracking labels
 const labelClass =
@@ -28,11 +33,34 @@ const inputClass =
   "w-full rounded-2xl border border-[#e8d5e8] bg-white px-4 py-3 text-sm text-[#3b1227] placeholder:text-[#c0a8b8] shadow-xs focus:border-[#ee4389] focus:outline-none focus:ring-2 focus:ring-[#ee4389]/20 transition-all duration-200";
 
 function BabyCareInput() {
+  const [user, setUser] = useState<User | null>(null);
+  // useEffect(() => {
+  //   const fetchUser = async () =>{
+  //     try {
+  //       const res= await fetch("http://localhost5000/api/auth/me", {
+  //         credentials:"include"
+  //       });
+  //       if(!res.ok){
+  //         setUser(null);
+  //         return ;
+  //       }
+  //       const data = await res.json();
+  //       setUser(data.user);
+  //       if(!data.user.onboardingCompleted)
+
+  //     } catch (error) {
+  //       console
+
+  //     }
+  //   }
+
+  // }, []);
   const [name, setName] = useState("");
   const [sex, setSex] = useState<Sex>(null);
   const [age, setAge] = useState(AGE_OPTIONS[0]);
   const [weight, setWeight] = useState("");
   const [height, setHeight] = useState("");
+  const [isloading, setLoading] = useState(false);
 
   // Button color responds dynamically to selected sex
   const saveBtnClass = (() => {
@@ -43,8 +71,26 @@ function BabyCareInput() {
     return "bg-[#b8b0c8] hover:bg-[#a09ab8] shadow-[0_8px_24px_rgb(160_154_184_/_25%)]";
   })();
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e: any) => {
     e.preventDefault();
+    setLoading(true);
+    try {
+      await api.post(
+        "/child/journey",
+        {
+          name,
+          sex,
+          age,
+          weight,
+          height,
+        },
+        { withCredentials: true },
+      );
+    } catch (error) {
+      console.error("error at babycare submition", error);
+    } finally {
+      setLoading(false);
+    }
     // Form submission handler — extend as needed
   };
 

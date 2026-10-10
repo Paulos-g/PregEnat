@@ -9,21 +9,40 @@ import {
   FaUser,
 } from "react-icons/fa";
 import Nav from "../Components/Nav";
+import api from "../lib/axios.js";
+import { useNavigate } from "react-router-dom";
 
 function Register() {
   const [showPasswords, setShowPasswords] = useState(false);
   const [formMessage, setFormMessage] = useState("");
+  const [firstname, setFirstName] = useState("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    const formData = new FormData(event.currentTarget);
+  const navigate = useNavigate();
 
-    if (formData.get("password") !== formData.get("confirmPassword")) {
-      setFormMessage("Your passwords do not match.");
-      return;
+  const handleSubmit = async (e: any) => {
+    e.preventDefault();
+    try {
+      setIsLoading(true);
+      await api.post(
+        "/auth/register",
+        {
+          firstname,
+          email,
+          password,
+        },
+        {
+          withCredentials: true,
+        },
+      );
+      navigate("/journey");
+    } catch (error) {
+      console.error("Error at register form", error);
+    } finally {
+      setIsLoading(false);
     }
-
-    setFormMessage("Account registration is not connected yet.");
   };
 
   return (
@@ -61,6 +80,8 @@ function Register() {
                   placeholder="Your full name"
                   required
                   className="min-w-0 flex-1 bg-transparent py-4 text-[15px] font-medium normal-case tracking-[0.01em] text-[#1a3a5c] outline-none placeholder:font-normal placeholder:text-[#9bb8cc]"
+                  value={firstname}
+                  onChange={(e) => setFirstName(e.target.value)}
                 />
               </span>
             </label>
@@ -77,7 +98,6 @@ function Register() {
                   name="fatherName"
                   autoComplete="off"
                   placeholder="Father's full name"
-                  required
                   className="min-w-0 flex-1 bg-transparent py-4 text-[15px] font-medium normal-case tracking-[0.01em] text-[#1a3a5c] outline-none placeholder:font-normal placeholder:text-[#9bb8cc]"
                 />
               </span>
@@ -97,6 +117,8 @@ function Register() {
                   placeholder="you@example.com"
                   required
                   className="min-w-0 flex-1 bg-transparent py-4 text-[15px] font-medium normal-case tracking-[0.01em] text-[#1a3a5c] outline-none placeholder:font-normal placeholder:text-[#9bb8cc]"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
                 />
               </span>
             </label>
@@ -113,7 +135,6 @@ function Register() {
                   name="phone"
                   autoComplete="tel"
                   placeholder="+251 9XX XXX XXX"
-                  required
                   className="min-w-0 flex-1 bg-transparent py-4 text-[15px] font-medium normal-case tracking-[0.01em] text-[#1a3a5c] outline-none placeholder:font-normal placeholder:text-[#9bb8cc]"
                 />
               </span>
@@ -134,6 +155,8 @@ function Register() {
                   minLength={8}
                   required
                   className="min-w-0 flex-1 bg-transparent py-4 text-[15px] font-medium normal-case tracking-[0.01em] text-[#1a3a5c] outline-none placeholder:font-normal placeholder:text-[#9bb8cc]"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
                 />
                 <button
                   type="button"
@@ -165,7 +188,7 @@ function Register() {
                   autoComplete="new-password"
                   placeholder="Re-enter your password"
                   minLength={8}
-                  required
+                  // required
                   className="min-w-0 flex-1 bg-transparent py-4 text-[15px] font-medium normal-case tracking-[0.01em] text-[#1a3a5c] outline-none placeholder:font-normal placeholder:text-[#9bb8cc]"
                 />
               </span>
