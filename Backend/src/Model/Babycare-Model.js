@@ -12,6 +12,10 @@ const babySchema = new mongoose.Schema({
     type: String,
     required: true,
   },
+  month: {
+    type: String,
+    required: true,
+  },
   weight: {
     type: Number,
     required: true,

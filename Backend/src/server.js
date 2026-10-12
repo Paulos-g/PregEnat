@@ -6,6 +6,7 @@ import authRoute from "./Routes/authRoute.js";
 import cookieParser from "cookie-parser";
 import passport from "passport";
 import cors from "cors";
+import babyCareRoute from "./Routes/babyCareRoute.js";
 try {
   setServers(["1.1.1.1", "8.8.8.8"]); // used because the DNS resolver of windows is unable to resolve the mongodb domain.
 } catch (err) {
@@ -35,10 +36,13 @@ connectDB();
 app.get("/", (req, res) => {
   res.send(`Hello from backend ${port}`);
 });
-
+//auth routes
 app.use("/api/auth", authRoute);
 app.use("/api/auth", authRoute);
 app.use("/api/auth", authRoute);
 app.use("/api/auth", authRoute);
 
-app.listen(port, () => console.log(`serve started on port ${port}`));
+//babycare routes
+app.use("/api/journey", babyCareRoute);
+
+app.listen(port, () => console.log(`server started on port ${port}`));
