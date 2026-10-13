@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import Head from "./HeadText";
 import api from "../lib/axios.js";
+import { useNavigate } from "react-router-dom";
 // Age range options matching the reference dropdown
 const AGE_OPTIONS = [
   "Newborn (0–1 month)",
@@ -17,7 +18,6 @@ const AGE_OPTIONS = [
   "11–12 months",
 ];
 
-type Sex = "Girl" | "Boy" | null;
 type User = {
   _id: string;
   firstname: string;
@@ -34,34 +34,35 @@ const inputClass =
 
 function BabyCareInput() {
   const [user, setUser] = useState<User | null>(null);
-  // useEffect(() => {
-  //   const fetchUser = async () =>{
-  //     try {
-  //       const res= await fetch("http://localhost5000/api/auth/me", {
-  //         credentials:"include"
-  //       });
-  //       if(!res.ok){
-  //         setUser(null);
-  //         return ;
-  //       }
-  //       const data = await res.json();
-  //       setUser(data.user);
-  //       if(!data.user.onboardingCompleted)
-
-  //     } catch (error) {
-  //       console
-
-  //     }
-  //   }
-
-  // }, []);
+  const navigate = useNavigate();
+  useEffect(() => {
+    const fetchUser = async () => {
+      try {
+        const res = await fetch("http://localhost:5000/api/auth/me", {
+          credentials: "include",
+        });
+        if (!res.ok) {
+          setUser(null);
+          return;
+        }
+        const data = await res.json();
+        setUser(data.user);
+        if (!data.user.onboardingCompleted) {
+          navigate("/child-journey");
+        }
+      } catch (error) {
+        console;
+      }
+    };
+    fetchUser(); // This actually executes the function
+  }, []);
   const [name, setName] = useState("");
-  const [sex, setSex] = useState<Sex>(null);
-  const [age, setAge] = useState(AGE_OPTIONS[0]);
+  const [sex, setSex] = useState("");
+  const [month, setMonth] = useState(AGE_OPTIONS[0]);
   const [weight, setWeight] = useState("");
   const [height, setHeight] = useState("");
-  const [isloading, setLoading] = useState(false);
 
+  const [isloading, setLoading] = useState(false);
   // Button color responds dynamically to selected sex
   const saveBtnClass = (() => {
     if (sex === "Girl")
@@ -76,16 +77,17 @@ function BabyCareInput() {
     setLoading(true);
     try {
       await api.post(
-        "/child/journey",
+        "/journey/child/journey",
         {
           name,
           sex,
-          age,
+          month,
           weight,
           height,
         },
         { withCredentials: true },
       );
+      navigate("/");
     } catch (error) {
       console.error("error at babycare submition", error);
     } finally {
@@ -116,7 +118,7 @@ function BabyCareInput() {
             Add Your Baby
           </h3>
 
-          <form onSubmit={handleSubmit} noValidate>
+          <form onSubmit={handleSubmit}>
             {/* ── Row 1: Baby's Name + Sex ── */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-5">
               {/* Baby's Name */}
@@ -141,7 +143,7 @@ function BabyCareInput() {
                   {/* Girl button */}
                   <button
                     type="button"
-                    onClick={() => setSex(sex === "Girl" ? null : "Girl")}
+                    onClick={() => setSex("Girl")}
                     className={`flex flex-1 items-center justify-center gap-2 rounded-2xl border px-4 py-3 text-sm font-semibold transition-all duration-200 cursor-pointer ${
                       sex === "Girl"
                         ? "border-[#ee4389] bg-pink-50 text-[#ee4389] shadow-sm ring-2 ring-[#ee4389]/20"
@@ -158,7 +160,7 @@ function BabyCareInput() {
                   {/* Boy button */}
                   <button
                     type="button"
-                    onClick={() => setSex(sex === "Boy" ? null : "Boy")}
+                    onClick={() => setSex("Boy")}
                     className={`flex flex-1 items-center justify-center gap-2 rounded-2xl border px-4 py-3 text-sm font-semibold transition-all duration-200 cursor-pointer ${
                       sex === "Boy"
                         ? "border-[#1f7095] bg-sky-50 text-[#1f7095] shadow-sm ring-2 ring-[#1f7095]/20"
@@ -184,8 +186,8 @@ function BabyCareInput() {
                 </label>
                 <select
                   id="baby-age"
-                  value={age}
-                  onChange={(e) => setAge(e.target.value)}
+                  value={month}
+                  onChange={(e) => setMonth(e.target.value)}
                   className={inputClass}
                 >
                   {AGE_OPTIONS.map((opt) => (
@@ -236,7 +238,7 @@ function BabyCareInput() {
               type="submit"
               className={`w-full rounded-full py-4 text-sm sm:text-base font-bold tracking-wide text-white transition-all duration-300 hover:-translate-y-0.5 active:translate-y-0 cursor-pointer ${saveBtnClass}`}
             >
-              Save Baby Profile →
+              {isloading ? "Submiting form..." : "Save Baby Profile →"}
             </button>
           </form>
         </div>
