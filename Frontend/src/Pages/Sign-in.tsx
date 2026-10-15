@@ -7,10 +7,33 @@ import {
   FaLock,
 } from "react-icons/fa";
 import Nav from "../Components/Nav";
-
+import api from "../lib/axios.js";
 function SignIn() {
   const [showPassword, setShowPassword] = useState(false);
   const [googleMessage, setGoogleMessage] = useState("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [loading, setLoading] = useState(false);
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setLoading(true);
+
+    try {
+      await api.post(
+        "/auth/Login",
+        {
+          email,
+          password,
+        },
+        { withCredetials: true },
+      );
+    } catch (error) {
+      console.error("Error at sign in form", error);
+    } finally {
+      setLoading(false);
+    }
+  };
 
   return (
     <>
@@ -28,7 +51,10 @@ function SignIn() {
           </p>
         </div>
 
-        <form className="flex w-full max-w-md flex-col gap-5 rounded-[28px] border border-white/80 bg-white/85 px-7 py-8 shadow-[0_24px_70px_rgb(31_112_149/16%),0_1px_0_rgb(255_255_255/90%)_inset] backdrop-blur-xl sm:px-9 sm:py-10">
+        <form
+          className="flex w-full max-w-md flex-col gap-5 rounded-[28px] border border-white/80 bg-white/85 px-7 py-8 shadow-[0_24px_70px_rgb(31_112_149/16%),0_1px_0_rgb(255_255_255/90%)_inset] backdrop-blur-xl sm:px-9 sm:py-10"
+          onSubmit={handleSubmit}
+        >
           <label className="flex flex-col gap-2.5 text-xs font-bold uppercase tracking-[0.14em] text-[#456b83]">
             Email address
             <span className="flex items-center gap-3 rounded-2xl border border-[#d7e8f1] bg-[#fbfdff] px-4 shadow-[0_2px_10px_rgb(31_112_149/5%)] transition duration-200 focus-within:border-[#1f7095] focus-within:bg-white focus-within:ring-4 focus-within:ring-[#1f7095]/10">
@@ -40,6 +66,8 @@ function SignIn() {
                 type="email"
                 name="email"
                 autoComplete="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
                 placeholder="you@example.com"
                 className="min-w-0 flex-1 bg-transparent py-4 text-[15px] font-medium normal-case tracking-[0.01em] text-[#1a3a5c] outline-none placeholder:font-normal placeholder:text-[#9bb8cc]"
               />
@@ -56,6 +84,8 @@ function SignIn() {
               <input
                 type={showPassword ? "text" : "password"}
                 name="password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
                 autoComplete="current-password"
                 placeholder="Enter your password"
                 className="min-w-0 flex-1 bg-transparent py-4 text-[15px] font-medium normal-case tracking-[0.01em] text-[#1a3a5c] outline-none placeholder:font-normal placeholder:text-[#9bb8cc]"
