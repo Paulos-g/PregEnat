@@ -37,6 +37,6 @@ router.get(
 );
 router.get("/me", authMiddleware, getMe);
 
-router.post("/login", LogIn);
+router.post("/Login", LogIn);
 
 export default router;
