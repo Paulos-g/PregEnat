@@ -131,3 +131,43 @@ export const getMe = async (req, res) => {
     });
   }
 };
+
+const LogIn = async (req, res) => {
+  try {
+    const { email, password } = req.body;
+
+    const userExist = await User.findOne({ email });
+
+    if (!userExist) {
+      return res.status(401).json({ message: "Please Create an account" });
+    }
+    const isMatch = await bcryptjs.compare(password, userExist.password);
+
+    if (!isMatch) {
+      return res.status(401).json({ message: "Incorrect creditentials" });
+    }
+
+    const accessToken = jwt.sign(
+      {
+        id: userExist._id,
+        role,
+        role: userExist.role,
+      },
+      procces.env.JWT_SECRET_KEY,
+      {
+        expiresIn: "1d",
+      },
+    );
+
+    res.cookie("accesToken", token, {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === "production",
+      maxAge: 24 * 60 * 60 * 1000,
+    });
+
+    res.status(200).json({ message: "Logged in succesfully" });
+  } catch (error) {
+    console.error("Error", error);
+    res.status(500).json({ message: "Error at loggin controller" });
+  }
+};
