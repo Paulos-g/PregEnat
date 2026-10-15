@@ -37,10 +37,8 @@ connectDB();
 app.get("/", (req, res) => {
   res.send(`Hello from backend ${port}`);
 });
+
 //auth routes
-app.use("/api/auth", authRoute);
-app.use("/api/auth", authRoute);
-app.use("/api/auth", authRoute);
 app.use("/api/auth", authRoute);
 
 //babycare route

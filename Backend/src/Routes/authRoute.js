@@ -3,6 +3,7 @@ import {
   register,
   googleCallback,
   getMe,
+  LogIn,
 } from "../Controllers/authController.js";
 import passport from "passport";
 import { authMiddleware } from "../Middleware/authMiddleware.js";
@@ -35,4 +36,7 @@ router.get(
   googleCallback,
 );
 router.get("/me", authMiddleware, getMe);
+
+router.post("/login", LogIn);
+
 export default router;

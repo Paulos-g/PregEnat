@@ -132,7 +132,7 @@ export const getMe = async (req, res) => {
   }
 };
 
-const LogIn = async (req, res) => {
+export const LogIn = async (req, res) => {
   try {
     const { email, password } = req.body;
 
@@ -147,19 +147,18 @@ const LogIn = async (req, res) => {
       return res.status(401).json({ message: "Incorrect creditentials" });
     }
 
-    const accessToken = jwt.sign(
+    const accesToken = jwt.sign(
       {
         id: userExist._id,
-        role,
         role: userExist.role,
       },
-      procces.env.JWT_SECRET_KEY,
+      process.env.JWT_SECRET_KEY,
       {
         expiresIn: "1d",
       },
     );
 
-    res.cookie("accesToken", token, {
+    res.cookie("token", accesToken, {
       httpOnly: true,
       secure: process.env.NODE_ENV === "production",
       maxAge: 24 * 60 * 60 * 1000,
