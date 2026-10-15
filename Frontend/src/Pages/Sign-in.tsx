@@ -8,12 +8,14 @@ import {
 } from "react-icons/fa";
 import Nav from "../Components/Nav";
 import api from "../lib/axios.js";
+import { useNavigate } from "react-router-dom";
 function SignIn() {
   const [showPassword, setShowPassword] = useState(false);
   const [googleMessage, setGoogleMessage] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
+  const navigate = useNavigate();
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -26,8 +28,9 @@ function SignIn() {
           email,
           password,
         },
-        { withCredetials: true },
+        { withCredentials: true }, // Requests to include coockie created by JWT
       );
+      navigate("/");
     } catch (error) {
       console.error("Error at sign in form", error);
     } finally {
@@ -66,6 +69,7 @@ function SignIn() {
                 type="email"
                 name="email"
                 autoComplete="email"
+                required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="you@example.com"
@@ -89,6 +93,7 @@ function SignIn() {
                 autoComplete="current-password"
                 placeholder="Enter your password"
                 className="min-w-0 flex-1 bg-transparent py-4 text-[15px] font-medium normal-case tracking-[0.01em] text-[#1a3a5c] outline-none placeholder:font-normal placeholder:text-[#9bb8cc]"
+                required
               />
               <button
                 type="button"
@@ -118,10 +123,16 @@ function SignIn() {
                 "Google sign-in is not connected to this app yet.",
               )
             }
-            className="flex min-h-14 w-full items-center justify-center gap-3 rounded-2xl border border-[#d7e5ed] bg-white px-5 text-sm font-semibold text-[#29485e] shadow-[0_4px_14px_rgb(31_112_149/7%)] transition duration-200 hover:-translate-y-0.5 hover:border-[#b9d2e0] hover:bg-[#fbfdff] hover:shadow-[0_10px_24px_rgb(31_112_149/12%)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1f7095] active:translate-y-0"
+            className="flex min-h-14 w-full items-center justify-center gap-3 rounded-2xl border border-[#d7e5ed] bg-blue-200 px-5 text-sm font-semibold text-[#29485e] shadow-[0_4px_14px_rgb(31_112_149/7%)] transition duration-200 hover:-translate-y-0.5 hover:border-[#b9d2e0] hover:bg-[#fbfdff] hover:shadow-[0_10px_24px_rgb(31_112_149/12%)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1f7095] active:translate-y-0"
           >
-            <FaGoogle aria-hidden="true" className="text-base text-[#4285f4]" />
-            Continue with Google
+            {" "}
+            <FaGoogle aria-hidden="true" className="text-lg text-[#4285f4]" />
+          </button>
+          <button
+            type="submit"
+            className="flex min-h-14 w-full items-center justify-center gap-3 rounded-2xl border border-[#d7e5ed] bg-blue px-5 text-sm font-semibold text-[#29485e] shadow-[0_4px_14px_rgb(31_112_149/7%)] transition duration-200 hover:-translate-y-0.5 hover:border-[#b9d2e0] hover:bg-[#fbfdff] hover:shadow-[0_10px_24px_rgb(31_112_149/12%)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1f7095] active:translate-y-0"
+          >
+            {loading ? "Signing in" : "Log in"}{" "}
           </button>
           {googleMessage && (
             <p
