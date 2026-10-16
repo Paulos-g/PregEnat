@@ -4,6 +4,7 @@ import {
   googleCallback,
   getMe,
   LogIn,
+  getChild,
 } from "../Controllers/authController.js";
 import passport from "passport";
 import { authMiddleware } from "../Middleware/authMiddleware.js";
@@ -36,6 +37,7 @@ router.get(
   googleCallback,
 );
 router.get("/me", authMiddleware, getMe);
+router.get("/child", authMiddleware, getChild);
 
 router.post("/Login", LogIn);
 

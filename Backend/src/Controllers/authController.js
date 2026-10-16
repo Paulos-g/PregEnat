@@ -4,6 +4,7 @@ import User from "../Model/User.js";
 import dotenv from "dotenv";
 import { Strategy as GoogleStrategy } from "passport-google-oauth20";
 import passport from "passport";
+import BabyCare from "../Model/Babycare-Model.js";
 
 dotenv.config();
 export const register = async (req, res) => {
@@ -128,6 +129,34 @@ export const getMe = async (req, res) => {
 
     return res.status(500).json({
       message: "Failed to get user",
+    });
+  }
+};
+
+export const getChild = async (req, res) => {
+  try {
+    const child = await BabyCare.findOne({
+      user: req.user.id,
+    });
+
+    if (!child) {
+      return res.status(404).json({
+        message: "Child information not found",
+      });
+    }
+
+    return res.status(200).json({
+      name: child.name,
+      sex: child.sex,
+      month: child.month,
+      weight: child.weight,
+      height: child.height,
+    });
+  } catch (error) {
+    console.error("Error getting child information:", error);
+
+    return res.status(500).json({
+      message: "Failed to get child information",
     });
   }
 };
