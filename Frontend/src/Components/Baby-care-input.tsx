@@ -87,7 +87,7 @@ function BabyCareInput() {
         },
         { withCredentials: true },
       );
-      navigate("/");
+      navigate("/baby-dashboard");
     } catch (error) {
       console.error("error at babycare submition", error);
     } finally {
