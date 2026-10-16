@@ -59,7 +59,7 @@ function Profile() {
         <h1 className="truncate text-lg font-semibold text-gray-900">
           {user.firstname}
         </h1>
-        <p className="truncate text-sm text-gray-500">{user.email}</p>
+        {/* <p className="truncate text-sm text-gray-500">{user.email}</p> */}
       </div>
     </div>
   );

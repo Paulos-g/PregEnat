@@ -2,21 +2,6 @@ import { useState, useEffect } from "react";
 import Head from "./HeadText";
 import api from "../lib/axios.js";
 import { useNavigate } from "react-router-dom";
-// Age range options matching the reference dropdown
-const AGE_OPTIONS = [
-  "Newborn (0–1 month)",
-  "1–2 months",
-  "2–3 months",
-  "3–4 months",
-  "4–5 months",
-  "5–6 months",
-  "6–7 months",
-  "7–8 months",
-  "8–9 months",
-  "9–10 months",
-  "10–11 months",
-  "11–12 months",
-];
 
 type User = {
   _id: string;
@@ -58,7 +43,7 @@ function BabyCareInput() {
   }, []);
   const [name, setName] = useState("");
   const [sex, setSex] = useState("");
-  const [month, setMonth] = useState(AGE_OPTIONS[0]);
+  const [month, setMonth] = useState("");
   const [weight, setWeight] = useState("");
   const [height, setHeight] = useState("");
 
@@ -144,11 +129,10 @@ function BabyCareInput() {
                   <button
                     type="button"
                     onClick={() => setSex("Girl")}
-                    className={`flex flex-1 items-center justify-center gap-2 rounded-2xl border px-4 py-3 text-sm font-semibold transition-all duration-200 cursor-pointer ${
-                      sex === "Girl"
+                    className={`flex flex-1 items-center justify-center gap-2 rounded-2xl border px-4 py-3 text-sm font-semibold transition-all duration-200 cursor-pointer ${sex === "Girl"
                         ? "border-[#ee4389] bg-pink-50 text-[#ee4389] shadow-sm ring-2 ring-[#ee4389]/20"
                         : "border-[#e8d5e8] bg-white text-[#3b1227] hover:border-[#ee4389]/50 hover:bg-pink-50/50"
-                    }`}
+                      }`}
                     aria-pressed={sex === "Girl"}
                   >
                     <span role="img" aria-label="girl">
@@ -161,11 +145,10 @@ function BabyCareInput() {
                   <button
                     type="button"
                     onClick={() => setSex("Boy")}
-                    className={`flex flex-1 items-center justify-center gap-2 rounded-2xl border px-4 py-3 text-sm font-semibold transition-all duration-200 cursor-pointer ${
-                      sex === "Boy"
+                    className={`flex flex-1 items-center justify-center gap-2 rounded-2xl border px-4 py-3 text-sm font-semibold transition-all duration-200 cursor-pointer ${sex === "Boy"
                         ? "border-[#1f7095] bg-sky-50 text-[#1f7095] shadow-sm ring-2 ring-[#1f7095]/20"
                         : "border-[#e8d5e8] bg-white text-[#3b1227] hover:border-[#1f7095]/50 hover:bg-sky-50/50"
-                    }`}
+                      }`}
                     aria-pressed={sex === "Boy"}
                   >
                     <span role="img" aria-label="boy">
@@ -179,23 +162,19 @@ function BabyCareInput() {
 
             {/* ── Row 2: Current Age + Weight ── */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-5">
-              {/* Current Age dropdown */}
+              {/* Date of Birth */}
               <div>
-                <label htmlFor="baby-age" className={labelClass}>
-                  Current Age (Months)
+                <label htmlFor="baby-dob" className={labelClass}>
+                  Date of Birth
                 </label>
-                <select
-                  id="baby-age"
+                <input
+                  id="baby-dob"
+                  type="date"
+                  max={new Date().toISOString().split("T")[0]}
                   value={month}
                   onChange={(e) => setMonth(e.target.value)}
                   className={inputClass}
-                >
-                  {AGE_OPTIONS.map((opt) => (
-                    <option key={opt} value={opt}>
-                      {opt}
-                    </option>
-                  ))}
-                </select>
+                />
               </div>
 
               {/* Weight */}
