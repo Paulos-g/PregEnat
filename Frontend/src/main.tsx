@@ -12,6 +12,7 @@ import Register from "./Pages/Register.tsx";
 import Journey from "./Pages/Journey.tsx";
 import ChildJourney from "./Pages/Child-Journey.tsx";
 import Mother from "./Pages/Mother-journey.tsx";
+import BabyDashboard from "./Dashboard/Baby/Baby-page.tsx";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
@@ -27,6 +28,7 @@ createRoot(document.getElementById("root")!).render(
         <Route path="/journey" element={<Journey />} />
         <Route path="/child-journey" element={<ChildJourney />} />
         <Route path="/mother-journey" element={<Mother />} />
+        <Route path="/baby-dashboard" element={<BabyDashboard />} />
       </Routes>
     </BrowserRouter>
   </StrictMode>,

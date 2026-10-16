@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import BabyDashNav from "../../../Dash-Component/BabyDashNav";
 
 type Child = {
   name: string;
@@ -46,10 +47,13 @@ function BabyDashboard() {
   }
 
   return (
-    <div>
-      <h1>Welcome, {child.name}! 👶</h1>
-      <p>Age: {child.month} months</p>
-    </div>
+    <>
+      <BabyDashNav />
+      <div>
+        <h1>Welcome, {child.name}! 👶</h1>
+        <p>Age: {child.month} months</p>
+      </div>
+    </>
   );
 }
 
