@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   FaEnvelope,
   FaEye,
@@ -8,7 +8,7 @@ import {
 } from "react-icons/fa";
 import Nav from "../Components/Nav";
 import api from "../lib/axios.js";
-import { useNavigate } from "react-router-dom";
+import { replace, useNavigate } from "react-router-dom";
 function SignIn() {
   const [showPassword, setShowPassword] = useState(false);
   const [googleMessage, setGoogleMessage] = useState("");
@@ -16,6 +16,25 @@ function SignIn() {
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
+
+  useEffect(() => {
+    const checkUser = async () => {
+      try {
+        const response = await api.get("/auth/me");
+        const user = response.data.user;
+        if (!user.journey) {
+          navigate("/journey");
+        } else if (user.journey === "child") {
+          navigate("/baby-dash", { replace: true });
+        } else if (user.journey === "mother") {
+          navigate("/mother");
+        } else {
+          navigate("/");
+        }
+      } catch (error) {}
+    };
+    checkUser();
+  }, [navigate]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -30,7 +49,7 @@ function SignIn() {
         },
         { withCredentials: true }, // Requests to include coockie created by JWT
       );
-      navigate("/");
+      navigate("/baby-dashboard");
     } catch (error) {
       console.error("Error at sign in form", error);
     } finally {
