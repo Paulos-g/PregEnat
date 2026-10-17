@@ -5,6 +5,7 @@ import {
   getMe,
   LogIn,
   getChild,
+  saveJourney,
 } from "../Controllers/authController.js";
 import passport from "passport";
 import { authMiddleware } from "../Middleware/authMiddleware.js";
@@ -40,5 +41,6 @@ router.get("/me", authMiddleware, getMe);
 router.get("/child", authMiddleware, getChild);
 
 router.post("/Login", LogIn);
+router.patch("/journey", authMiddleware, saveJourney);
 
 export default router;

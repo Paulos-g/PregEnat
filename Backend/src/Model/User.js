@@ -28,6 +28,11 @@ const Userschema = mongoose.Schema(
       type: Boolean,
       default: false,
     },
+    journey: {
+      type: String,
+      enum: ["child", "mother"],
+      default: null,
+    },
     role: {
       type: String,
       enum: ["guest", "admin"],

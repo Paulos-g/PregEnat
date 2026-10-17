@@ -161,6 +161,39 @@ export const getChild = async (req, res) => {
   }
 };
 
+export const saveJourney = async (req, res) => {
+  try {
+    const { journey } = req.body;
+
+    if (!["child", "mother"].includes(journey)) {
+      return res.status(400).json({
+        message: "Invalid journeyy selection",
+      });
+    }
+
+    const user = await User.findByIdAndUpdate(
+      req.user.id,
+      { journey },
+      { new: true, runValidators: true },
+    );
+
+    if (!user) {
+      return res.status(404).json({
+        message: "User not found",
+      });
+    }
+
+    return res.status(200).json({
+      message: "Journey saved successfully",
+      journey: user.journey,
+    });
+  } catch (error) {
+    return res.status(500).json({
+      message: "Failed to save journey",
+    });
+  }
+};
+
 export const LogIn = async (req, res) => {
   try {
     const { email, password } = req.body;
