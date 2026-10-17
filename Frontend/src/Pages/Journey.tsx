@@ -5,6 +5,7 @@ import "aos/dist/aos.css";
 import Nav from "../Components/Nav";
 import Footer from "../Components/Footer";
 import { journeys } from "../Data/Journey-card";
+import api from "../lib/axios.js";
 
 function Journey() {
   const navigate = useNavigate();
@@ -13,6 +14,14 @@ function Journey() {
     AOS.init({ duration: 1200, once: true });
   }, []);
 
+  const handleJourneySelect = async (journey: { id: string; path: string }) => {
+    try {
+      await api.patch("/auth/journey", { journey: journey.id });
+      navigate(journey.path);
+    } catch (error) {
+      console.error("Error saving journey:", error);
+    }
+  };
   return (
     <>
       {/* ── Page shell — same gradient as Home ── */}
@@ -51,8 +60,10 @@ function Journey() {
                 aria-label={`Start ${journey.heading}`}
                 data-aos="fade-up"
                 data-aos-delay={journey.delay}
-                onClick={() => navigate(journey.path)}
-                onKeyDown={(e) => e.key === "Enter" && navigate(journey.path)}
+                onClick={() => handleJourneySelect(journey)}
+                onKeyDown={(e) =>
+                  e.key === "Enter" && handleJourneySelect(journey)
+                }
                 className={`
                   group relative flex flex-col overflow-hidden rounded-4xl border
                   shadow-sm transition duration-500 ease-out cursor-pointer
