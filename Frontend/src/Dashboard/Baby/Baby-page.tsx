@@ -2,6 +2,9 @@ import { useEffect, useState } from "react";
 import BabyDashNav from "../../../Dash-Component/BabyDashNav";
 import Profile from "../../Components/Profile";
 import BabyProgressRing from "../../../Dash-Component/BabyProgressRing";
+import Skeleton from "react-loading-skeleton";
+import "react-loading-skeleton/dist/skeleton.css";
+
 type Child = {
   name: string;
   sex: string;
@@ -40,7 +43,35 @@ function BabyDashboard() {
   }, []);
 
   if (isLoading) {
-    return <h1>Loading...</h1>;
+    return (
+      <>
+        <BabyDashNav />
+        <main
+          className="mx-auto max-w-2xl px-4 py-8"
+          aria-label="Loading baby dashboard"
+          aria-busy="true"
+        >
+          <div className="mb-6">
+            <Profile />
+          </div>
+
+          <div className="mb-4 space-y-2 text-center">
+            <Skeleton width={120} />
+            <div>
+              <Skeleton containerClassName="block" width="80%" height={28} />
+            </div>
+          </div>
+
+          <div className="flex flex-col items-center gap-6 rounded-3xl border border-pink-100 bg-white/80 px-4 py-8 shadow-[0_8px_32px_rgba(238,67,137,0.10)]">
+            <Skeleton circle width={200} height={200} />
+            <div className="w-full space-y-3 text-center">
+              <Skeleton width="70%" height={20} />
+              <Skeleton width="45%" />
+            </div>
+          </div>
+        </main>
+      </>
+    );
   }
 
   if (!child) {
