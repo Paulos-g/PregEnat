@@ -101,7 +101,17 @@ export const googleCallback = async (req, res) => {
       secure: process.env.NODE_ENV === "production",
       maxAge: 24 * 60 * 60 * 1000,
     });
-    return res.redirect("http://localhost:5173/");
+    if (!user.onboardingCompleted) {
+      return res.redirect("http://localhost:5173/journey");
+    }
+
+    if (user.journey === "child") {
+      return res.redirect("http://localhost:5173/baby-dash");
+    }
+    if (user.journey === "mother") {
+      return res.redirect("http://localhost:5173/mother-dash");
+    }
+    return res.redirect("http://localhost:5173/journey");
   } catch (error) {
     console.error("Google callback error:", error);
 

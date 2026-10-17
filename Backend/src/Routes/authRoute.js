@@ -28,13 +28,7 @@ router.get(
     session: false,
     failureRedirect: "http://localhost:5173/login",
   }),
-  (req, res) => {
-    const user = req.user;
-    if (!user.onBoarding) {
-      return res.redirect("http://localhost:5173/journey");
-    }
-    res.redirect("http://localhost:5173/dashboard");
-  },
+
   googleCallback,
 );
 router.get("/me", authMiddleware, getMe);
