@@ -45,6 +45,11 @@ function Register() {
     }
   };
 
+  const handleGoogleSingUp = (e: React.FormEvent) => {
+    e.preventDefault();
+    window.location.href = "http://localhost:5000/api/auth/google";
+  };
+
   return (
     <>
       <Nav />
@@ -210,9 +215,7 @@ function Register() {
 
           <button
             type="button"
-            onClick={() =>
-              setFormMessage("Google sign-in is not connected to this app yet.")
-            }
+            onClick={handleGoogleSingUp}
             className="flex min-h-14 w-full items-center justify-center gap-3 rounded-2xl border border-[#d7e5ed] bg-white px-5 text-sm font-semibold text-[#29485e] shadow-[0_4px_14px_rgb(31_112_149/7%)] transition duration-200 hover:-translate-y-0.5 hover:border-[#b9d2e0] hover:bg-[#fbfdff] hover:shadow-[0_10px_24px_rgb(31_112_149/12%)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1f7095] active:translate-y-0"
           >
             <FaGoogle aria-hidden="true" className="text-base text-[#4285f4]" />
