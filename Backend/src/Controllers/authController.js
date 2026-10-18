@@ -204,6 +204,36 @@ export const saveJourney = async (req, res) => {
   }
 };
 
+export const googleLogin = async (req, res) => {
+  try {
+    const { email } = req.body;
+
+    const userExist = await User.findOne({ email });
+    if (!userExist) {
+      return res.status(401).json({ message: "User doesnt exist" });
+    }
+
+    const accesToken = jwt.sign(
+      {
+        id: userExist._id,
+        role: userExist.role,
+      },
+      process.env.JWT_SECRET_KEY,
+      {
+        expiresIn: "1d",
+      },
+    );
+
+    res.cookie({
+      httpOnly: true,
+      secure: process.env.NODE_ENV === "production",
+      maxAge: 24 * 60 * 60 * 1000,
+    });
+  } catch (error) {
+    console.error("Error at google login", error);
+  }
+};
+
 export const LogIn = async (req, res) => {
   try {
     const { email, password } = req.body;
