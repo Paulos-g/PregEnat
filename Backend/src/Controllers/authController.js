@@ -229,6 +229,7 @@ export const googleLogin = async (req, res) => {
       secure: process.env.NODE_ENV === "production",
       maxAge: 24 * 60 * 60 * 1000,
     });
+    res.status(200).json({ message: "Logged in succesfully" });
   } catch (error) {
     console.error("Error at google login", error);
   }
