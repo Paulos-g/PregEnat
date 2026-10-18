@@ -224,7 +224,7 @@ export const googleLogin = async (req, res) => {
       },
     );
 
-    res.cookie({
+    res.cookie("accesToken", accesToken, {
       httpOnly: true,
       secure: process.env.NODE_ENV === "production",
       maxAge: 24 * 60 * 60 * 1000,
