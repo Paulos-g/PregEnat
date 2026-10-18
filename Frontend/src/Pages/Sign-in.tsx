@@ -49,7 +49,6 @@ function SignIn() {
         },
         { withCredentials: true }, // Requests to include coockie created by JWT
       );
-      navigate("/baby-dashboard");
     } catch (error) {
       console.error("Error at sign in form", error);
     } finally {
@@ -68,7 +67,6 @@ function SignIn() {
         },
         { withCredentials: true }, // Requests to include coockie created by JWT
       );
-      navigate("/baby-dashboard");
     } catch (error) {
       console.error("Error at handle Google login", error);
     } finally {
