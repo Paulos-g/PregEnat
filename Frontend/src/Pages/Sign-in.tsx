@@ -57,6 +57,25 @@ function SignIn() {
     }
   };
 
+  const handleGoogleLogIn = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setLoading(true);
+    try {
+      await api.post(
+        "/auth/Login/google",
+        {
+          email,
+        },
+        { withCredentials: true }, // Requests to include coockie created by JWT
+      );
+      navigate("/baby-dashboard");
+    } catch (error) {
+      console.error("Error at handle Google login", error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
   return (
     <>
       <Nav />
@@ -136,12 +155,8 @@ function SignIn() {
           </div>
 
           <button
-            type="button"
-            onClick={() =>
-              setGoogleMessage(
-                "Google sign-in is not connected to this app yet.",
-              )
-            }
+            type="submit"
+            onClick={handleGoogleLogIn}
             className="flex min-h-14 w-full items-center justify-center gap-3 rounded-2xl border border-[#d7e5ed] bg-blue-200 px-5 text-sm font-semibold text-[#29485e] shadow-[0_4px_14px_rgb(31_112_149/7%)] transition duration-200 hover:-translate-y-0.5 hover:border-[#b9d2e0] hover:bg-[#fbfdff] hover:shadow-[0_10px_24px_rgb(31_112_149/12%)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1f7095] active:translate-y-0"
           >
             {" "}
