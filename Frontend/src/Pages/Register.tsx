@@ -9,7 +9,7 @@ import {
   FaUser,
 } from "react-icons/fa";
 import Nav from "../Components/Nav";
-import api from "../lib/axios.js";
+import api from "../lib/axios";
 import { useNavigate } from "react-router-dom";
 
 function Register() {

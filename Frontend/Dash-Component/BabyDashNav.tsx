@@ -11,10 +11,10 @@ import {
 import PregEnat from "../src/assets/PregEnatLogo.png";
 
 const dashNavItems = [
-    { label: "Dashboard", icon: FaHome, path: "/dashboard/baby" },
-    { label: "Growth", icon: FaChartLine, path: "/dashboard/baby/growth" },
-    { label: "Nutrition", icon: FaAppleAlt, path: "/dashboard/baby/nutrition" },
-    { label: "Baby Care", icon: FaBaby, path: "/dashboard/baby/baby-care" },
+    { label: "Dashboard", icon: FaHome, path: "/baby-dashboard" },
+    { label: "Growth", icon: FaChartLine, path: "/baby-dashboard#growth" },
+    { label: "Nutrition", icon: FaAppleAlt, path: "/nutrition" },
+    { label: "Baby Care", icon: FaBaby, path: "/baby-care" },
 ];
 
 function BabyDashNav() {
@@ -74,7 +74,7 @@ function BabyDashNav() {
                         <NavLink
                             key={label}
                             to={path}
-                            end={path === "/dashboard/baby"}
+                            end={path === "/baby-dashboard"}
                             onClick={() => setIsMenuOpen(false)}
                         >
                             {({ isActive }) => (

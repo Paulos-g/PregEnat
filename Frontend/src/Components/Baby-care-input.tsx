@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import Head from "./HeadText";
-import api from "../lib/axios.js";
+import api from "../lib/axios";
 import { useNavigate } from "react-router-dom";
 
 type User = {

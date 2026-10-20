@@ -5,7 +5,7 @@ import "aos/dist/aos.css";
 import Nav from "../Components/Nav";
 import Footer from "../Components/Footer";
 import { journeys } from "../Data/Journey-card";
-import api from "../lib/axios.js";
+import api from "../lib/axios";
 
 function Journey() {
   const navigate = useNavigate();
