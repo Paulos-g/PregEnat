@@ -8,33 +8,46 @@ import {
 } from "react-icons/fa";
 import Nav from "../Components/Nav";
 import api from "../lib/axios.js";
-import { replace, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
+type User = {
+  _id: string;
+  firstname: string;
+  email: string;
+  journey: string;
+};
+
 function SignIn() {
   const [showPassword, setShowPassword] = useState(false);
-  const [googleMessage, setGoogleMessage] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
+  const [user, setUser] = useState<User | null>(null); // i used the angles to tell that im accepting object
+
   const navigate = useNavigate();
 
+  const redirectUser = async () => {
+    try {
+      const response = await api.get("/auth/me");
+      const currentUser: User = response.data.user;
+      setUser(currentUser);
+      if (!currentUser.journey) {
+        navigate("/journey", { replace: true });
+      } else if (currentUser.journey === "child") {
+        navigate("/baby-dashboard", { replace: true });
+      } else if (currentUser.journey === "mother") {
+        navigate("/mother", { replace: true });
+      } else {
+        navigate("/", { replace: true });
+      }
+    } catch (error) {
+      setUser(null);
+      console.error("Unable to retrieve authenticated user:", error);
+    }
+  };
+
   useEffect(() => {
-    const checkUser = async () => {
-      try {
-        const response = await api.get("/auth/me");
-        const user = response.data.user;
-        if (!user.journey) {
-          navigate("/journey");
-        } else if (user.journey === "child") {
-          navigate("/baby-dash", { replace: true });
-        } else if (user.journey === "mother") {
-          navigate("/mother");
-        } else {
-          navigate("/");
-        }
-      } catch (error) {}
-    };
-    checkUser();
-  }, [navigate]);
+    redirectUser();
+  }, []);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -49,6 +62,7 @@ function SignIn() {
         },
         { withCredentials: true }, // Requests to include coockie created by JWT
       );
+      await redirectUser();
     } catch (error) {
       console.error("Error at sign in form", error);
     } finally {
@@ -166,14 +180,10 @@ function SignIn() {
           >
             {loading ? "Signing in..." : "Log in"}{" "}
           </button>
-          {googleMessage && (
-            <p
-              role="status"
-              className="-mt-2 text-center text-xs text-[#8c5777]"
-            >
-              {googleMessage}
-            </p>
-          )}
+          <p
+            role="status"
+            className="-mt-2 text-center text-xs text-[#8c5777]"
+          ></p>
         </form>
         <span className="mt-6 text-sm text-[#6b8fa8]">
           Dont have an account yet?{" "}
