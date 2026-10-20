@@ -29,6 +29,22 @@ const babySchema = new mongoose.Schema({
     type: Number,
     required: true,
   },
+  growthRecords: [
+    {
+      weight: {
+        type: Number,
+        required: true,
+      },
+      height: {
+        type: Number,
+        required: true,
+      },
+      recordedAt: {
+        type: Date,
+        default: Date.now,
+      },
+    },
+  ],
 });
 
 const BabyCare = mongoose.model("BabyCare", babySchema);

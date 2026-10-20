@@ -161,6 +161,7 @@ export const getChild = async (req, res) => {
       month: child.month,
       weight: child.weight,
       height: child.height,
+      growthRecords: child.growthRecords,
     });
   } catch (error) {
     console.error("Error getting child information:", error);
