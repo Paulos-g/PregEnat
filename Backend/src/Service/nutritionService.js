@@ -29,7 +29,8 @@ export const childDOb = async (userID) => {
 export const children = async () => {
   const child = await BabyCare.find();
 
-  const userId = child.user;
-
-  await childDOb(userId);
+  for (const c of child) {
+    const userId = c.user;
+    await childDOb(userId);
+  }
 };
