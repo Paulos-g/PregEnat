@@ -2,7 +2,7 @@
 
 //Responsible for selecting the correct nutrition plan.
 
-//Receive the baby's information.
+//Receive the baby's information. done
 //Calculate the baby's age in completed calendar months.
 //Determine the appropriate age group.
 //Determine which weekly plan should be sent.
@@ -20,7 +20,9 @@ export const childDOb = async (userID) => {
       return null;
     }
     const childMonth = childInfo.month;
+
     console.log(childMonth);
+    return childMonth;
   } catch (error) {
     console.error("Error at fetching Child data", error);
   }
@@ -33,4 +35,19 @@ export const children = async () => {
     const userId = c.user;
     await childDOb(userId);
   }
+};
+
+const dob = function getAgeInMonths(dob) {
+  const birth = new Date(dob);
+  const currentDate = new Date();
+
+  let months =
+    (currentDate.getFullYear() - birth.getFullYear()) * 12 +
+    (currentDate.getMonth() - birth.getMonth());
+
+  if (currentDate.getDate() < birth.getDate()) {
+    months--;
+  }
+
+  return Math.max(0, months);
 };

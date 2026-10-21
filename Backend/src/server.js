@@ -47,6 +47,6 @@ app.use("/api/journey", babyCareRoute);
 
 //Mother route
 app.use("/api/journey", motherRoute);
-childDOb("6ad3a9bdff290a29941a5b14");
+
 children();
 app.listen(port, () => console.log(`server started on port ${port}`));
