@@ -8,7 +8,7 @@ import passport from "passport";
 import cors from "cors";
 import babyCareRoute from "./Routes/babyCareRoute.js";
 import motherRoute from "./Routes/motherRoute.js";
-import { childDOb } from "./Service/nutritionService.js";
+import { childDOb, children } from "./Service/nutritionService.js";
 try {
   setServers(["1.1.1.1", "8.8.8.8"]); // used because the DNS resolver of windows is unable to resolve the mongodb domain.
 } catch (err) {
@@ -48,4 +48,5 @@ app.use("/api/journey", babyCareRoute);
 //Mother route
 app.use("/api/journey", motherRoute);
 childDOb("6ad3a9bdff290a29941a5b14");
+children();
 app.listen(port, () => console.log(`server started on port ${port}`));

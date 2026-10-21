@@ -25,3 +25,11 @@ export const childDOb = async (userID) => {
     console.error("Error at fetching Child data", error);
   }
 };
+
+export const children = async () => {
+  const child = await BabyCare.find();
+
+  const userId = child.user;
+
+  await childDOb(userId);
+};
