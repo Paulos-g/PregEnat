@@ -47,8 +47,6 @@ export const children = async () => {
   return childrenInfo;
 };
 
-const childMonth = children();
-
 function getAgeInMonths(childMonth) {
   const birth = new Date(childMonth);
   const currentDate = new Date();
@@ -63,3 +61,13 @@ function getAgeInMonths(childMonth) {
 
   return Math.max(0, months);
 }
+
+export const calculateChildrenAge = async () => {
+  const childrenInfo = await children();
+
+  for (const child of childrenInfo) {
+    const ageInMonths = getAgeInMonths(child.childMonth);
+
+    console.log("Baby's age:", ageInMonths, "months");
+  }
+};
