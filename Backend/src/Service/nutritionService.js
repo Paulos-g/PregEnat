@@ -31,14 +31,26 @@ export const childDOb = async (userID) => {
 export const children = async () => {
   const child = await BabyCare.find();
 
+  const childrenInfo = [];
+
   for (const c of child) {
     const userId = c.user;
-    await childDOb(userId);
+
+    const childMonth = await childDOb(userId);
+
+    childrenInfo.push({
+      userId,
+      childMonth,
+    });
   }
+
+  return childrenInfo;
 };
 
-const dob = function getAgeInMonths(dob) {
-  const birth = new Date(dob);
+const childMonth = children();
+
+function getAgeInMonths(childMonth) {
+  const birth = new Date(childMonth);
   const currentDate = new Date();
 
   let months =
@@ -50,4 +62,4 @@ const dob = function getAgeInMonths(dob) {
   }
 
   return Math.max(0, months);
-};
+}
