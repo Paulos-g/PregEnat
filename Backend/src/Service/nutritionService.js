@@ -65,13 +65,17 @@ function getAgeInMonths(childMonth) {
 export const calculateChildrenAge = async () => {
   const childrenInfo = await children();
 
-  let ageInMonths;
+  const childrenAges = [];
 
   for (const child of childrenInfo) {
-    ageInMonths = getAgeInMonths(child.childMonth);
+    const ageInMonths = getAgeInMonths(child.childMonth);
+
+    childrenAges.push({
+      ageInMonths,
+    });
   }
-  console.log("Baby's age:", ageInMonths);
-  return ageInMonths;
+  console.log("Baby's age:", childrenAges);
+  return childrenAges;
 };
 
 export const getNutritionPlan = async () => {
@@ -79,7 +83,11 @@ export const getNutritionPlan = async () => {
 
   const result = foodAndNutrition.filter((baby) => {
     let castedMonth = parseInt(baby.month, 10);
-    return castedMonth === ageInMonth;
+
+    for (const child of ageInMonth) {
+      return ageInMonth.some((child) => castedMonth === child.ageInMonths);
+    }
   });
+
   console.log(result);
 };
