@@ -2,8 +2,8 @@
 
 //Responsible for selecting the correct nutrition plan.
 
-//Receive the baby's information. done
-//Calculate the baby's age in completed calendar months.
+//Receive the baby's information. ✅
+//Calculate the baby's age in completed calendar months. ✅
 //Determine the appropriate age group.
 //Determine which weekly plan should be sent.
 //Search foodAndNutrition for that plan.
@@ -71,3 +71,8 @@ export const calculateChildrenAge = async () => {
     console.log("Baby's age:", ageInMonths, "months");
   }
 };
+
+const result = foodAndNutrition.filter((baby) => {
+  return baby.month === "12 months";
+});
+console.log(result);

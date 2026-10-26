@@ -8,7 +8,6 @@ import passport from "passport";
 import cors from "cors";
 import babyCareRoute from "./Routes/babyCareRoute.js";
 import motherRoute from "./Routes/motherRoute.js";
-import { childDOb, children } from "./Service/nutritionService.js";
 import { calculateChildrenAge } from "./Service/nutritionService.js";
 try {
   setServers(["1.1.1.1", "8.8.8.8"]); // used because the DNS resolver of windows is unable to resolve the mongodb domain.
