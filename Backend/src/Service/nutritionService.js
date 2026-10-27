@@ -15,7 +15,7 @@ import BabyCare from "../Model/Babycare-Model.js";
 
 export const childDOb = async (userID) => {
   try {
-    const childInfo = await BabyCare.findOne({ user: userID });
+    const childInfo = await BabyCare.find({ user: userID });
     if (!childInfo) {
       return null;
     }
