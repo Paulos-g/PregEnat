@@ -15,13 +15,13 @@ import BabyCare from "../Model/Babycare-Model.js";
 
 export const childDOb = async (userID) => {
   try {
-    const childInfo = await BabyCare.find({ user: userID });
+    const childInfo = await BabyCare.findOne({ user: userID });
     if (!childInfo) {
       return null;
     }
     const childMonth = childInfo.month;
 
-    console.log(childMonth);
+    console.log("child Month", childMonth);
     return childMonth;
   } catch (error) {
     console.error("Error at fetching Child data", error);
