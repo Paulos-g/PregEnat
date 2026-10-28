@@ -108,10 +108,7 @@ function SignIn() {
               <label className="auth-field">
                 Email address
                 <span className="auth-input-wrap">
-                  <FaEnvelope
-                    aria-hidden="true"
-                    className="auth-input-icon"
-                  />
+                  <FaEnvelope aria-hidden="true" className="auth-input-icon" />
                   <input
                     type="email"
                     name="email"
@@ -128,10 +125,7 @@ function SignIn() {
               <label className="auth-field">
                 Password
                 <span className="auth-input-wrap">
-                  <FaLock
-                    aria-hidden="true"
-                    className="auth-input-icon"
-                  />
+                  <FaLock aria-hidden="true" className="auth-input-icon" />
                   <input
                     type={showPassword ? "text" : "password"}
                     name="password"
@@ -145,7 +139,9 @@ function SignIn() {
                   <button
                     type="button"
                     onClick={() => setShowPassword((visible) => !visible)}
-                    aria-label={showPassword ? "Hide password" : "Show password"}
+                    aria-label={
+                      showPassword ? "Hide password" : "Show password"
+                    }
                     className="auth-password-toggle"
                   >
                     {showPassword ? (
@@ -169,7 +165,11 @@ function SignIn() {
                 className="auth-secondary-button auth-google-button"
               >
                 {" "}
-                <FaGoogle aria-hidden="true" className="auth-google-icon" />
+                <FaGoogle
+                  aria-hidden="true"
+                  className="auth-google-icon"
+                />{" "}
+                Continue with Google
               </button>
               <button type="submit" className="auth-primary-button">
                 {loading ? "Signing in..." : "Log in"}{" "}
@@ -177,8 +177,7 @@ function SignIn() {
               <p role="status" className="auth-status"></p>
             </form>
             <p className="auth-switch">
-              Dont have an account yet?{" "}
-              <a href="/register">Sing up</a>
+              Dont have an account yet? <a href="/register">Sing up</a>
             </p>
           </section>
           <aside className="auth-visual" aria-label="PregEnat welcome">
