@@ -88,6 +88,7 @@ function SignIn() {
         },
         { withCredentials: true }, // Requests to include coockie created by JWT
       );
+      await redirectUser();
     } catch (error) {
       console.error("Error at handle Google login", error);
     } finally {
@@ -193,7 +194,6 @@ function SignIn() {
                 onClick={handleGoogleLogIn}
                 className="flex min-h-10 w-full items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white px-4 text-sm font-semibold text-slate-700 transition hover:border-pink-300 hover:bg-pink-50/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pink-600"
               >
-                {" "}
                 <FaGoogle
                   aria-hidden="true"
                   className="text-base text-[#4285f4]"
