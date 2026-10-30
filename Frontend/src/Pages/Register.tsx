@@ -5,11 +5,11 @@ import {
   FaEnvelope,
   FaEye,
   FaEyeSlash,
-  FaGoogle,
   FaLock,
   FaPhone,
   FaUser,
 } from "react-icons/fa";
+import { FcGoogle } from "react-icons/fc";
 import Nav from "../Components/Nav";
 import api from "../lib/axios";
 import { useNavigate } from "react-router-dom";
@@ -26,7 +26,7 @@ function Register() {
   const navigate = useNavigate();
 
   useEffect(() => {
-    AOS.init({ duration: 800, once: true, offset: 24 });
+    AOS.init({ duration: 1500, once: true, offset: 24 });
   }, []);
 
   const handleSubmit = async (e: any) => {
@@ -232,10 +232,7 @@ function Register() {
                 onClick={handleGoogleSingUp}
                 className="flex min-h-10 w-full items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white px-4 text-sm font-semibold text-slate-700 transition hover:border-pink-300 hover:bg-pink-50/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pink-600"
               >
-                <FaGoogle
-                  aria-hidden="true"
-                  className="text-base text-[#4285f4]"
-                />
+                <FcGoogle aria-hidden="true" className="text-2xl" />
                 Continue with Google
               </button>
 
