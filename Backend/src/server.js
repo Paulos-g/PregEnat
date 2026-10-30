@@ -8,9 +8,8 @@ import passport from "passport";
 import cors from "cors";
 import babyCareRoute from "./Routes/babyCareRoute.js";
 import motherRoute from "./Routes/motherRoute.js";
-import { getNutritionPlan } from "./Service/nutritionService.js";
 import { Scheduler } from "./Jobs/weeklyNutritionJob.js";
-
+import { testEmailConnection } from "./Service/emailService.js";
 try {
   setServers(["1.1.1.1", "8.8.8.8"]); // used because the DNS resolver of windows is unable to resolve the mongodb domain.
 } catch (err) {
@@ -51,4 +50,5 @@ app.use("/api/journey", babyCareRoute);
 app.use("/api/journey", motherRoute);
 // getNutritionPlan();
 Scheduler();
+testEmailConnection();
 app.listen(port, () => console.log(`server started on port ${port}`));
