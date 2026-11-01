@@ -12,7 +12,6 @@ Sending the email through the chosen provider.
 Reporting whether the provider accepted the request.
 Passing errors back to the calling code when sending fails.*/
 
-import { Scheduler } from "../Jobs/weeklyNutritionJob.js";
 import nodemailer from "nodemailer";
 
 const transporter = nodemailer.createTransport({
@@ -25,17 +24,17 @@ const transporter = nodemailer.createTransport({
   },
 });
 
-export const sendEmail = async () => {
+export const sendEmail = async ({ to, subject, html }) => {
+  if (!to || !subject || !html) {
+    throw new Error("A recipient, subject, and email content are required.");
+  }
+
   try {
     const info = await transporter.sendMail({
       from: `"PregEnat" <${process.env.EMAIL_USER}>`,
-      to: "paulosgirmachew28@gmail.com",
-      subject: "PregEnat Email Test",
-      html: `
-        <h2>Welcome to PregEnat!</h2>
-        <p>Your email service is working successfully.</p>
-        <p>You'll receive weekly nutrition updates here.</p>
-      `,
+      to,
+      subject,
+      html,
     });
     console.log("Email sent successfully:", info.messageId);
 
@@ -49,11 +48,10 @@ export const sendEmail = async () => {
 export const testEmailConnection = async () => {
   try {
     await transporter.verify();
-    await sendEmail();
-
     console.log("Gmail SMTP connection successful!");
   } catch (error) {
     console.error("Gmail connection failed:", error);
   }
 };
 // check by sending the email to your self and later the inteded user
+// trying to send the email to the fetched email testing
