@@ -13,7 +13,7 @@ import PregEnat from "../src/assets/PregEnatLogo.png";
 const dashNavItems = [
     { label: "Dashboard", icon: FaHome, path: "/baby-dashboard" },
     { label: "Growth", icon: FaChartLine, path: "/baby-dashboard#growth" },
-    { label: "Nutrition", icon: FaAppleAlt, path: "/nutrition" },
+    { label: "Nutrition", icon: FaAppleAlt, path: "/baby-nutrition" },
     { label: "Baby Care", icon: FaBaby, path: "/baby-care" },
 ];
 
