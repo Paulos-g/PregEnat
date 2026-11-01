@@ -23,7 +23,7 @@ function Mother() {
           description="Share a few details about your pregnancy so we can personalize your weekly baby updates, nutrition guidance, and care reminders for you and your little one."
         />{" "}
         <br /> <br />
-        <DateCalc />
+        <DateCalc enableSave />
       </div>
     </>
   );

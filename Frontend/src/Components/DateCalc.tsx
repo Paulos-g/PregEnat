@@ -7,23 +7,32 @@ import {
   FaTwitter,
 } from "react-icons/fa";
 import babyImg from "../assets/Babypng.png";
+import api from "../lib/axios";
 
-function DateCalc() {
+type DateCalcProps = {
+  enableSave?: boolean;
+};
+
+function DateCalc({ enableSave = false }: DateCalcProps) {
   const [method, setMethod] = useState("Last Period");
   const [startDate, setStartDate] = useState("");
   const [cycleLength, setCycleLength] = useState<number>(28);
   const [result, setResult] = useState<{
     dueDateFormatted: string;
+    dueDateISO: string;
     weeks: number;
     days: number;
     trimester: string;
   } | null>(null);
+  const [isSaving, setIsSaving] = useState(false);
+  const [saveMessage, setSaveMessage] = useState("");
 
   const calculateDueDate = (e: React.FormEvent) => {
     e.preventDefault();
     if (!startDate) return;
 
-    const baseDate = new Date(startDate);
+    const [year, month, day] = startDate.split("-").map(Number);
+    const baseDate = new Date(year, month - 1, day);
     if (isNaN(baseDate.getTime())) return;
 
     const dueDate = new Date(baseDate);
@@ -60,12 +69,44 @@ function DateCalc() {
       day: "numeric",
     };
 
+    const dueDateISO = `${dueDate.getFullYear()}-${String(
+      dueDate.getMonth() + 1,
+    ).padStart(2, "0")}-${String(dueDate.getDate()).padStart(2, "0")}`;
+
     setResult({
       dueDateFormatted: dueDate.toLocaleDateString("en-US", options),
+      dueDateISO,
       weeks,
       days,
       trimester,
     });
+    setSaveMessage("");
+  };
+
+  const savePregnancyDates = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    if (!result || !startDate) return;
+
+    setIsSaving(true);
+    setSaveMessage("");
+
+    try {
+      await api.post("/journey/mother-journey", {
+        calculationMethod:
+          method === "Last Period" ? "LMP" : "CONCEPTION",
+        lastMenstrualPeriod: method === "Last Period" ? startDate : null,
+        conceptionDate: method === "Conception Date" ? startDate : null,
+        estimatedDueDate: result.dueDateISO,
+      });
+      setSaveMessage("Your pregnancy dates have been saved.");
+    } catch (error) {
+      console.error("Error saving pregnancy dates:", error);
+      setSaveMessage(
+        "We couldn't save your pregnancy dates. Please try again.",
+      );
+    } finally {
+      setIsSaving(false);
+    }
   };
 
   return (
@@ -96,7 +137,11 @@ function DateCalc() {
                 </label>
                 <select
                   value={method}
-                  onChange={(e) => setMethod(e.target.value)}
+                  onChange={(e) => {
+                    setMethod(e.target.value);
+                    setResult(null);
+                    setSaveMessage("");
+                  }}
                   className="w-full rounded-xl border border-gray-300 bg-white px-3.5 py-2.5 text-sm text-gray-700 shadow-xs focus:border-[#B97EB7] focus:outline-hidden focus:ring-2 focus:ring-[#B97EB7]/30"
                 >
                   <option value="Last Period">Last Period</option>
@@ -115,7 +160,11 @@ function DateCalc() {
                   type="date"
                   required
                   value={startDate}
-                  onChange={(e) => setStartDate(e.target.value)}
+                  onChange={(e) => {
+                    setStartDate(e.target.value);
+                    setResult(null);
+                    setSaveMessage("");
+                  }}
                   className="w-full rounded-xl border border-gray-300 bg-white px-3.5 py-2 text-sm text-gray-700 shadow-xs focus:border-[#B97EB7] focus:outline-hidden focus:ring-2 focus:ring-[#B97EB7]/30"
                 />
               </div>
@@ -131,7 +180,11 @@ function DateCalc() {
                     min={20}
                     max={45}
                     value={cycleLength}
-                    onChange={(e) => setCycleLength(Number(e.target.value))}
+                    onChange={(e) => {
+                      setCycleLength(Number(e.target.value));
+                      setResult(null);
+                      setSaveMessage("");
+                    }}
                     className="w-full rounded-xl border border-gray-300 bg-white px-3.5 py-2.5 text-center text-sm text-gray-700 shadow-xs focus:border-[#B97EB7] focus:outline-hidden focus:ring-2 focus:ring-[#B97EB7]/30"
                   />
                 </div>
@@ -165,6 +218,41 @@ function DateCalc() {
                   {result.trimester}
                 </span>
               </div>
+              {enableSave && (
+                <form
+                  onSubmit={savePregnancyDates}
+                  className="mt-5 border-t border-[#F0E2EE] pt-5"
+                >
+                  <label className="flex flex-col gap-1.5 text-xs font-semibold text-[#2D4E68] sm:text-sm">
+                    Estimated due date
+                    <input
+                      type="date"
+                      value={result.dueDateISO}
+                      readOnly
+                      className="w-full rounded-xl border border-[#D8B4D4] bg-[#FDF9FC] px-3.5 py-2.5 text-sm text-gray-700 shadow-xs"
+                    />
+                  </label>
+                  <button
+                    type="submit"
+                    disabled={isSaving}
+                    className="mt-4 flex min-h-11 items-center justify-center rounded-full bg-[#B97EB7] px-6 py-3 text-xs font-bold uppercase tracking-wider text-white shadow-md transition-transform hover:-translate-y-0.5 hover:bg-[#a76da5] disabled:cursor-wait disabled:opacity-60 sm:text-sm"
+                  >
+                    {isSaving ? "Saving..." : "Save pregnancy dates"}
+                  </button>
+                  {saveMessage && (
+                    <p
+                      role="status"
+                      className={`mt-3 text-sm ${
+                        saveMessage.startsWith("Your")
+                          ? "text-emerald-700"
+                          : "text-rose-700"
+                      }`}
+                    >
+                      {saveMessage}
+                    </p>
+                  )}
+                </form>
+              )}
             </div>
           )}
 
