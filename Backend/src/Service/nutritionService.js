@@ -90,6 +90,8 @@ export const getNutritionPlan = async () => {
     for (const child of ageInMonth) {
       return ageInMonth.some((child) => castedMonth === child.ageInMonths);
     }
+
+    return result;
   });
 
   console.log(result);
