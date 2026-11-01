@@ -6,25 +6,27 @@ const motherSchema = new mongoose.Schema(
       type: mongoose.Schema.Types.ObjectId,
       ref: "User",
       required: true,
-      unique: true,
     },
 
-    method: {
+    calculationMethod: {
       type: String,
-      enum: ["Last Period", "Conception Date", "Due Date"],
+      enum: ["LMP", "CONCEPTION"],
       required: true,
     },
 
-    startDate: {
+    lastMenstrualPeriod: {
+      type: Date,
+      default: null,
+    },
+
+    conceptionDate: {
+      type: Date,
+      default: null,
+    },
+
+    estimatedDueDate: {
       type: Date,
       required: true,
-    },
-
-    cycleLength: {
-      type: Number,
-      min: 20,
-      max: 45,
-      default: 28,
     },
   },
   {

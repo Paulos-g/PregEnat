@@ -1,5 +1,7 @@
 import BabyCare from "../Model/Babycare-Model.js";
 import User from "../Model/User.js";
+import { getCurrentWeeklyNutritionPlan } from "../Service/nutritionService.js";
+
 export const PostBabyCare = async (req, res) => {
   try {
     const { name, sex, month, weight, height } = req.body;
@@ -25,6 +27,24 @@ export const PostBabyCare = async (req, res) => {
     return res
       .status(500)
       .json({ error: error.message || "Failed to save baby care profile" });
+  }
+};
+
+export const getChildNutrition = async (req, res) => {
+  try {
+    const nutrition = await getCurrentWeeklyNutritionPlan(req.user.id);
+    if (!nutrition) {
+      return res.status(404).json({
+        message: "Child information not found",
+      });
+    }
+
+    return res.status(200).json(nutrition);
+  } catch (error) {
+    console.error("Error getting child's weekly nutrition:", error);
+    return res.status(500).json({
+      message: "Failed to get child's weekly nutrition",
+    });
   }
 };
 

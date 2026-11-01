@@ -134,3 +134,80 @@ export const getNutritionPlan = async () => {
     }
   }
 };
+
+const getMonthAnniversary = (birthDate, monthsAfterBirth) => {
+  const monthIndex = birthDate.getMonth() + monthsAfterBirth;
+  const year = birthDate.getFullYear() + Math.floor(monthIndex / 12);
+  const month = monthIndex % 12;
+  const day = Math.min(
+    birthDate.getDate(),
+    new Date(year, month + 1, 0).getDate(),
+  );
+
+  return new Date(year, month, day);
+};
+
+const parseBirthDate = (value) => {
+  const datePart = value.slice(0, 10);
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(datePart);
+  if (!match) {
+    return new Date(Number.NaN);
+  }
+
+  const [, year, month, day] = match.map(Number);
+  const birthDate = new Date(year, month - 1, day);
+  if (
+    birthDate.getFullYear() !== year ||
+    birthDate.getMonth() !== month - 1 ||
+    birthDate.getDate() !== day
+  ) {
+    return new Date(Number.NaN);
+  }
+
+  return birthDate;
+};
+
+export const getCurrentWeeklyNutritionPlan = async (userId) => {
+  const child = await BabyCare.findOne({ user: userId });
+  if (!child) {
+    return null;
+  }
+
+  const birthDate = parseBirthDate(child.month);
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+
+  if (Number.isNaN(birthDate.getTime()) || birthDate > today) {
+    throw new Error("The child's date of birth is invalid.");
+  }
+
+  let ageInMonths =
+    (today.getFullYear() - birthDate.getFullYear()) * 12 +
+    today.getMonth() -
+    birthDate.getMonth();
+
+  if (today < getMonthAnniversary(birthDate, ageInMonths)) {
+    ageInMonths--;
+  }
+
+  const currentMonthStart = getMonthAnniversary(birthDate, ageInMonths);
+  const daysIntoMonth = Math.floor(
+    (today.getTime() - currentMonthStart.getTime()) / (24 * 60 * 60 * 1000),
+  );
+  const weekNumber = Math.min(Math.floor(daysIntoMonth / 7) + 1, 4);
+  const nutritionMonth = ageInMonths + 1;
+  const plan = foodAndNutrition.find(
+    (item) =>
+      Number.parseInt(item.month, 10) === nutritionMonth &&
+      Number.parseInt(item.week.replace("Week ", ""), 10) === weekNumber,
+  );
+
+  return {
+    babyName: child.name,
+    ageInMonths,
+    month: nutritionMonth,
+    week: weekNumber,
+    plan: plan ?? null,
+    disclaimer,
+  };
+};
