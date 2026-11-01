@@ -9,9 +9,9 @@
 //Search foodAndNutrition for that plan.
 //Return the matching nutrition information.
 
-import foodAndNutrition from "../Data/foodAndNutrition.js";
-import User from "../Model/User.js";
+import foodAndNutrition, { disclaimer } from "../Data/foodAndNutrition.js";
 import BabyCare from "../Model/Babycare-Model.js";
+import { sendEmail } from "./emailService.js";
 
 export const childDOb = async (userID) => {
   try {
@@ -22,10 +22,11 @@ export const childDOb = async (userID) => {
     if (!childInfo) {
       return null;
     }
-    const childMonth = childInfo.month;
-
-    console.log("child Month", childMonth);
-    return childMonth;
+    return {
+      childMonth: childInfo.month,
+      email: childInfo.user?.email,
+      babyName: childInfo.name,
+    };
   } catch (error) {
     console.error("Error at fetching Child data", error);
   }
@@ -39,11 +40,14 @@ export const children = async () => {
   for (const c of child) {
     const userId = c.user;
 
-    const childMonth = await childDOb(userId);
+    const childInfo = await childDOb(userId);
+    if (!childInfo) {
+      continue;
+    }
 
     childrenInfo.push({
       userId,
-      childMonth,
+      ...childInfo,
     });
   }
 
@@ -74,6 +78,7 @@ export const calculateChildrenAge = async () => {
     const ageInMonths = getAgeInMonths(child.childMonth);
 
     childrenAges.push({
+      ...child,
       ageInMonths,
     });
   }
@@ -81,18 +86,51 @@ export const calculateChildrenAge = async () => {
   return childrenAges;
 };
 
+const formatNutritionPlan = (babyName, plans) => `
+  <h2>Weekly nutrition plan for ${babyName}</h2>
+  ${plans
+    .map(
+      (plan) => `
+        <h3>${plan.title}</h3>
+        <p><strong>Meals:</strong> ${plan.meals.join(", ")}</p>
+        <p><strong>Meal times:</strong> ${plan.mealTimes.join(", ")}</p>
+        <p><strong>Ingredients:</strong> ${plan.ingredients.join(", ")}</p>
+        <p><strong>Preparation:</strong> ${plan.preparation}</p>
+        <p><strong>Nutrition:</strong> ${plan.nutrition.join(", ")}</p>
+        <p><strong>Supplement guidance:</strong> ${plan.supplementGuidance}</p>
+        <p><strong>Safety notes:</strong></p>
+        <ul>${plan.safetyNotes.map((note) => `<li>${note}</li>`).join("")}</ul>
+      `,
+    )
+    .join("")}
+  <p><em>${disclaimer}</em></p>
+`;
+
 export const getNutritionPlan = async () => {
-  const ageInMonth = await calculateChildrenAge();
+  const childrenAges = await calculateChildrenAge();
 
-  const result = foodAndNutrition.filter((baby) => {
-    let castedMonth = parseInt(baby.month, 10);
-
-    for (const child of ageInMonth) {
-      return ageInMonth.some((child) => castedMonth === child.ageInMonths);
+  for (const child of childrenAges) {
+    if (!child.email) {
+      console.warn(`No email address found for baby ${child.babyName}.`);
+      continue;
     }
 
-    return result;
-  });
+    const plans = foodAndNutrition.filter(
+      (plan) => parseInt(plan.month, 10) === child.ageInMonths,
+    );
+    if (plans.length === 0) {
+      console.warn(`No nutrition plan found for ${child.ageInMonths} months.`);
+      continue;
+    }
 
-  console.log(result);
+    try {
+      await sendEmail({
+        to: child.email,
+        subject: `PregEnat nutrition plan for ${child.babyName}`,
+        html: formatNutritionPlan(child.babyName, plans),
+      });
+    } catch (error) {
+      console.error(`Failed to send nutrition plan to ${child.email}:`, error);
+    }
+  }
 };

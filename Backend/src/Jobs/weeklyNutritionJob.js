@@ -3,7 +3,7 @@ import { getNutritionPlan } from "../Service/nutritionService.js";
 
 export const Scheduler = () => {
   cron.schedule(
-    "* * * * *",
+    "0 9 * * 1",
     async () => {
       console.log("Running weekly nutrition job...");
 
