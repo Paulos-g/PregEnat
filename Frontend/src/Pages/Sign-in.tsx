@@ -1,6 +1,9 @@
 import { useEffect, useState } from "react";
+import { isAxiosError } from "axios";
 import AOS from "aos";
 import "aos/dist/aos.css";
+import { ToastContainer, toast } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
 import { FaEnvelope, FaEye, FaEyeSlash, FaLock } from "react-icons/fa";
 import Nav from "../Components/Nav";
 import api from "../lib/axios";
@@ -68,6 +71,18 @@ function SignIn() {
       await redirectUser();
     } catch (error) {
       console.error("Error at sign in form", error);
+      if (
+        isAxiosError(error) &&
+        error.response?.status === 401 &&
+        error.response.data?.message === "Please Create an account"
+      ) {
+        toast.error(
+          "No account found for this email. Please create an account.",
+          {
+            autoClose: false,
+          },
+        );
+      }
     } finally {
       setLoading(false);
     }
@@ -95,6 +110,7 @@ function SignIn() {
   return (
     <>
       <Nav />
+      <ToastContainer position="top-right" closeButton />
       <main className="min-h-screen bg-slate-100 px-4 pb-8 pt-28 sm:px-6 lg:grid lg:place-items-center lg:px-8 lg:pb-10">
         <div className="mx-auto grid w-full max-w-6xl overflow-hidden rounded-2xl border border-white/80 bg-white shadow-[0_24px_70px_rgba(37,39,78,0.12)] lg:grid-cols-2">
           <section
