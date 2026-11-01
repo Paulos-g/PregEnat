@@ -15,6 +15,7 @@ import Mother from "./Pages/Mother-journey.tsx";
 import BabyDashboard from "./Dashboard/Baby/Baby-page.tsx";
 import BabyNutritionPage from "./Dashboard/Baby/NutritionPage.tsx";
 import About from "./Pages/About.tsx";
+import ScrollToTopButton from "./Components/ScrollToTopButton.tsx";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
@@ -34,6 +35,7 @@ createRoot(document.getElementById("root")!).render(
         <Route path="/baby-nutrition" element={<BabyNutritionPage />} />
         <Route path="/about" element={<About />} />
       </Routes>
+      <ScrollToTopButton />
     </BrowserRouter>
   </StrictMode>,
 );

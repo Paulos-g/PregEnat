@@ -1,10 +1,4 @@
-import {
-  FaArrowUp,
-  FaFacebookF,
-  FaInstagram,
-  FaTwitter,
-  FaYoutube,
-} from "react-icons/fa";
+import { FaFacebookF, FaInstagram, FaTwitter, FaYoutube } from "react-icons/fa";
 import PregEnat from "../assets/PregEnatLogo.png";
 
 const exploreLinks = [
@@ -56,8 +50,8 @@ function Footer() {
               </strong>
             </a>
             <p className="mt-5 max-w-82.5 text-base leading-7">
-              Nurturing mothers from the first heartbeat through your baby&apos;s
-              first year.
+              Nurturing mothers from the first heartbeat through your
+              baby&apos;s first year.
             </p>
             <div className="mt-7 flex gap-3">
               {[FaFacebookF, FaInstagram, FaTwitter, FaYoutube].map((Icon) => (
@@ -94,13 +88,6 @@ function Footer() {
           </div>
         </div>
       </div>
-      <a
-        className="fixed bottom-6 right-6 z-50 grid size-14 place-items-center rounded-full bg-pink-500 text-xl text-white shadow-[0_10px_24px_rgb(236_85_155/35%)] transition hover:-translate-y-1 hover:bg-pink-600"
-        href="#home"
-        aria-label="Back to top"
-      >
-        <FaArrowUp />
-      </a>
     </footer>
   );
 }
