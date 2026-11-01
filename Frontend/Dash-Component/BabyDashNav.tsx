@@ -1,10 +1,9 @@
 import { useState } from "react";
-import { NavLink } from "react-router-dom";
+import { NavLink, useLocation } from "react-router-dom";
 import {
     FaHome,
     FaChartLine,
     FaAppleAlt,
-    FaBaby,
     FaBars,
     FaTimes,
 } from "react-icons/fa";
@@ -14,11 +13,11 @@ const dashNavItems = [
     { label: "Dashboard", icon: FaHome, path: "/baby-dashboard" },
     { label: "Growth", icon: FaChartLine, path: "/baby-dashboard#growth" },
     { label: "Nutrition", icon: FaAppleAlt, path: "/baby-nutrition" },
-    { label: "Baby Care", icon: FaBaby, path: "/baby-care" },
 ];
 
 function BabyDashNav() {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
+    const location = useLocation();
 
     return (
         <header className="sticky top-0 z-50 w-full">
@@ -75,21 +74,32 @@ function BabyDashNav() {
                             key={label}
                             to={path}
                             end={path === "/baby-dashboard"}
-                            onClick={() => setIsMenuOpen(false)}
+                            onClick={(event) => {
+                                setIsMenuOpen(false);
+                                if (
+                                    label === "Growth" &&
+                                    location.pathname === "/baby-dashboard"
+                                ) {
+                                    event.preventDefault();
+                                    document
+                                        .getElementById("growth")
+                                        ?.scrollIntoView({ behavior: "smooth" });
+                                }
+                            }}
                         >
                             {({ isActive }) => (
                                 <span
                                     className={`
                     flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold
                     whitespace-nowrap transition-all duration-200 my-0.5 sm:my-0
-                    ${isActive
+                    ${isActive && label !== "Growth"
                                             ? "bg-gradient-to-r from-[#ee4389] to-[#d63578] text-white shadow-[0_4px_14px_rgb(238_67_137_/_35%)]"
                                             : "text-[#8c5777] hover:bg-pink-50 hover:text-[#ce2974]"
                                         }
                   `}
                                 >
                                     <Icon
-                                        className={`text-base ${isActive ? "text-white" : "text-pink-400"}`}
+                                        className={`text-base ${isActive && label !== "Growth" ? "text-white" : "text-pink-400"}`}
                                         aria-hidden="true"
                                     />
                                     {label}

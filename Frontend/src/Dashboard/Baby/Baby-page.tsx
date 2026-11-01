@@ -230,7 +230,7 @@ function BabyDashboard() {
             </div>
           </section>
 
-          <section id="growth" aria-labelledby="growth-heading">
+          <section aria-labelledby="growth-heading">
             <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
               <div>
                 <p className="mb-1 text-xs font-bold uppercase tracking-[0.18em] text-[#d34b87]">
@@ -319,7 +319,10 @@ function BabyDashboard() {
             </div>
           </section>
 
-          <section className="mt-8 overflow-hidden rounded-[26px] border border-pink-100 bg-white/85 shadow-[0_12px_35px_rgba(238,67,137,0.08)]">
+          <section
+            id="growth"
+            className="mt-8 scroll-mt-24 overflow-hidden rounded-[26px] border border-pink-100 bg-white/85 shadow-[0_12px_35px_rgba(238,67,137,0.08)]"
+          >
             <div className="border-b border-pink-50 px-6 py-5 sm:px-8">
               <div className="flex items-center gap-3">
                 <span className="grid size-10 place-items-center rounded-xl bg-violet-50 text-violet-500">
