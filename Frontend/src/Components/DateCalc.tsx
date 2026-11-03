@@ -14,7 +14,7 @@ type DateCalcProps = {
 };
 
 function DateCalc({ enableSave = false }: DateCalcProps) {
-  const [method, setMethod] = useState("Last Period");
+  const [method, setMethod] = useState<"LMP" | "CONCEPTION">("LMP");
   const [startDate, setStartDate] = useState("");
   const [cycleLength, setCycleLength] = useState<number>(28);
   const [result, setResult] = useState<{
@@ -37,7 +37,7 @@ function DateCalc({ enableSave = false }: DateCalcProps) {
 
     const dueDate = new Date(baseDate);
 
-    if (method === "Last Period") {
+    if (method === "LMP") {
       const daysToAdd = 280 + (cycleLength - 28);
       dueDate.setDate(dueDate.getDate() + daysToAdd);
     } else {
@@ -46,7 +46,7 @@ function DateCalc({ enableSave = false }: DateCalcProps) {
 
     const today = new Date();
     const lmpDate =
-      method === "Last Period"
+      method === "LMP"
         ? new Date(baseDate)
         : new Date(baseDate.getTime() - 14 * 24 * 60 * 60 * 1000);
 
@@ -92,10 +92,8 @@ function DateCalc({ enableSave = false }: DateCalcProps) {
 
     try {
       await api.post("/journey/mother-journey", {
-        calculationMethod:
-          method === "Last Period" ? "LMP" : "CONCEPTION",
-        lastMenstrualPeriod: method === "Last Period" ? startDate : null,
-        conceptionDate: method === "Conception Date" ? startDate : null,
+        calculationMethod: method,
+        originalDate: startDate,
         estimatedDueDate: result.dueDateISO,
       });
       setSaveMessage("Your pregnancy dates have been saved.");
@@ -136,28 +134,34 @@ function DateCalc({ enableSave = false }: DateCalcProps) {
                   Calculate Date Based On:
                 </label>
                 <select
+                  name="calculationMethod"
                   value={method}
                   onChange={(e) => {
-                    setMethod(e.target.value);
+                    setMethod(
+                      e.target.value === "CONCEPTION" ? "CONCEPTION" : "LMP",
+                    );
                     setResult(null);
                     setSaveMessage("");
                   }}
                   className="w-full rounded-xl border border-gray-300 bg-white px-3.5 py-2.5 text-sm text-gray-700 shadow-xs focus:border-[#B97EB7] focus:outline-hidden focus:ring-2 focus:ring-[#B97EB7]/30"
                 >
-                  <option value="Last Period">Last Period</option>
-                  <option value="Conception Date">Conception Date</option>
+                  <option value="LMP">Last Period</option>
+                  <option value="CONCEPTION">Conception Date</option>
                 </select>
               </div>
 
               {/* Date Input */}
               <div className="flex flex-col gap-1.5 flex-1 min-w-[180px]">
                 <label className="text-xs sm:text-sm font-semibold text-[#2D4E68]">
-                  {method === "Last Period"
-                    ? "First Day of Last Period*"
-                    : "Conception Date*"}
+                  {enableSave
+                    ? "Original Date*"
+                    : method === "LMP"
+                      ? "First Day of Last Period*"
+                      : "Conception Date*"}
                 </label>
                 <input
                   type="date"
+                  name="originalDate"
                   required
                   value={startDate}
                   onChange={(e) => {
@@ -170,7 +174,7 @@ function DateCalc({ enableSave = false }: DateCalcProps) {
               </div>
 
               {/* Cycle Length Input */}
-              {method === "Last Period" && (
+              {!enableSave && method === "LMP" && (
                 <div className="flex flex-col gap-1.5 w-24 sm:w-28">
                   <label className="text-xs sm:text-sm font-semibold text-[#2D4E68]">
                     Cycle Length
@@ -227,6 +231,7 @@ function DateCalc({ enableSave = false }: DateCalcProps) {
                     Estimated due date
                     <input
                       type="date"
+                      name="estimatedDueDate"
                       value={result.dueDateISO}
                       readOnly
                       className="w-full rounded-xl border border-[#D8B4D4] bg-[#FDF9FC] px-3.5 py-2.5 text-sm text-gray-700 shadow-xs"
