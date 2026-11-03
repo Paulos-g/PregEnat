@@ -14,7 +14,7 @@ import Nav from "../Components/Nav";
 import api from "../lib/axios";
 import { useNavigate } from "react-router-dom";
 import transformationImage from "../assets/90 Before & After Pics Of Mothers Going Through The Most Beautiful Transformation.jpg";
-
+import Spinner from "../Components/Spinner";
 function Register() {
   const [showPasswords, setShowPasswords] = useState(false);
   const [formMessage, setFormMessage] = useState("");
@@ -216,9 +216,16 @@ function Register() {
 
               <button
                 type="submit"
-                className="mt-1 min-h-11 w-full rounded-lg bg-gradient-to-r from-pink-600 to-rose-500 px-4 text-sm font-semibold text-white shadow-md shadow-pink-500/20 transition hover:-translate-y-0.5 hover:from-pink-700 hover:to-rose-600 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pink-600"
+                className="flex min-h-11 w-full items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-pink-600 to-rose-500 px-4 text-sm font-semibold text-white shadow-md shadow-pink-500/20 transition hover:-translate-y-0.5 hover:from-pink-700 hover:to-rose-600 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pink-600"
               >
-                Create account
+                {isLoading ? (
+                  <>
+                    <Spinner size={18} />
+                    Creating account...
+                  </>
+                ) : (
+                  "Create Account"
+                )}
               </button>
 
               <div className="flex items-center gap-3 text-center text-[0.68rem] font-medium text-slate-500">

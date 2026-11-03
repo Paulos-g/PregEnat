@@ -10,7 +10,7 @@ import api from "../lib/axios";
 import { useNavigate } from "react-router-dom";
 import transformationImage from "../assets/90 Before & After Pics Of Mothers Going Through The Most Beautiful Transformation.jpg";
 import { FcGoogle } from "react-icons/fc";
-
+import Spinner from "../Components/Spinner";
 type User = {
   _id: string;
   firstname: string;
@@ -190,9 +190,16 @@ function SignIn() {
               </label>
               <button
                 type="submit"
-                className="min-h-11 w-full rounded-lg bg-gradient-to-r from-pink-600 to-rose-500 px-4 text-sm font-semibold text-white shadow-md shadow-pink-500/20 transition hover:-translate-y-0.5 hover:from-pink-700 hover:to-rose-600 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pink-600"
+                className="flex min-h-11 w-full items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-pink-600 to-rose-500 px-4 text-sm font-semibold text-white shadow-md shadow-pink-500/20 transition hover:-translate-y-0.5 hover:from-pink-700 hover:to-rose-600 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pink-600"
               >
-                {loading ? "Signing in..." : "Log in"}{" "}
+                {loading ? (
+                  <>
+                    <Spinner size={18} />
+                    Signing...
+                  </>
+                ) : (
+                  "Sign In"
+                )}
               </button>
 
               <div className="flex items-center gap-3 text-center text-[0.68rem] font-medium text-slate-500">
