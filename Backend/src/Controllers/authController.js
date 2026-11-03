@@ -143,6 +143,15 @@ export const getMe = async (req, res) => {
   }
 };
 
+export const logout = (req, res) => {
+  res.clearCookie("accesToken", {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
+    path: "/",
+  });
+  return res.status(200).json({ message: "Logged out successfully." });
+};
+
 export const getChild = async (req, res) => {
   try {
     const child = await BabyCare.findOne({

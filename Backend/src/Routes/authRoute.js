@@ -3,6 +3,7 @@ import {
   register,
   googleCallback,
   getMe,
+  logout,
   LogIn,
   getChild,
   saveJourney,
@@ -33,6 +34,7 @@ router.get(
   googleCallback,
 );
 router.get("/me", authMiddleware, getMe);
+router.post("/logout", logout);
 router.get("/child", authMiddleware, getChild);
 
 router.post("/Login", LogIn);
