@@ -17,6 +17,10 @@ import BabyNutritionPage from "./Dashboard/Baby/NutritionPage.tsx";
 import About from "./Pages/About.tsx";
 import ScrollToTopButton from "./Components/ScrollToTopButton.tsx";
 
+if (window.localStorage.getItem("pregenat-theme") === "dark") {
+  document.documentElement.classList.add("dark");
+}
+
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <BrowserRouter>

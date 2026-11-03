@@ -12,6 +12,7 @@ import {
 } from "react-icons/fa";
 import PregEnat from "../assets/PregEnatLogo.png";
 import { useEffect } from "react";
+import ThemeToggle from "./ThemeToggle";
 type User = {
   _id: string;
   firstname: string;
@@ -126,6 +127,7 @@ function Nav() {
               </NavLink>
             ))}
           </div>
+          <ThemeToggle />
           {user === null ? (
             <div className="grid grid-cols-2 gap-2.5 min-[761px]:flex min-[761px]:gap-3.5">
               <a

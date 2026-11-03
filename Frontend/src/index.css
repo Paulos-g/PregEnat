@@ -37,3 +37,223 @@ a {
   color: inherit;
   text-decoration: none;
 }
+
+html.dark {
+  color-scheme: dark;
+  --color-pink-50: #281a24;
+  --color-pink-100: #35202d;
+  --color-pink-200: #4a2b3c;
+  --color-pink-300: #68384f;
+  --color-pink-500: #5e0034;
+  --color-pink-700: #f2c3d8;
+  --color-pink-800: #f5d9e6;
+  --color-pink-900: #faeaf1;
+
+  --color-rose-50: #281a21;
+  --color-rose-100: #38212c;
+  --color-rose-200: #4a2b39;
+  --color-rose-300: #67384d;
+  --color-rose-700: #f3c4d2;
+  --color-rose-800: #f6dbe4;
+  --color-rose-900: #faeaf0;
+
+  --color-sky-50: #18232b;
+  --color-sky-100: #1d2d38;
+  --color-sky-200: #29404e;
+  --color-sky-300: #39586b;
+  --color-sky-700: #c5e5f4;
+  --color-sky-800: #d9edf6;
+  --color-sky-900: #eaf5fa;
+
+  --color-blue-50: #18212d;
+  --color-blue-100: #1e2b3b;
+  --color-blue-200: #2b3d55;
+  --color-blue-300: #3c5372;
+  --color-blue-700: #c8d8f6;
+  --color-blue-800: #dce6fa;
+  --color-blue-900: #edf2fc;
+
+  --color-slate-50: #19161c;
+  --color-slate-100: #211d25;
+  --color-slate-200: #302a35;
+  --color-slate-300: #49414d;
+  --color-slate-600: #c3b9c7;
+  --color-slate-700: #ded5e2;
+  --color-slate-800: #eee8f0;
+  --color-slate-900: #f7f2f8;
+
+  --color-gray-50: #19161c;
+  --color-gray-100: #211d25;
+  --color-gray-200: #302a35;
+  --color-gray-300: #49414d;
+  --color-gray-600: #c3b9c7;
+  --color-gray-700: #ded5e2;
+  --color-gray-800: #eee8f0;
+  --color-gray-900: #f7f2f8;
+
+  --color-purple-50: #211b2b;
+  --color-purple-100: #2c233a;
+  --color-purple-200: #403151;
+  --color-purple-700: #dfd1f6;
+  --color-purple-800: #ede5fa;
+
+  --color-violet-50: #211b2b;
+  --color-violet-100: #2c233a;
+  --color-violet-200: #403151;
+  --color-violet-700: #dfd1f6;
+  --color-violet-800: #ede5fa;
+
+  --color-orange-50: #2b211b;
+  --color-orange-100: #3a2a20;
+  --color-orange-200: #513a29;
+  --color-orange-700: #f3d0ae;
+  --color-orange-800: #f7e3ce;
+
+  --color-amber-50: #2c2619;
+  --color-amber-100: #3b311e;
+  --color-amber-200: #534428;
+  --color-amber-700: #f2dda8;
+  --color-amber-800: #f6eacb;
+
+  --color-teal-50: #182724;
+  --color-teal-100: #1d332e;
+  --color-teal-200: #294942;
+  --color-teal-700: #bde8d9;
+  --color-teal-800: #d5f1e7;
+
+  --color-emerald-50: #182720;
+  --color-emerald-100: #1d3428;
+  --color-emerald-200: #294b39;
+  --color-emerald-700: #bfe9d0;
+  --color-emerald-800: #d7f2e1;
+
+  --color-green-50: #182720;
+  --color-green-100: #1d3428;
+  --color-green-200: #294b39;
+  --color-green-700: #bfe9d0;
+  --color-green-800: #d7f2e1;
+
+  --color-red-50: #2c1b20;
+  --color-red-100: #3d222a;
+  --color-red-200: #542b36;
+  --color-red-700: #f3c4ce;
+  --color-red-800: #f7dce2;
+
+  --color-indigo-50: #1d1e2c;
+  --color-indigo-100: #27283a;
+  --color-indigo-200: #393b54;
+  --color-indigo-700: #d1d2f3;
+  --color-indigo-800: #e3e3f8;
+
+  background-color: #171319;
+  color: #f2eaf0;
+}
+
+html.dark body,
+html.dark #root {
+  background-color: #171319;
+  color: #f2eaf0;
+}
+
+html.dark [class~="bg-white"],
+html.dark [class~="bg-white/50"],
+html.dark [class~="bg-white/65"],
+html.dark [class~="bg-white/70"],
+html.dark [class~="bg-white/75"],
+html.dark [class~="bg-white/80"],
+html.dark [class~="bg-white/85"],
+html.dark [class~="bg-white/90"],
+html.dark [class~="bg-white/95"] {
+  background-color: #211a22;
+}
+
+html.dark [class*="bg-[#fff"],
+html.dark [class*="bg-[#FFF"],
+html.dark [class*="bg-[#f"],
+html.dark [class*="bg-[#F"],
+html.dark [class*="bg-[#e0"],
+html.dark [class*="bg-[#e8"],
+html.dark [class*="bg-[#ec"],
+html.dark [class*="bg-[#EC"],
+html.dark [class*="bg-[#dc"],
+html.dark [class*="bg-[#d7"] {
+  background-color: #29202a;
+}
+
+html.dark [class*="bg-[#fff7fc]"] {
+  background-color: rgb(36 26 37 / 92%);
+}
+
+html.dark [class*="from-[#f"],
+html.dark [class*="via-[#f"],
+html.dark [class*="to-[#d6"],
+html.dark [class*="to-[#da"],
+html.dark [class*="to-[#e8"],
+html.dark [class*="to-[#eff"],
+html.dark [class*="to-[#fc"] {
+  background-image: linear-gradient(135deg, #211922, #29202a) !important;
+}
+
+html.dark [class*="bg-[radial-gradient"]:not(footer),
+html.dark [class*="bg-[linear-gradient"]:not(footer) {
+  background-color: #171319;
+  background-image:
+    radial-gradient(ellipse at 12% 18%, rgb(94 0 52 / 24%), transparent 40%),
+    radial-gradient(ellipse at 88% 26%, rgb(52 83 105 / 24%), transparent 42%),
+    linear-gradient(135deg, #1c1720, #171c25 55%, #171319);
+}
+
+html.dark [class*="border-white"] {
+  border-color: rgb(226 207 224 / 16%);
+}
+
+html.dark [class*="border-[#e"],
+html.dark [class*="border-[#D"],
+html.dark [class*="border-[#F"],
+html.dark [class*="border-[#f"] {
+  border-color: #493543;
+}
+
+html.dark [class*="text-[#0"],
+html.dark [class*="text-[#1"],
+html.dark [class*="text-[#2"],
+html.dark [class*="text-[#3"],
+html.dark [class*="text-[#4"],
+html.dark [class*="text-[#5"],
+html.dark [class*="text-[#6"],
+html.dark [class*="text-[#7"],
+html.dark [class*="text-[#8"],
+html.dark [class*="text-[#9"],
+html.dark [class*="text-[#a"],
+html.dark [class*="text-[#A"] {
+  color: #e4dbe4;
+}
+
+html.dark [class~="text-pink-500"],
+html.dark [class~="text-pink-600"],
+html.dark [class~="text-pink-700"],
+html.dark [class~="text-rose-600"],
+html.dark [class~="text-rose-700"] {
+  color: #efb3cb;
+}
+
+html.dark input,
+html.dark select,
+html.dark textarea {
+  color: #f2eaf0;
+  color-scheme: dark;
+}
+
+html.dark input::placeholder,
+html.dark textarea::placeholder {
+  color: #b6a8b5;
+}
+
+html.dark option {
+  background-color: #211a22;
+  color: #f2eaf0;
+}
+
+html.dark footer svg {
+  color: #5e0034;
+}

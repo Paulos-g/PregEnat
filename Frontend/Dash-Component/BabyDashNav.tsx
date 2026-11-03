@@ -8,6 +8,7 @@ import {
     FaTimes,
 } from "react-icons/fa";
 import PregEnat from "../src/assets/PregEnatLogo.png";
+import ThemeToggle from "../src/Components/ThemeToggle";
 
 const dashNavItems = [
     { label: "Dashboard", icon: FaHome, path: "/baby-dashboard" },
@@ -107,6 +108,7 @@ function BabyDashNav() {
                             )}
                         </NavLink>
                     ))}
+                    <ThemeToggle />
                 </div>
             </nav>
 
