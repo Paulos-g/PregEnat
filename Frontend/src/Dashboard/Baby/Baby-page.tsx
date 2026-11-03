@@ -77,7 +77,9 @@ function BabyDashboard() {
         });
       } catch (error) {
         console.error("Error fetching child:", error);
-        setLoadError("We couldn't load your baby's information. Please try again.");
+        setLoadError(
+          "We couldn't load your baby's information. Please try again.",
+        );
       } finally {
         setLoading(false);
       }
@@ -193,10 +195,9 @@ function BabyDashboard() {
 
   const growthRecords =
     (child.growthRecords ?? []).length > 0
-    ? [...(child.growthRecords ?? [])].sort(
+      ? [...(child.growthRecords ?? [])].sort(
           (a, b) =>
-            new Date(b.recordedAt).getTime() -
-            new Date(a.recordedAt).getTime(),
+            new Date(b.recordedAt).getTime() - new Date(a.recordedAt).getTime(),
         )
       : [{ weight: child.weight, height: child.height, recordedAt: "" }];
 
@@ -219,8 +220,8 @@ function BabyDashboard() {
                 {child.name}&apos;s growth
               </h1>
               <p className="mt-2 text-sm font-medium text-[#827b91]">
-                {formatAge(child.month)} <span className="px-1">·</span>{" "}
-                A lovely day to celebrate every little milestone.
+                {formatAge(child.month)} <span className="px-1">·</span> A
+                lovely day to celebrate every little milestone.
               </p>
             </div>
             <div className="flex size-20 shrink-0 items-center justify-center self-start rounded-[26px] bg-gradient-to-br from-pink-100 to-sky-100 text-4xl shadow-inner sm:size-24 sm:self-auto">
@@ -258,8 +259,12 @@ function BabyDashboard() {
                         <FaWeight aria-hidden="true" />
                       </span>
                       <div>
-                        <p className="text-sm font-bold text-[#4a3b52]">Weight</p>
-                        <p className="text-xs text-[#a49aaa]">Current measurement</p>
+                        <p className="text-sm font-bold text-[#4a3b52]">
+                          Weight
+                        </p>
+                        <p className="text-xs text-[#a49aaa]">
+                          Current measurement
+                        </p>
                       </div>
                     </div>
                     <span className="rounded-full bg-pink-50 px-3 py-1 text-xs font-semibold text-[#c45b8b]">
@@ -292,8 +297,12 @@ function BabyDashboard() {
                         <FaRulerVertical aria-hidden="true" />
                       </span>
                       <div>
-                        <p className="text-sm font-bold text-[#4a3b52]">Length</p>
-                        <p className="text-xs text-[#a49aaa]">Current measurement</p>
+                        <p className="text-sm font-bold text-[#4a3b52]">
+                          Length
+                        </p>
+                        <p className="text-xs text-[#a49aaa]">
+                          Current measurement
+                        </p>
                       </div>
                     </div>
                     <span className="rounded-full bg-sky-50 px-3 py-1 text-xs font-semibold text-[#4d91b6]">
@@ -369,7 +378,9 @@ function BabyDashboard() {
                   id="growth-dialog-title"
                   className="font-serif text-2xl font-bold text-[#332b48]"
                 >
-                  {dialog === "record" ? "Record a measurement" : "Growth history"}
+                  {dialog === "record"
+                    ? "Record a measurement"
+                    : "Growth history"}
                 </h2>
               </div>
               <button
@@ -393,7 +404,10 @@ function BabyDashboard() {
                     Weight (kg)
                   </span>
                   <span className="relative block">
-                    <FaWeight className="absolute left-4 top-1/2 -translate-y-1/2 text-pink-400" aria-hidden="true" />
+                    <FaWeight
+                      className="absolute left-4 top-1/2 -translate-y-1/2 text-pink-400"
+                      aria-hidden="true"
+                    />
                     <input
                       autoFocus
                       type="number"
@@ -411,7 +425,10 @@ function BabyDashboard() {
                     Length (cm)
                   </span>
                   <span className="relative block">
-                    <FaRulerVertical className="absolute left-4 top-1/2 -translate-y-1/2 text-sky-500" aria-hidden="true" />
+                    <FaRulerVertical
+                      className="absolute left-4 top-1/2 -translate-y-1/2 text-sky-500"
+                      aria-hidden="true"
+                    />
                     <input
                       type="number"
                       min="0.1"
