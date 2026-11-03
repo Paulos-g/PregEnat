@@ -7,5 +7,3 @@ router.use(authMiddleware);
 router.post("/mother-journey", postMother);
 
 export default router;
-
-// i was working on the mother form sending to the db -> connecting this on the server

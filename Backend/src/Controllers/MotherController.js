@@ -4,51 +4,55 @@ export const postMother = async (req, res) => {
   try {
     const {
       calculationMethod,
-      lastMenstrualPeriod,
-      conceptionDate,
+      originalDate,
       estimatedDueDate,
     } = req.body;
 
     if (
       !["LMP", "CONCEPTION"].includes(calculationMethod) ||
       !estimatedDueDate ||
-      (calculationMethod === "LMP" && !lastMenstrualPeriod) ||
-      (calculationMethod === "CONCEPTION" && !conceptionDate)
+      !originalDate
     ) {
       return res.status(400).json({
         message: "A calculation method, source date, and due date are required.",
       });
     }
 
-    const sourceDate =
-      calculationMethod === "LMP" ? lastMenstrualPeriod : conceptionDate;
-    const dates = [sourceDate, estimatedDueDate].map((date) => new Date(date));
+    const dates = [originalDate, estimatedDueDate].map((date) => new Date(date));
     if (dates.some((date) => Number.isNaN(date.getTime()))) {
       return res.status(400).json({
         message: "Please provide valid pregnancy dates.",
       });
     }
 
-    await Mother.findOneAndUpdate(
-      { user: req.user.id },
+    const registeredUser = await User.findById(req.user.id);
+    if (!registeredUser) {
+      return res.status(404).json({ message: "Registered user not found." });
+    }
+
+    const mother = await Mother.findOneAndUpdate(
+      { user: registeredUser._id },
       {
         $set: {
+          user: registeredUser._id,
           calculationMethod,
-          lastMenstrualPeriod:
-            calculationMethod === "LMP" ? dates[0] : null,
-          conceptionDate:
-            calculationMethod === "CONCEPTION" ? dates[0] : null,
+          originalDate: dates[0],
           estimatedDueDate: dates[1],
         },
       },
       { new: true, upsert: true, runValidators: true, setDefaultsOnInsert: true },
     );
-    await User.findByIdAndUpdate(req.user.id, {
-      onboardingCompleted: true,
-    });
+    registeredUser.onboardingCompleted = true;
+    await registeredUser.save();
     return res
       .status(201)
-      .json({ message: "Mother profile saved succesfully!" });
+      .json({
+        message: "Mother profile saved successfully.",
+        mother: {
+          id: mother._id,
+          user: mother.user,
+        },
+      });
   } catch (error) {
     console.error("error at mother controller", error);
     res.status(500).json({ message: "Internal server error" });
