@@ -14,14 +14,9 @@ const motherSchema = new mongoose.Schema(
       required: true,
     },
 
-    lastMenstrualPeriod: {
+    originalDate: {
       type: Date,
-      default: null,
-    },
-
-    conceptionDate: {
-      type: Date,
-      default: null,
+      required: true,
     },
 
     estimatedDueDate: {
