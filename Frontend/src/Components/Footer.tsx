@@ -19,11 +19,11 @@ const companyLinks = ["About Us", "Our Team", "Blog", "Contact Us"];
 
 function Footer() {
   return (
-    <footer className="relative bg-[linear-gradient(110deg,#180b1a,#0d1425)] text-slate-400">
+    <footer className="footer-shell relative bg-[linear-gradient(110deg,#180b1a,#0d1425)] text-slate-400">
       {/* 100% Responsive Top Curved Arch Transition */}
       <div className="w-full overflow-hidden leading-none bg-transparent -mt-10 sm:-mt-14 md:-mt-16 pointer-events-none">
         <svg
-          className="relative block w-full h-12 sm:h-16 md:h-20 text-[#180b1a] fill-current"
+          className="footer-arch relative block w-full h-12 sm:h-16 md:h-20 text-[#180b1a] fill-current"
           viewBox="0 0 1440 120"
           preserveAspectRatio="none"
           aria-hidden="true"
@@ -56,7 +56,7 @@ function Footer() {
             <div className="mt-7 flex gap-3">
               {[FaFacebookF, FaInstagram, FaTwitter, FaYoutube].map((Icon) => (
                 <a
-                  className="grid size-11 place-items-center rounded-full border border-slate-600 text-lg transition hover:-translate-y-1 hover:border-pink-400 hover:text-pink-400"
+                  className="footer-social-link grid size-11 place-items-center rounded-full border border-slate-600 text-lg transition hover:-translate-y-1 hover:border-pink-400 hover:text-pink-400"
                   href="#social"
                   key={Icon.name}
                   aria-label="Social media"

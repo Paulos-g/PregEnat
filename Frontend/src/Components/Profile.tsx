@@ -1,4 +1,6 @@
 import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
+import api from "../lib/axios";
 
 type User = {
   _id: string;
@@ -6,11 +8,25 @@ type User = {
   email: string;
 };
 
-function Profile() {
-  const [isLoading, setLoading] = useState(true);
-  const [user, setUser] = useState<User | null>(null); // i used the angles to tell that im accepting object
+type ProfileProps = {
+  variant?: "card" | "nav";
+  user?: User | null;
+  onLogout?: () => void;
+};
+
+function Profile({ variant = "card", user, onLogout }: ProfileProps) {
+  const usesProvidedUser = user !== undefined;
+  const [isLoading, setLoading] = useState(!usesProvidedUser);
+  const [fetchedUser, setFetchedUser] = useState<User | null>(null);
+  const [isOpen, setIsOpen] = useState(false);
+  const [isLoggingOut, setIsLoggingOut] = useState(false);
+  const [logoutError, setLogoutError] = useState("");
+  const navigate = useNavigate();
+  const activeUser = usesProvidedUser ? user : fetchedUser;
 
   useEffect(() => {
+    if (usesProvidedUser) return;
+
     const fetchUser = async () => {
       try {
         const res = await fetch("http://localhost:5000/api/auth/me", {
@@ -18,24 +34,51 @@ function Profile() {
         });
 
         if (!res.ok) {
-          setUser(null);
           return;
         }
 
         const data = await res.json();
-        setUser(data.user);
+        setFetchedUser(data.user);
       } catch (error) {
         console.error("Error fetching user:", error);
-        setUser(null);
       } finally {
         setLoading(false);
       }
     };
 
     fetchUser();
-  }, []);
+  }, [usesProvidedUser]);
+
+  const handleLogout = async () => {
+    setIsLoggingOut(true);
+    setLogoutError("");
+
+    try {
+      await api.post("/auth/logout");
+      setFetchedUser(null);
+      onLogout?.();
+      navigate("/login");
+    } catch (error) {
+      console.error("Error logging out:", error);
+      setLogoutError("We couldn't log you out. Please try again.");
+    } finally {
+      setIsLoggingOut(false);
+    }
+  };
 
   if (isLoading) {
+    if (variant === "nav") {
+      return (
+        <div
+          aria-label="Loading profile"
+          className="flex items-center gap-2"
+        >
+          <div className="h-10 w-10 rounded-full bg-gray-200" />
+          <div className="h-4 w-20 rounded bg-gray-200" />
+        </div>
+      );
+    }
+
     return (
       <div className="flex w-full max-w-sm animate-pulse items-center gap-4 rounded-2xl border border-gray-200 bg-white p-4 shadow-sm mt-">
         <div className="h-12 w-12 rounded-full bg-gray-200" />
@@ -47,20 +90,67 @@ function Profile() {
     );
   }
 
-  if (!user) return null;
+  if (!activeUser) return null;
 
   return (
-    <div className="flex w-full max-w-sm items-center gap-4 rounded-2xl border border-gray-200 bg-white p-4 shadow-sm transition hover:shadow-md">
-      <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-indigo-600 text-lg font-semibold text-white">
-        {user.firstname.charAt(0).toUpperCase()}
-      </div>
-      <div className="min-w-0">
-        <p className="text-sm text-gray-500">Welcome back 👋</p>
-        <h1 className="truncate text-lg font-semibold text-gray-900">
-          {user.firstname}
-        </h1>
-        {/* <p className="truncate text-sm text-gray-500">{user.email}</p> */}
-      </div>
+    <div className={variant === "nav" ? "relative" : "relative w-full max-w-sm"}>
+      <button
+        type="button"
+        aria-expanded={isOpen}
+        aria-haspopup="menu"
+        onClick={() => {
+          setIsOpen((open) => !open);
+          setLogoutError("");
+        }}
+        className={
+          variant === "nav"
+            ? "flex items-center gap-2 rounded-full p-1.5 text-left transition hover:bg-pink-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink-400"
+            : "flex w-full items-center gap-4 rounded-2xl border border-gray-200 bg-white p-4 text-left shadow-sm transition hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink-400"
+        }
+      >
+        <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-indigo-600 text-lg font-semibold text-white">
+          {activeUser.firstname.charAt(0).toUpperCase()}
+        </span>
+        <span className="min-w-0">
+          {variant === "card" && (
+            <span className="block text-sm text-gray-500">Welcome back 👋</span>
+          )}
+          <span
+            className={
+              variant === "nav"
+                ? "block max-w-36 truncate text-sm font-semibold text-slate-800"
+                : "block truncate text-lg font-semibold text-gray-900"
+            }
+          >
+            {activeUser.firstname}
+          </span>
+        </span>
+      </button>
+      {isOpen && (
+        <div
+          role="menu"
+          className={
+            variant === "nav"
+              ? "relative z-50 mt-2 min-w-48 rounded-xl border border-slate-200 bg-white p-2 shadow-lg sm:absolute sm:right-0 sm:mt-2"
+              : "absolute right-0 z-50 mt-2 min-w-48 rounded-xl border border-slate-200 bg-white p-2 shadow-lg"
+          }
+        >
+          <button
+            type="button"
+            role="menuitem"
+            disabled={isLoggingOut}
+            onClick={handleLogout}
+            className="w-full rounded-lg px-3 py-2 text-left text-sm font-semibold text-rose-700 transition hover:bg-rose-50 disabled:cursor-wait disabled:opacity-60"
+          >
+            {isLoggingOut ? "Logging out..." : "Log out"}
+          </button>
+          {logoutError && (
+            <p role="alert" className="px-3 py-2 text-xs text-rose-700">
+              {logoutError}
+            </p>
+          )}
+        </div>
+      )}
     </div>
   );
 }

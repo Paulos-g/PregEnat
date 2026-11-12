@@ -268,3 +268,16 @@ html.dark option {
 html.dark footer svg {
   color: #5e0034;
 }
+
+html.dark .footer-shell {
+  background: linear-gradient(110deg, #5e0034, #3b0027);
+}
+
+html.dark .footer-arch {
+  color: #5e0034;
+  fill: currentColor;
+}
+
+html.dark .footer-social-link svg {
+  color: #000;
+}

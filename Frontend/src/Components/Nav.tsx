@@ -13,6 +13,7 @@ import {
 import PregEnat from "../assets/PregEnatLogo.png";
 import { useEffect } from "react";
 import ThemeToggle from "./ThemeToggle";
+import Profile from "./Profile";
 type User = {
   _id: string;
   firstname: string;
@@ -139,12 +140,11 @@ function Nav() {
               </a>
             </div>
           ) : (
-            <div>
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-indigo-600 text-lg font-semibold text-white">
-                {user.firstname.charAt(0).toUpperCase()}
-              </div>
-              <p>{user.firstname}</p>
-            </div>
+            <Profile
+              variant="nav"
+              user={user}
+              onLogout={() => setUser(null)}
+            />
           )}
         </div>
       </nav>
