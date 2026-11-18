@@ -1,4 +1,5 @@
 import { FaFacebookF, FaInstagram, FaTwitter, FaYoutube } from "react-icons/fa";
+import { Link } from "react-router-dom";
 import PregEnat from "../assets/PregEnatLogo.png";
 
 const exploreLinks = [
@@ -16,6 +17,21 @@ const careLinks = [
 ];
 
 const companyLinks = ["About Us", "Our Team", "Blog", "Contact Us"];
+
+const footerLinkPaths: Record<string, string> = {
+  "Pregnancy Guide": "/pregnancy",
+  "Trimester Tracker": "/pregnancy",
+  "Due Date Calculator": "/pregnancy",
+  "Baby Names": "/baby-care",
+  "Nutrition Plans": "/nutrition",
+  "Baby Development": "/baby-care",
+  "Postpartum Recovery": "/resource",
+  "Emergency Guide": "/resource",
+  "About Us": "/about",
+  "Our Team": "/about",
+  Blog: "/resource",
+  "Contact Us": "/about",
+};
 
 function Footer() {
   return (
@@ -106,12 +122,12 @@ function FooterColumn({ title, links }: FooterColumnProps) {
       <ul className="mt-5 grid gap-4">
         {links.map((link) => (
           <li key={link}>
-            <a
+            <Link
               className="transition hover:text-pink-300"
-              href={`#${link.toLowerCase().replaceAll(" ", "-")}`}
+              to={footerLinkPaths[link]}
             >
               {link}
-            </a>
+            </Link>
           </li>
         ))}
       </ul>

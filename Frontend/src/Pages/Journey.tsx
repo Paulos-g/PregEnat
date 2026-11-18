@@ -66,7 +66,7 @@ function Journey() {
                 }
                 className={`
                   group relative flex flex-col overflow-hidden rounded-4xl border
-                  shadow-sm transition duration-500 ease-out cursor-pointer
+                  shadow-sm transition-all duration-700 ease-out cursor-pointer
                   hover:-translate-y-2 hover:scale-[1.02]
                   focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-pink-400
                   ${
@@ -87,7 +87,7 @@ function Journey() {
                   <div
                     className={`
                       absolute inset-0 bg-gradient-to-t opacity-20
-                      group-hover:opacity-30 transition duration-500
+                      group-hover:opacity-30 transition-all duration-700 ease-out
                       ${
                         isChild
                           ? "from-pink-400 to-rose-500"
@@ -152,7 +152,7 @@ function Journey() {
                     aria-hidden="true"
                     className={`
                       relative w-full overflow-hidden rounded-full px-6 py-3
-                      text-center font-bold text-white transition-all duration-300
+                      text-center font-bold text-white transition-all duration-500 ease-out
                       hover:-translate-y-0.5 border border-white/40
                       ${
                         isChild
