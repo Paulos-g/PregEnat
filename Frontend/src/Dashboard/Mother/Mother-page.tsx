@@ -71,7 +71,7 @@ function MotherPage() {
             greeting={motherOverviewData.greeting}
           >
             <div
-              className="hidden size-24 shrink-0 place-items-center rounded-[28px] border border-pink-100 bg-white/80 text-5xl shadow-[0_12px_32px_rgba(238,67,137,0.10)] sm:grid"
+              className="hidden size-24 shrink-0 place-items-center rounded-[28px] border border-pink-100 bg-white/80 text-5xl shadow-[0_12px_32px_rgba(238,67,137,0.10)] transition-all duration-700 ease-out hover:-translate-y-1 hover:scale-105 hover:shadow-[0_18px_40px_rgba(238,67,137,0.14)] sm:grid"
               role="img"
               aria-label="Pregnancy"
             >
@@ -79,7 +79,7 @@ function MotherPage() {
             </div>
           </MotherWelcome>
 
-          <div className="mt-6 grid gap-5 md:grid-cols-2">
+          <div className="mt-6 grid gap-5 md:grid-cols-2 ">
             <MotherCountdown
               week={motherOverviewData.pregnancyWeek}
               trimester={motherOverviewData.trimester}

@@ -4,7 +4,7 @@ import { Link } from "react-router-dom";
 export function BabyDevelopmentCard() {
   return (
     <article
-      className="group relative overflow-hidden rounded-[28px] border border-sky-100 bg-white p-6 shadow-[0_12px_35px_rgba(79,156,204,0.08)] transition-all duration-500 ease-out hover:-translate-y-1 hover:shadow-[0_18px_40px_rgba(79,156,204,0.14)]"
+      className="group relative overflow-hidden rounded-[28px] border border-sky-100 bg-white p-6 shadow-[0_12px_35px_rgba(79,156,204,0.08)] transition-all! duration-700! ease-out! hover:-translate-y-1! hover:scale-[1.01]! hover:shadow-[0_18px_40px_rgba(79,156,204,0.14)]!"
       data-aos="fade-up"
     >
       <div className="absolute -right-10 -top-12 size-36 rounded-full bg-sky-50 transition-transform duration-700 ease-out group-hover:scale-125" />
@@ -30,7 +30,7 @@ export function BabyDevelopmentCard() {
 export function NutritionSummaryCard() {
   return (
     <article
-      className="group rounded-[28px] border border-emerald-100 bg-white p-6 shadow-[0_12px_35px_rgba(73,174,137,0.08)] transition-all duration-500 ease-out hover:-translate-y-1 hover:shadow-[0_18px_40px_rgba(73,174,137,0.13)]"
+      className="group rounded-[28px] border border-emerald-100 bg-white p-6 shadow-[0_12px_35px_rgba(73,174,137,0.08)] transition-all! duration-700! ease-out! hover:-translate-y-1! hover:scale-[1.01]! hover:shadow-[0_18px_40px_rgba(73,174,137,0.13)]!"
       data-aos="fade-up"
       data-aos-delay="100"
     >
@@ -65,7 +65,7 @@ export function UpcomingCheckupsCard() {
   return (
     <article
       id="appointments"
-      className="scroll-mt-24 rounded-[28px] border border-violet-100 bg-white p-6 shadow-[0_12px_35px_rgba(131,112,171,0.08)] transition-all duration-500 ease-out hover:-translate-y-1"
+      className="scroll-mt-24 rounded-[28px] border border-violet-100 bg-white p-6 shadow-[0_12px_35px_rgba(131,112,171,0.08)] transition-all! duration-700 ease-out! hover:-translate-y-1! hover:scale-[1.01]! hover:shadow-[0_18px_40px_rgba(131,112,171,0.13)]!"
       data-aos="fade-up"
       data-aos-delay="150"
     >
@@ -82,7 +82,7 @@ export function UpcomingCheckupsCard() {
           </h2>
         </div>
       </div>
-      <div className="mt-5 flex items-end justify-between gap-4 rounded-2xl bg-violet-50/70 p-4">
+      <div className="mt-5 flex items-end justify-between gap-4 rounded-2xl bg-violet-50/70 p-4 transition-all duration-700 ease-out hover:-translate-y-1 hover:scale-[1.01] hover:bg-violet-100/70 hover:shadow-md">
         <div>
           <p className="text-sm font-bold text-[#4a3b52]">November 28, 2026</p>
           <p className="mt-1 text-xs text-slate-500">10:30 AM · 45 minutes</p>

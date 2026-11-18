@@ -9,7 +9,7 @@ type MotherWelcomeProps = {
 function MotherWelcome({ name, greeting, children }: MotherWelcomeProps) {
   return (
     <section
-      className="relative overflow-hidden rounded-[32px] border border-white/80 bg-gradient-to-br from-[#fff0f7] via-white to-[#edf7ff] p-6 shadow-[0_18px_55px_rgba(91,63,111,0.09)] sm:p-8"
+      className="relative overflow-hidden rounded-[32px] border border-white/80 bg-gradient-to-br from-[#fff0f7] via-white to-[#edf7ff] p-6 shadow-[0_18px_55px_rgba(91,63,111,0.09)] transition-all duration-700 ease-out hover:-translate-y-1 hover:shadow-[0_22px_60px_rgba(91,63,111,0.13)] sm:p-8"
       data-aos="fade-up"
     >
       <div className="pointer-events-none absolute -right-16 -top-20 size-52 rounded-full bg-pink-200/25 blur-2xl" />

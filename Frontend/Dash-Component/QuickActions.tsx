@@ -26,7 +26,7 @@ function QuickActions() {
           <Link
             key={label}
             to={path}
-            className={`flex min-h-24 flex-col justify-between rounded-2xl p-4 font-bold transition-all duration-500 ease-out hover:-translate-y-1 hover:shadow-md ${colors[color]}`}
+            className={`flex min-h-24 flex-col justify-between rounded-2xl p-4 font-bold transition-all duration-700 ease-out hover:-translate-y-1 hover:scale-[1.02] hover:shadow-md ${colors[color]}`}
           >
             <Icon aria-hidden="true" />
             <span className="mt-4 text-sm leading-5">{label}</span>

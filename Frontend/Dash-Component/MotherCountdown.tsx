@@ -15,7 +15,7 @@ function MotherCountdown({
 }: MotherCountdownProps) {
   return (
     <article
-      className="rounded-[28px] border border-pink-100 bg-white p-6 shadow-[0_12px_35px_rgba(238,67,137,0.08)] transition-all duration-500 ease-out hover:-translate-y-1 hover:shadow-[0_18px_40px_rgba(238,67,137,0.13)]"
+      className="rounded-[28px] border border-pink-100 bg-white p-6 shadow-[0_12px_35px_rgba(238,67,137,0.08)] transition-all! duration-700! ease-out! hover:-translate-y-1 hover:scale-[1.01] hover:shadow-[0_18px_40px_rgba(238,67,137,0.13)]"
       data-aos="fade-up"
     >
       <div className="flex items-start justify-between">
@@ -30,7 +30,10 @@ function MotherCountdown({
             Trimester {trimester}
           </p>
         </div>
-        <span className="grid size-14 place-items-center rounded-2xl bg-pink-50 text-2xl" aria-hidden="true">
+        <span
+          className="grid size-14 place-items-center rounded-2xl bg-pink-50 text-2xl"
+          aria-hidden="true"
+        >
           🤰
         </span>
       </div>
@@ -49,11 +52,11 @@ function MotherCountdown({
       </div>
 
       <div className="mt-7 grid grid-cols-2 gap-3">
-        <div className="rounded-2xl bg-pink-50/80 p-4">
+        <div className="rounded-2xl bg-pink-50/80 p-4 transition-all duration-700 ease-out hover:-translate-y-1 hover:scale-[1.02] hover:bg-pink-100/80 hover:shadow-md">
           <p className="text-xs text-slate-500">Estimated due date</p>
           <p className="mt-1 font-bold text-[#4a3b52]">{dueDate}</p>
         </div>
-        <div className="rounded-2xl bg-sky-50/80 p-4">
+        <div className="rounded-2xl bg-sky-50/80 p-4 transition-all duration-700 ease-out hover:-translate-y-1 hover:scale-[1.02] hover:bg-sky-100/80 hover:shadow-md">
           <p className="text-xs text-slate-500">Days remaining</p>
           <p className="mt-1 font-bold text-[#4a3b52]">{remainingDays} days</p>
         </div>
