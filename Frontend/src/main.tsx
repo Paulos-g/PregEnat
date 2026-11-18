@@ -15,6 +15,7 @@ import Mother from "./Pages/Mother-journey.tsx";
 import BabyDashboard from "./Dashboard/Baby/Baby-page.tsx";
 import BabyNutritionPage from "./Dashboard/Baby/NutritionPage.tsx";
 import About from "./Pages/About.tsx";
+import MotherPage from "./Dashboard/Mother/Mother-page.tsx";
 import ScrollToTopButton from "./Components/ScrollToTopButton.tsx";
 
 if (window.localStorage.getItem("pregenat-theme") === "dark") {
@@ -35,6 +36,7 @@ createRoot(document.getElementById("root")!).render(
         <Route path="/journey" element={<Journey />} />
         <Route path="/child-journey" element={<ChildJourney />} />
         <Route path="/mother-journey" element={<Mother />} />
+        <Route path="/mother" element={<MotherPage />} />
         <Route path="/baby-dashboard" element={<BabyDashboard />} />
         <Route path="/baby-nutrition" element={<BabyNutritionPage />} />
         <Route path="/about" element={<About />} />
