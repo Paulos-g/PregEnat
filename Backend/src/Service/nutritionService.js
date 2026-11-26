@@ -10,7 +10,9 @@
 //Return the matching nutrition information.
 
 import foodAndNutrition, { disclaimer } from "../Data/foodAndNutrition.js";
+import { getNutritionForWeek } from "../Data/motherNutritionWeekly.js";
 import BabyCare from "../Model/Babycare-Model.js";
+import Mother from "../Model/Mother-journey.js";
 import { sendEmail } from "./emailService.js";
 
 export const childDOb = async (userID) => {
@@ -209,5 +211,49 @@ export const getCurrentWeeklyNutritionPlan = async (userId) => {
     week: weekNumber,
     plan: plan ?? null,
     disclaimer,
+  };
+};
+
+export const getCurrentMotherNutrition = async (userId) => {
+  const mother = await Mother.findOne({ user: userId }).select(
+    "calculationMethod originalDate",
+  );
+  if (!mother) {
+    return null;
+  }
+
+  const originalDate = new Date(mother.originalDate);
+  if (
+    Number.isNaN(originalDate.getTime()) ||
+    !["LMP", "CONCEPTION"].includes(mother.calculationMethod)
+  ) {
+    throw new Error("The mother's pregnancy dates are invalid.");
+  }
+
+  const pregnancyStartDate = new Date(originalDate);
+  if (mother.calculationMethod === "CONCEPTION") {
+    pregnancyStartDate.setUTCDate(pregnancyStartDate.getUTCDate() - 14);
+  }
+
+  const today = new Date();
+  const todayUtc = Date.UTC(
+    today.getUTCFullYear(),
+    today.getUTCMonth(),
+    today.getUTCDate(),
+  );
+  const pregnancyStartUtc = Date.UTC(
+    pregnancyStartDate.getUTCFullYear(),
+    pregnancyStartDate.getUTCMonth(),
+    pregnancyStartDate.getUTCDate(),
+  );
+  const elapsedDays = Math.max(
+    0,
+    Math.floor((todayUtc - pregnancyStartUtc) / (24 * 60 * 60 * 1000)),
+  );
+  const motherWeek = Math.min(Math.floor(elapsedDays / 7) + 1, 40);
+
+  return {
+    motherWeek,
+    weeklyGuide: getNutritionForWeek(motherWeek),
   };
 };

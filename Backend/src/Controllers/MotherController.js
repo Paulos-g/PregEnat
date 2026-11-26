@@ -1,5 +1,23 @@
 import Mother from "../Model/Mother-journey.js";
 import User from "../Model/User.js";
+import { getCurrentMotherNutrition } from "../Service/nutritionService.js";
+
+export const getMotherNutrition = async (req, res) => {
+  try {
+    const nutrition = await getCurrentMotherNutrition(req.user.id);
+    if (!nutrition) {
+      return res.status(404).json({ message: "Mother profile not found." });
+    }
+
+    return res.status(200).json(nutrition);
+  } catch (error) {
+    console.error("Error getting mother's weekly nutrition:", error);
+    return res.status(500).json({
+      message: "Failed to get mother's weekly nutrition.",
+    });
+  }
+};
+
 export const postMother = async (req, res) => {
   try {
     const {
