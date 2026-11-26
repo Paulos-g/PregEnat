@@ -33,6 +33,7 @@ router.get(
 
   googleCallback,
 );
+
 router.get("/me", authMiddleware, getMe);
 router.post("/logout", logout);
 router.get("/child", authMiddleware, getChild);
