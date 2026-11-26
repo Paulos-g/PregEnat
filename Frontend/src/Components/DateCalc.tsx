@@ -6,6 +6,7 @@ import {
   FaShare,
   FaTwitter,
 } from "react-icons/fa";
+import { useNavigate } from "react-router-dom";
 import babyImg from "../assets/Babypng.png";
 import api from "../lib/axios";
 
@@ -14,6 +15,7 @@ type DateCalcProps = {
 };
 
 function DateCalc({ enableSave = false }: DateCalcProps) {
+  const navigate = useNavigate();
   const [method, setMethod] = useState<"LMP" | "CONCEPTION">("LMP");
   const [startDate, setStartDate] = useState("");
   const [cycleLength, setCycleLength] = useState<number>(28);
@@ -96,7 +98,7 @@ function DateCalc({ enableSave = false }: DateCalcProps) {
         originalDate: startDate,
         estimatedDueDate: result.dueDateISO,
       });
-      setSaveMessage("Your pregnancy dates have been saved.");
+      navigate("/mother", { replace: true });
     } catch (error) {
       console.error("Error saving pregnancy dates:", error);
       setSaveMessage(
