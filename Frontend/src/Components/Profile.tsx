@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { FaTimes } from "react-icons/fa";
 import api from "../lib/axios";
 
 type User = {
@@ -10,11 +11,17 @@ type User = {
 
 type ProfileProps = {
   variant?: "card" | "nav";
+  menuPlacement?: "top";
   user?: User | null;
   onLogout?: () => void;
 };
 
-function Profile({ variant = "card", user, onLogout }: ProfileProps) {
+function Profile({
+  variant = "card",
+  menuPlacement,
+  user,
+  onLogout,
+}: ProfileProps) {
   const usesProvidedUser = user !== undefined;
   const [isLoading, setLoading] = useState(!usesProvidedUser);
   const [fetchedUser, setFetchedUser] = useState<User | null>(null);
@@ -130,11 +137,22 @@ function Profile({ variant = "card", user, onLogout }: ProfileProps) {
         <div
           role="menu"
           className={
-            variant === "nav"
+            menuPlacement === "top"
+              ? "absolute bottom-full left-0 z-50 mb-2 min-w-48 rounded-xl border border-slate-200 bg-white p-2 shadow-lg"
+              : variant === "nav"
               ? "relative z-50 mt-2 min-w-48 rounded-xl border border-slate-200 bg-white p-2 shadow-lg sm:absolute sm:right-0 sm:mt-2"
               : "absolute right-0 z-50 mt-2 min-w-48 rounded-xl border border-slate-200 bg-white p-2 shadow-lg"
           }
         >
+          <button
+            type="button"
+            role="menuitem"
+            onClick={() => setIsOpen(false)}
+            aria-label="Close profile menu"
+            className="ml-auto grid size-8 place-items-center rounded-lg text-slate-500 transition hover:bg-slate-100 hover:text-slate-800"
+          >
+            <FaTimes aria-hidden="true" />
+          </button>
           <button
             type="button"
             role="menuitem"

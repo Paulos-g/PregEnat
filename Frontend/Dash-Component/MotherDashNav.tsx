@@ -10,19 +10,21 @@ import {
   FaHome,
   FaTimes,
 } from "react-icons/fa";
+import { useLocation } from "react-router-dom";
 import PregEnat from "../src/assets/PregEnatLogo.png";
 import Profile from "../src/Components/Profile";
 
 const navItems = [
   { label: "Overview", icon: FaHome, path: "/mother" },
   { label: "My Pregnancy", icon: FaHeartbeat, path: "/pregnancy" },
-  { label: "Nutrition & Supplements", icon: FaAppleAlt, path: "/nutrition" },
+  { label: "Nutrition & Supplements", icon: FaAppleAlt, path: "/mother-nutrition" },
   { label: "Appointments", icon: FaCalendarAlt, path: "/mother#appointments" },
   { label: "Resources", icon: FaBook, path: "/resource" },
 ];
 
 function MotherDashNav() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const location = useLocation();
 
   return (
     <>
@@ -50,13 +52,23 @@ function MotherDashNav() {
               key={label}
               to={path}
               end={path === "/mother"}
-              className={({ isActive }) =>
-                `flex min-h-12 items-center gap-3 rounded-2xl px-4 text-sm font-bold transition-all duration-500 ease-out ${
-                  isActive
+              className={({ isActive }) => {
+                const currentPath = `${location.pathname}${location.hash}`;
+                const active = path.includes("#")
+                  ? currentPath === path
+                  : isActive &&
+                    !navItems.some(
+                      (item) =>
+                        item.path.startsWith(`${path}#`) &&
+                        item.path === currentPath,
+                    );
+
+                return `flex min-h-12 items-center gap-3 rounded-2xl px-4 text-sm font-bold transition-all duration-500 ease-out ${
+                  active
                     ? "bg-gradient-to-r from-pink-100 to-rose-50 text-[#c4477d] shadow-sm"
                     : "text-slate-500 hover:translate-x-1 hover:bg-pink-50/70 hover:text-[#c4477d]"
-                }`
-              }
+                }`;
+              }}
             >
               <Icon className="text-base" aria-hidden="true" />
               <span>{label}</span>
@@ -65,7 +77,7 @@ function MotherDashNav() {
         </nav>
 
         <div className="mt-6 border-t border-pink-100 pt-5">
-          <Profile variant="nav" />
+          <Profile variant="nav" menuPlacement="top" />
         </div>
       </aside>
 
@@ -112,13 +124,23 @@ function MotherDashNav() {
                 key={label}
                 to={path}
                 onClick={() => setIsMenuOpen(false)}
-                className={({ isActive }) =>
-                  `flex min-h-12 items-center gap-2 rounded-xl px-3 text-xs font-bold transition-all duration-300 ${
-                    isActive
+                className={({ isActive }) => {
+                  const currentPath = `${location.pathname}${location.hash}`;
+                  const active = path.includes("#")
+                    ? currentPath === path
+                    : isActive &&
+                      !navItems.some(
+                        (item) =>
+                          item.path.startsWith(`${path}#`) &&
+                          item.path === currentPath,
+                      );
+
+                  return `flex min-h-12 items-center gap-2 rounded-xl px-3 text-xs font-bold transition-all duration-300 ${
+                    active
                       ? "bg-pink-100 text-pink-700"
                       : "bg-slate-50 text-slate-600"
-                  }`
-                }
+                  }`;
+                }}
               >
                 <Icon aria-hidden="true" />
                 {label}
