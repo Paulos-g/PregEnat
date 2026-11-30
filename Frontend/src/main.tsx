@@ -14,6 +14,7 @@ import ChildJourney from "./Pages/Child-Journey.tsx";
 import Mother from "./Pages/Mother-journey.tsx";
 import BabyDashboard from "./Dashboard/Baby/Baby-page.tsx";
 import BabyNutritionPage from "./Dashboard/Baby/NutritionPage.tsx";
+import PregnancyStagePage from "./Dashboard/Mother/Pregnancy-stage.tsx";
 import About from "./Pages/About.tsx";
 import MotherPage from "./Dashboard/Mother/Mother-page.tsx";
 import MotherNutritionPage from "./Dashboard/Mother/MotherNutritionPage.tsx";
@@ -38,6 +39,7 @@ createRoot(document.getElementById("root")!).render(
         <Route path="/child-journey" element={<ChildJourney />} />
         <Route path="/mother-journey" element={<Mother />} />
         <Route path="/mother" element={<MotherPage />} />
+        <Route path="/pregnancy-stage" element={<PregnancyStagePage />} />
         <Route path="/mother-nutrition" element={<MotherNutritionPage />} />
         <Route path="/baby-dashboard" element={<BabyDashboard />} />
         <Route path="/baby-nutrition" element={<BabyNutritionPage />} />

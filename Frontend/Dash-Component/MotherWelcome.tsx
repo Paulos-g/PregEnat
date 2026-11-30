@@ -3,10 +3,16 @@ import type { ReactNode } from "react";
 type MotherWelcomeProps = {
   name: string;
   greeting: string;
+  title?: string;
   children?: ReactNode;
 };
 
-function MotherWelcome({ name, greeting, children }: MotherWelcomeProps) {
+function MotherWelcome({
+  name,
+  greeting,
+  title,
+  children,
+}: MotherWelcomeProps) {
   return (
     <section
       className="relative overflow-hidden rounded-[32px] border border-white/80 bg-gradient-to-br from-[#fff0f7] via-white to-[#edf7ff] p-6 shadow-[0_18px_55px_rgba(91,63,111,0.09)] transition-all duration-700 ease-out hover:-translate-y-1 hover:shadow-[0_22px_60px_rgba(91,63,111,0.13)] sm:p-8"
@@ -20,7 +26,7 @@ function MotherWelcome({ name, greeting, children }: MotherWelcomeProps) {
             {greeting}
           </p>
           <h1 className="font-serif text-3xl font-bold text-[#332b48] sm:text-4xl">
-            Welcome back, {name}
+            {title ?? `Welcome back, ${name}`}
           </h1>
           <p className="mt-3 max-w-xl text-sm leading-6 text-slate-500 sm:text-base">
             Your pregnancy journey is growing beautifully. Here is a gentle

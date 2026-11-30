@@ -16,9 +16,12 @@ import Profile from "../src/Components/Profile";
 
 const navItems = [
   { label: "Overview", icon: FaHome, path: "/mother" },
-  { label: "My Pregnancy", icon: FaHeartbeat, path: "/pregnancy" },
-  { label: "Nutrition & Supplements", icon: FaAppleAlt, path: "/mother-nutrition" },
-  { label: "Appointments", icon: FaCalendarAlt, path: "/mother#appointments" },
+  { label: "My Pregnancy", icon: FaHeartbeat, path: "/pregnancy-stage" },
+  {
+    label: "Nutrition & Supplements",
+    icon: FaAppleAlt,
+    path: "/mother-nutrition",
+  },
   { label: "Resources", icon: FaBook, path: "/resource" },
 ];
 
@@ -46,7 +49,10 @@ function MotherDashNav() {
           </span>
         </NavLink>
 
-        <nav className="flex flex-1 flex-col gap-2" aria-label="Mother dashboard">
+        <nav
+          className="flex flex-1 flex-col gap-2"
+          aria-label="Mother dashboard"
+        >
           {navItems.map(({ label, icon: Icon, path }) => (
             <NavLink
               key={label}

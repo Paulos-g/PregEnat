@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 480" fill="none">
+  <defs>
+    <radialGradient id="sac" cx="0" cy="0" r="1" gradientTransform="matrix(0 186 -161 0 211 229)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFF8FC"/>
+      <stop offset=".72" stop-color="#F6DCEB" stop-opacity=".7"/>
+      <stop offset="1" stop-color="#D8EAF5" stop-opacity=".28"/>
+    </radialGradient>
+    <linearGradient id="skin" x1="133" x2="292" y1="117" y2="377" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F8D8C9"/>
+      <stop offset=".5" stop-color="#D89A8D"/>
+      <stop offset="1" stop-color="#B87579"/>
+    </linearGradient>
+    <linearGradient id="limb" x1="171" x2="271" y1="215" y2="369" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F4C5B5"/>
+      <stop offset="1" stop-color="#C37F80"/>
+    </linearGradient>
+    <filter id="soft-shadow" width="1.5" height="1.5" x="-.25" y="-.25" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="9"/>
+    </filter>
+  </defs>
+  <circle cx="210" cy="238" r="155" fill="url(#sac)" stroke="#E8C9DD" stroke-opacity=".7" stroke-width="2"/>
+  <circle cx="210" cy="238" r="137" stroke="#fff" stroke-opacity=".72" stroke-width="3"/>
+  <ellipse cx="212" cy="375" fill="#A96D83" opacity=".15" rx="93" ry="17" filter="url(#soft-shadow)"/>
+  <path d="M128 174c-5-42 24-76 65-77 33 0 58 22 63 54 4 25-7 44-25 58-11 9-22 17-25 31-4 16 5 29 20 37 20 10 49 12 68 27 18 14 26 36 20 57-7 27-33 44-64 42-29-2-52-21-57-47-4-19 3-37 16-51 12-13 30-22 30-40 0-12-9-20-21-20-13 0-23 9-28 21-6 13-8 28-21 34-11 5-24-1-27-13-2-9 3-19 9-27 14-18 23-36 19-66Z" fill="url(#skin)"/>
+  <path d="M143 141c10-26 39-38 63-26 17 8 27 27 24 46-3 21-20 37-41 37-22 0-39-16-43-37-2-8-6-13-3-20Z" fill="#F5D0C0"/>
+  <path d="M154 147c8-7 18-9 28-6" stroke="#FCEAE1" stroke-linecap="round" stroke-width="4" opacity=".8"/>
+  <circle cx="166" cy="157" r="3.3" fill="#785A66" opacity=".8"/>
+  <path d="M154 174c8 5 15 5 22 2" stroke="#B4777C" stroke-linecap="round" stroke-width="2.5" opacity=".8"/>
+  <path d="M210 216c18 1 32 14 33 33m13 92c15 2 28 9 34 21" stroke="#F4C4B3" stroke-linecap="round" stroke-width="10"/>
+  <path d="M212 270c-20 6-34 20-37 39m82 22c-7 20-1 39 16 51" stroke="url(#limb)" stroke-linecap="round" stroke-width="17"/>
+  <path d="M145 225c-13 12-20 27-20 42m174 15c15 9 24 22 24 38" stroke="#F6D2C3" stroke-linecap="round" stroke-width="7"/>
+  <path d="M198 253c17 10 27 23 29 40" stroke="#F8D8C9" stroke-linecap="round" stroke-width="6" opacity=".88"/>
+  <circle cx="105" cy="190" r="5" fill="#fff" opacity=".82"/>
+  <circle cx="314" cy="279" r="4" fill="#fff" opacity=".78"/>
+</svg>
