@@ -1,5 +1,3 @@
-import { FaCheckCircle, FaTimesCircle } from "react-icons/fa";
-
 export interface FoodItem {
   id: string;
   name: string;

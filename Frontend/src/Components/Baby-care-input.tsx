@@ -18,7 +18,7 @@ const inputClass =
   "w-full rounded-2xl border border-[#e8d5e8] bg-white px-4 py-3 text-sm text-[#3b1227] placeholder:text-[#c0a8b8] shadow-xs focus:border-[#ee4389] focus:outline-none focus:ring-2 focus:ring-[#ee4389]/20 transition-all duration-200";
 
 function BabyCareInput() {
-  const [user, setUser] = useState<User | null>(null);
+  const [, setUser] = useState<User | null>(null);
   const navigate = useNavigate();
   useEffect(() => {
     const fetchUser = async () => {

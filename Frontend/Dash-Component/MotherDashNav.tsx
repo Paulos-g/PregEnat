@@ -4,7 +4,6 @@ import {
   FaAppleAlt,
   FaBell,
   FaBook,
-  FaCalendarAlt,
   FaBars,
   FaHeartbeat,
   FaHome,

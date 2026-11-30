@@ -23,7 +23,7 @@ function SignIn() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
-  const [user, setUser] = useState<User | null>(null); // i used the angles to tell that im accepting object
+  const [, setUser] = useState<User | null>(null);
 
   const navigate = useNavigate();
 

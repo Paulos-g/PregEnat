@@ -1,4 +1,3 @@
-import { FaArrowUp } from "react-icons/fa";
 import {
   nutrientCardsData,
   type NutrientCardData,
@@ -61,10 +60,6 @@ export function NutritionCardItem({
 }
 
 function NutritionCardSection() {
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  };
-
   return (
     <section className="relative py-16 lg:py-24 px-6 sm:px-10 lg:px-16 bg-white">
       <div className="mx-auto max-w-7xl">

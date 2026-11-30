@@ -7,8 +7,8 @@ type User = {
 };
 
 function AuthGuard() {
-  const [user, setUser] = useState<User | null>(null); // i used the angles to tell that im accepting object
-  const [isLoading, setLoading] = useState(true);
+  const [, setUser] = useState<User | null>(null);
+  const [, setLoading] = useState(true);
 
   const navigate = useNavigate();
 

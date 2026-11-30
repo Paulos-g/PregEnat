@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useState } from "react";
 import AOS from "aos";
 import "aos/dist/aos.css";
 import {
@@ -17,7 +17,7 @@ import transformationImage from "../assets/90 Before & After Pics Of Mothers Goi
 import Spinner from "../Components/Spinner";
 function Register() {
   const [showPasswords, setShowPasswords] = useState(false);
-  const [formMessage, setFormMessage] = useState("");
+  const [formMessage] = useState("");
   const [firstname, setFirstName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
