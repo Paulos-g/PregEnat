@@ -214,7 +214,10 @@ export const getCurrentWeeklyNutritionPlan = async (userId) => {
   };
 };
 
-export const calculateCurrentMotherWeek = (calculationMethod, originalDate) => {
+export const calculateCurrentMotherGestationalAge = (
+  calculationMethod,
+  originalDate,
+) => {
   const startDate = new Date(originalDate);
   if (
     Number.isNaN(startDate.getTime()) ||
@@ -243,7 +246,17 @@ export const calculateCurrentMotherWeek = (calculationMethod, originalDate) => {
     0,
     Math.floor((todayUtc - pregnancyStartUtc) / (24 * 60 * 60 * 1000)),
   );
-  return Math.min(Math.floor(elapsedDays / 7) + 1, 40);
+  return {
+    pregnancyWeek: Math.min(Math.floor(elapsedDays / 7) + 1, 40),
+    daysIntoWeek: elapsedDays % 7,
+  };
+};
+
+export const calculateCurrentMotherWeek = (calculationMethod, originalDate) => {
+  return calculateCurrentMotherGestationalAge(
+    calculationMethod,
+    originalDate,
+  ).pregnancyWeek;
 };
 
 export const getCurrentMotherNutrition = async (userId) => {
