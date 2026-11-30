@@ -1,3 +1,4 @@
+import bodyChangesData from "../Data/bodyChangesData.js";
 import Mother from "../Model/Mother-journey.js";
 import User from "../Model/User.js";
 import {
@@ -47,6 +48,44 @@ export const getMotherNutrition = async (req, res) => {
     console.error("Error getting mother's weekly nutrition:", error);
     return res.status(500).json({
       message: "Failed to get mother's weekly nutrition.",
+    });
+  }
+};
+
+export const getMotherBodyChanges = async (req, res) => {
+  try {
+    const requestedWeek = req.query.week;
+    if (typeof requestedWeek !== "string" || !/^\d+$/.test(requestedWeek)) {
+      return res.status(400).json({
+        message: "A valid pregnancy week is required.",
+      });
+    }
+
+    const pregnancyWeek = Number(requestedWeek);
+    if (pregnancyWeek < 1 || pregnancyWeek > 40) {
+      return res.status(400).json({
+        message: "Pregnancy week must be between 1 and 40.",
+      });
+    }
+
+    const stage = bodyChangesData.find(
+      (item) =>
+        pregnancyWeek >= item.startWeek && pregnancyWeek <= item.endWeek,
+    );
+    if (!stage) {
+      return res.status(404).json({
+        message: "Body-change information is not available for this week.",
+      });
+    }
+
+    return res.status(200).json({
+      pregnancyWeek,
+      stage,
+    });
+  } catch (error) {
+    console.error("Error getting mother's body changes:", error);
+    return res.status(500).json({
+      message: "Failed to get mother's body changes.",
     });
   }
 };
