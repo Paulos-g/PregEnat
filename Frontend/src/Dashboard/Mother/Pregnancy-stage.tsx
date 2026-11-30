@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import MotherDashNav from "../../../Dash-Component/MotherDashNav";
 import MotherWelcome from "../../../Dash-Component/MotherWelcome";
 import BabyDevelopment from "./components/BabyDevelopment/BabyDevelopment";
+import BodyChanges from "./components/BodyChanges/BodyChanges";
 import api from "../../lib/axios";
 
 type MotherOverview = {
@@ -78,6 +79,7 @@ function PregnancyStagePage() {
                 trimester={trimester}
                 dueDate={mother.dueDate}
               />
+              <BodyChanges pregnancyWeek={mother.pregnancyWeek} />
             </>
           ) : null}
         </div>
