@@ -22,7 +22,7 @@ const navItems = [
     icon: FaAppleAlt,
     path: "/mother-nutrition",
   },
-  { label: "Resources", icon: FaBook, path: "/resource" },
+  { label: "Resources", icon: FaBook, path: "/mother-resources" },
 ];
 
 function MotherDashNav() {

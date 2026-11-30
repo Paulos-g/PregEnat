@@ -5,7 +5,7 @@ const actions = [
   { label: "Pregnancy guide", icon: FaHeartbeat, path: "/pregnancy-stage", color: "pink" },
   { label: "Nutrition plan", icon: FaAppleAlt, path: "/mother-nutrition", color: "emerald" },
   { label: "Appointments", icon: FaCalendarAlt, path: "/mother#appointments", color: "violet" },
-  { label: "Resources", icon: FaBook, path: "/resource", color: "sky" },
+  { label: "Resources", icon: FaBook, path: "/mother-resources", color: "sky" },
 ];
 
 const colors: Record<string, string> = {
