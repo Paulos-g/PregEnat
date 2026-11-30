@@ -1,8 +1,9 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { FaBell } from "react-icons/fa";
 import { useLocation } from "react-router-dom";
 import AOS from "aos";
 import "aos/dist/aos.css";
+import api from "../../lib/axios";
 import MotherDashNav from "../../../Dash-Component/MotherDashNav";
 import MotherWelcome from "../../../Dash-Component/MotherWelcome";
 import MotherCountdown from "../../../Dash-Component/MotherCountdown";
@@ -13,18 +14,35 @@ import {
 } from "../../../Dash-Component/MotherSummaryCards";
 import QuickActions from "../../../Dash-Component/QuickActions";
 
-const motherOverviewData = {
-  name: "Sarah",
-  greeting: "Good afternoon",
-  pregnancyWeek: 24,
-  trimester: 2,
-  dueDate: "February 12, 2027",
-  remainingDays: 86,
-  progress: 60,
+type MotherOverview = {
+  name: string;
+  pregnancyWeek: number;
+  dueDate: string;
 };
 
 function MotherPage() {
   const location = useLocation();
+  const [mother, setMother] = useState<MotherOverview | null>(null);
+  const [isLoading, setIsLoading] = useState(true);
+  const [errorMessage, setErrorMessage] = useState("");
+
+  useEffect(() => {
+    const fetchMother = async () => {
+      try {
+        const response = await api.get<MotherOverview>("/journey/mother");
+        setMother(response.data);
+      } catch (error) {
+        console.error("Error fetching mother's profile:", error);
+        setErrorMessage(
+          "We couldn't load your pregnancy information. Please sign in and try again.",
+        );
+      } finally {
+        setIsLoading(false);
+      }
+    };
+
+    fetchMother();
+  }, []);
 
   useEffect(() => {
     AOS.init({
@@ -36,7 +54,7 @@ function MotherPage() {
   }, []);
 
   useEffect(() => {
-    if (location.hash !== "#appointments") return;
+    if (location.hash !== "#appointments" || isLoading) return;
 
     const frame = window.requestAnimationFrame(() => {
       document
@@ -45,7 +63,51 @@ function MotherPage() {
     });
 
     return () => window.cancelAnimationFrame(frame);
-  }, [location.hash]);
+  }, [location.hash, isLoading]);
+
+  const today = new Date();
+  const greeting =
+    today.getHours() < 12
+      ? "Good morning"
+      : today.getHours() < 18
+        ? "Good afternoon"
+        : "Good evening";
+  const dueDate = mother ? new Date(mother.dueDate) : null;
+  const dueDateLabel =
+    dueDate && !Number.isNaN(dueDate.getTime())
+      ? dueDate.toLocaleDateString("en-US", {
+          month: "long",
+          day: "numeric",
+          year: "numeric",
+          timeZone: "UTC",
+        })
+      : "";
+  const todayUtc = Date.UTC(
+    today.getUTCFullYear(),
+    today.getUTCMonth(),
+    today.getUTCDate(),
+  );
+  const dueDateUtc = dueDate
+    ? Date.UTC(
+        dueDate.getUTCFullYear(),
+        dueDate.getUTCMonth(),
+        dueDate.getUTCDate(),
+      )
+    : todayUtc;
+  const remainingDays = Math.max(
+    0,
+    Math.ceil((dueDateUtc - todayUtc) / (24 * 60 * 60 * 1000)),
+  );
+  const trimester = mother
+    ? mother.pregnancyWeek <= 13
+      ? 1
+      : mother.pregnancyWeek <= 27
+        ? 2
+        : 3
+    : 1;
+  const progress = mother
+    ? Math.min(Math.round((mother.pregnancyWeek / 40) * 100), 100)
+    : 0;
 
   return (
     <div className="min-h-screen bg-[radial-gradient(circle_at_8%_8%,rgb(255_228_240/70%),transparent_28%),radial-gradient(circle_at_94%_14%,rgb(221_242_255/75%),transparent_32%),linear-gradient(180deg,#fffafd_0%,#f8fbff_100%)]">
@@ -66,38 +128,50 @@ function MotherPage() {
             </button>
           </div>
 
-          <MotherWelcome
-            name={motherOverviewData.name}
-            greeting={motherOverviewData.greeting}
-          >
-            <div
-              className="hidden size-24 shrink-0 place-items-center rounded-[28px] border border-pink-100 bg-white/80 text-5xl shadow-[0_12px_32px_rgba(238,67,137,0.10)] transition-all duration-700! ease-out! hover:-translate-y-1! hover:scale-105! hover:shadow-[0_18px_40px_rgba(238,67,137,0.14)] sm:grid"
-              role="img"
-              aria-label="Pregnancy"
+          {isLoading ? (
+            <p className="rounded-2xl bg-white/80 p-6 text-sm text-slate-600 shadow-sm">
+              Loading your pregnancy information...
+            </p>
+          ) : errorMessage ? (
+            <p
+              role="alert"
+              className="rounded-2xl border border-rose-100 bg-white/90 p-6 text-sm text-rose-700 shadow-sm"
             >
-              🌸
-            </div>
-          </MotherWelcome>
+              {errorMessage}
+            </p>
+          ) : mother ? (
+            <>
+              <MotherWelcome name={mother.name} greeting={greeting}>
+                <div
+                  className="hidden size-24 shrink-0 place-items-center rounded-[28px] border border-pink-100 bg-white/80 text-5xl shadow-[0_12px_32px_rgba(238,67,137,0.10)] transition-all duration-700! ease-out! hover:-translate-y-1! hover:scale-105! hover:shadow-[0_18px_40px_rgba(238,67,137,0.14)] sm:grid"
+                  role="img"
+                  aria-label="Pregnancy"
+                >
+                  🌸
+                </div>
+              </MotherWelcome>
 
-          <div className="mt-6 grid gap-5 md:grid-cols-2 ">
-            <MotherCountdown
-              week={motherOverviewData.pregnancyWeek}
-              trimester={motherOverviewData.trimester}
-              dueDate={motherOverviewData.dueDate}
-              remainingDays={motherOverviewData.remainingDays}
-              progress={motherOverviewData.progress}
-            />
-            <BabyDevelopmentCard />
-          </div>
+              <div className="mt-6 grid gap-5 md:grid-cols-2 ">
+                <MotherCountdown
+                  week={mother.pregnancyWeek}
+                  trimester={trimester}
+                  dueDate={dueDateLabel}
+                  remainingDays={remainingDays}
+                  progress={progress}
+                />
+                <BabyDevelopmentCard />
+              </div>
 
-          <div className="mt-5 grid gap-5 md:grid-cols-2">
-            <NutritionSummaryCard />
-            <UpcomingCheckupsCard />
-          </div>
+              <div className="mt-5 grid gap-5 md:grid-cols-2">
+                <NutritionSummaryCard />
+                <UpcomingCheckupsCard />
+              </div>
 
-          <div className="mt-8 pb-10">
-            <QuickActions />
-          </div>
+              <div className="mt-8 pb-10">
+                <QuickActions />
+              </div>
+            </>
+          ) : null}
         </div>
       </main>
     </div>

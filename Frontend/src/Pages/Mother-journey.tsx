@@ -29,3 +29,6 @@ function Mother() {
   );
 }
 export default Mother;
+// i was working on the mother logic and finished the weelky nutrition of the mother and
+//next step to send the nutrition through mothers email and finish the pregnancy, appointment and the resource pages
+// polishing every thing and deploying it \.
