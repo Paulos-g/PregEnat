@@ -1,6 +1,37 @@
 import Mother from "../Model/Mother-journey.js";
 import User from "../Model/User.js";
-import { getCurrentMotherNutrition } from "../Service/nutritionService.js";
+import {
+  calculateCurrentMotherWeek,
+  getCurrentMotherNutrition,
+} from "../Service/nutritionService.js";
+
+export const getMother = async (req, res) => {
+  try {
+    const mother = await Mother.findOne({ user: req.user.id }).populate(
+      "user",
+      "firstname",
+    );
+    if (!mother) {
+      return res.status(404).json({ message: "Mother profile not found." });
+    }
+
+    const pregnancyWeek = calculateCurrentMotherWeek(
+      mother.calculationMethod,
+      mother.originalDate,
+    );
+
+    return res.status(200).json({
+      name: mother.user.firstname,
+      pregnancyWeek,
+      dueDate: mother.estimatedDueDate,
+    });
+  } catch (error) {
+    console.error("Error getting mother's profile:", error);
+    return res.status(500).json({
+      message: "Failed to get mother's profile.",
+    });
+  }
+};
 
 export const getMotherNutrition = async (req, res) => {
   try {

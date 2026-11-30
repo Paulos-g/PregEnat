@@ -214,24 +214,17 @@ export const getCurrentWeeklyNutritionPlan = async (userId) => {
   };
 };
 
-export const getCurrentMotherNutrition = async (userId) => {
-  const mother = await Mother.findOne({ user: userId }).select(
-    "calculationMethod originalDate",
-  );
-  if (!mother) {
-    return null;
-  }
-
-  const originalDate = new Date(mother.originalDate);
+export const calculateCurrentMotherWeek = (calculationMethod, originalDate) => {
+  const startDate = new Date(originalDate);
   if (
-    Number.isNaN(originalDate.getTime()) ||
-    !["LMP", "CONCEPTION"].includes(mother.calculationMethod)
+    Number.isNaN(startDate.getTime()) ||
+    !["LMP", "CONCEPTION"].includes(calculationMethod)
   ) {
     throw new Error("The mother's pregnancy dates are invalid.");
   }
 
-  const pregnancyStartDate = new Date(originalDate);
-  if (mother.calculationMethod === "CONCEPTION") {
+  const pregnancyStartDate = new Date(startDate);
+  if (calculationMethod === "CONCEPTION") {
     pregnancyStartDate.setUTCDate(pregnancyStartDate.getUTCDate() - 14);
   }
 
@@ -250,7 +243,21 @@ export const getCurrentMotherNutrition = async (userId) => {
     0,
     Math.floor((todayUtc - pregnancyStartUtc) / (24 * 60 * 60 * 1000)),
   );
-  const motherWeek = Math.min(Math.floor(elapsedDays / 7) + 1, 40);
+  return Math.min(Math.floor(elapsedDays / 7) + 1, 40);
+};
+
+export const getCurrentMotherNutrition = async (userId) => {
+  const mother = await Mother.findOne({ user: userId }).select(
+    "calculationMethod originalDate",
+  );
+  if (!mother) {
+    return null;
+  }
+
+  const motherWeek = calculateCurrentMotherWeek(
+    mother.calculationMethod,
+    mother.originalDate,
+  );
 
   return {
     motherWeek,
