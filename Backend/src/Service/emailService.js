@@ -45,6 +45,57 @@ export const sendEmail = async ({ to, subject, html }) => {
   }
 };
 
+const escapeHtml = (value) =>
+  String(value).replace(/[&<>"']/g, (character) => {
+    const entities = {
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;",
+    };
+    return entities[character];
+  });
+
+const formatList = (items) =>
+  `<ul>${items.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ul>`;
+
+export const sendMotherNutritionEmail = async ({ to, motherName, guide }) => {
+  if (!guide || !guide.weeklyFocus) {
+    throw new Error("A mother's weekly nutrition guide is required.");
+  }
+
+  const greeting = motherName
+    ? `Dear ${escapeHtml(motherName)},`
+    : "Hello,";
+  const html = `
+    <h1>Your pregnancy nutrition guide for week ${guide.week}</h1>
+    <p>${greeting}</p>
+    <p><strong>This week's focus:</strong> ${escapeHtml(guide.weeklyFocus)}</p>
+    <h2>Key nutrients</h2>
+    ${formatList(guide.priorityNutrients)}
+    <h2>Foods to enjoy</h2>
+    ${formatList(guide.recommendedFoods)}
+    <h2>Foods to limit or avoid</h2>
+    ${formatList(guide.foodsToLimitOrAvoid)}
+    <h2>Sample meal</h2>
+    <p>${escapeHtml(guide.sampleMeal)}</p>
+    <h2>Hydration</h2>
+    <p>${escapeHtml(guide.hydration)}</p>
+    <h2>Supplement reminders</h2>
+    ${formatList(guide.supplementReminders)}
+    <p><strong>Tip:</strong> ${escapeHtml(guide.tip)}</p>
+    <p><em>Educational guidance only. Please review individual dietary needs
+    and supplements with a qualified healthcare professional.</em></p>
+  `;
+
+  return sendEmail({
+    to,
+    subject: `Your week ${guide.week} pregnancy nutrition guide`,
+    html,
+  });
+};
+
 export const testEmailConnection = async () => {
   try {
     await transporter.verify();

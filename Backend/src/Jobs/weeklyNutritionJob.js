@@ -1,5 +1,8 @@
 import cron from "node-cron";
-import { getNutritionPlan } from "../Service/nutritionService.js";
+import {
+  getNutritionPlan,
+  sendWeeklyMotherNutritionEmails,
+} from "../Service/nutritionService.js";
 
 export const Scheduler = () => {
   cron.schedule(
@@ -7,7 +10,14 @@ export const Scheduler = () => {
     async () => {
       console.log("Running weekly nutrition job...");
 
-      await getNutritionPlan();
+      try {
+        await Promise.all([
+          getNutritionPlan(),
+          sendWeeklyMotherNutritionEmails(),
+        ]);
+      } catch (error) {
+        console.error("Weekly nutrition job failed:", error);
+      }
     },
     {
       timezone: "Africa/Addis_Ababa", //explicitly configuring time zone for Ethiopia

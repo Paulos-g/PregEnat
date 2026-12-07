@@ -13,7 +13,10 @@ import foodAndNutrition, { disclaimer } from "../Data/foodAndNutrition.js";
 import { getNutritionForWeek } from "../Data/motherNutritionWeekly.js";
 import BabyCare from "../Model/Babycare-Model.js";
 import Mother from "../Model/Mother-journey.js";
-import { sendEmail } from "./emailService.js";
+import {
+  sendEmail,
+  sendMotherNutritionEmail,
+} from "./emailService.js";
 
 export const childDOb = async (userID) => {
   try {
@@ -276,4 +279,44 @@ export const getCurrentMotherNutrition = async (userId) => {
     motherWeek,
     weeklyGuide: getNutritionForWeek(motherWeek),
   };
+};
+
+export const sendWeeklyMotherNutritionEmails = async () => {
+  const mothers = await Mother.find().populate("user", "firstname email");
+
+  for (const mother of mothers) {
+    const recipient = mother.user;
+    if (!recipient?.email) {
+      console.warn(`No email address found for mother profile ${mother._id}.`);
+      continue;
+    }
+
+    try {
+      const pregnancyWeek = calculateCurrentMotherWeek(
+        mother.calculationMethod,
+        mother.originalDate,
+      );
+      const guide = getNutritionForWeek(pregnancyWeek);
+      if (!guide) {
+        console.warn(
+          `No nutrition guide found for pregnancy week ${pregnancyWeek}.`,
+        );
+        continue;
+      }
+
+      await sendMotherNutritionEmail({
+        to: recipient.email,
+        motherName: recipient.firstname,
+        guide,
+      });
+      console.log(
+        `Weekly pregnancy nutrition email sent to ${recipient.email}.`,
+      );
+    } catch (error) {
+      console.error(
+        `Failed to send weekly pregnancy nutrition email to ${recipient.email}:`,
+        error,
+      );
+    }
+  }
 };
