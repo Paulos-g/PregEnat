@@ -34,7 +34,8 @@ export const register = async (req, res) => {
 
     res.cookie("accesToken", accesToken, {
       httpOnly: true,
-      secure: process.env.NODE_ENV === "production",
+      sameSite: "none",
+      secure: true,
       maxAge: 24 * 60 * 60 * 1000,
     });
 
@@ -98,7 +99,8 @@ export const googleCallback = async (req, res) => {
 
     res.cookie("accesToken", accesToken, {
       httpOnly: true,
-      secure: process.env.NODE_ENV === "production",
+      sameSite: "none",
+      secure: true,
       maxAge: 24 * 60 * 60 * 1000,
     });
     if (!user.onboardingCompleted) {
@@ -146,7 +148,8 @@ export const getMe = async (req, res) => {
 export const logout = (req, res) => {
   res.clearCookie("accesToken", {
     httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
+    sameSite: "none",
+    secure: true,
     path: "/",
   });
   return res.status(200).json({ message: "Logged out successfully." });
@@ -236,7 +239,8 @@ export const googleLogin = async (req, res) => {
 
     res.cookie("accesToken", accesToken, {
       httpOnly: true,
-      secure: process.env.NODE_ENV === "production",
+      sameSite: "none",
+      secure: true,
       maxAge: 24 * 60 * 60 * 1000,
     });
     res.status(200).json({ message: "Logged in succesfully" });
@@ -273,7 +277,8 @@ export const LogIn = async (req, res) => {
 
     res.cookie("accesToken", accesToken, {
       httpOnly: true,
-      secure: process.env.NODE_ENV === "production",
+      sameSite: "none",
+      secure: true,
       maxAge: 24 * 60 * 60 * 1000,
     });
 
