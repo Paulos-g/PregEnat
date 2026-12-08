@@ -54,7 +54,7 @@ function Register() {
 
   const handleGoogleSingUp = (e: React.FormEvent) => {
     e.preventDefault();
-    window.location.href = "http://localhost:5000/api/auth/google";
+    window.location.href = "https://pregenat.onrender.com/api/auth/google";
   };
 
   return (
