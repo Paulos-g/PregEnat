@@ -19,9 +19,11 @@ try {
 // dotenv.config(); // to make the env key work here
 const app = express();
 
+const allowedOrigins = ["http://localhost:5173", "https://pregenat.vercel.app"];
+
 app.use(
   cors({
-    origin: "http://localhost:5173",
+    origin: allowedOrigins,
     credentials: true,
   }),
 ); // cors: because browser block request from another port by default and cors allows this port(domain).
