@@ -36,9 +36,7 @@ function Profile({
 
     const fetchUser = async () => {
       try {
-        const res = await fetch("http://localhost:5000/api/auth/me", {
-          credentials: "include",
-        });
+        const res = await api.get("/auth/me", {});
 
         if (!res.ok) {
           return;
@@ -76,10 +74,7 @@ function Profile({
   if (isLoading) {
     if (variant === "nav") {
       return (
-        <div
-          aria-label="Loading profile"
-          className="flex items-center gap-2"
-        >
+        <div aria-label="Loading profile" className="flex items-center gap-2">
           <div className="h-10 w-10 rounded-full bg-gray-200" />
           <div className="h-4 w-20 rounded bg-gray-200" />
         </div>
@@ -100,7 +95,9 @@ function Profile({
   if (!activeUser) return null;
 
   return (
-    <div className={variant === "nav" ? "relative" : "relative w-full max-w-sm"}>
+    <div
+      className={variant === "nav" ? "relative" : "relative w-full max-w-sm"}
+    >
       <button
         type="button"
         aria-expanded={isOpen}
@@ -140,8 +137,8 @@ function Profile({
             menuPlacement === "top"
               ? "absolute bottom-full left-0 z-50 mb-2 min-w-48 rounded-xl border border-slate-200 bg-white p-2 shadow-lg"
               : variant === "nav"
-              ? "relative z-50 mt-2 min-w-48 rounded-xl border border-slate-200 bg-white p-2 shadow-lg sm:absolute sm:right-0 sm:mt-2"
-              : "absolute right-0 z-50 mt-2 min-w-48 rounded-xl border border-slate-200 bg-white p-2 shadow-lg"
+                ? "relative z-50 mt-2 min-w-48 rounded-xl border border-slate-200 bg-white p-2 shadow-lg sm:absolute sm:right-0 sm:mt-2"
+                : "absolute right-0 z-50 mt-2 min-w-48 rounded-xl border border-slate-200 bg-white p-2 shadow-lg"
           }
         >
           <button
