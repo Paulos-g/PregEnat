@@ -36,7 +36,9 @@ function Profile({
 
     const fetchUser = async () => {
       try {
-        const res = await api.get("/auth/me", {});
+        const res = await fetch("https://pregenat.onrender.com/auth/me", {
+          credentials: "include",
+        });
 
         if (!res.ok) {
           return;
