@@ -104,16 +104,16 @@ export const googleCallback = async (req, res) => {
       maxAge: 24 * 60 * 60 * 1000,
     });
     if (!user.onboardingCompleted) {
-      return res.redirect("https://pregenat.onrender.com/journey");
+      return res.redirect("https://pregenat.vercel.app/journey");
     }
 
     if (user.journey === "child") {
-      return res.redirect("https://pregenat.onrender.com/baby-dash");
+      return res.redirect("https://pregenat.vercel.app/baby-dash");
     }
     if (user.journey === "mother") {
-      return res.redirect("https://pregenat.onrender.com/mother-dash");
+      return res.redirect("https://pregenat.vercel.app/mother-dash");
     }
-    return res.redirect("https://pregenat.onrender.com/journey");
+    return res.redirect("https://pregenat.vercel.app/journey");
   } catch (error) {
     console.error("Google callback error:", error);
 
