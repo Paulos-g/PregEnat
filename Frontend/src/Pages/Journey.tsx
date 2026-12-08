@@ -14,7 +14,7 @@ function Journey() {
     AOS.init({ duration: 1200, once: true });
   }, []);
 
-  const handleJourneySelect = async (journey: { id: string; path: string }) => {
+  const handleJourneySelect = async (journey: (typeof journeys)[number]) => {
     try {
       await api.patch("/auth/journey", { journey: journey.id });
       navigate(journey.path);
