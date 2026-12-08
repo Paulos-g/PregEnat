@@ -28,7 +28,7 @@ router.get(
   "/google/callback",
   passport.authenticate("google", {
     session: false,
-    failureRedirect: "http://localhost:5173/login",
+    failureRedirect: "https://pregenat.vercel.app/login",
   }),
 
   googleCallback,

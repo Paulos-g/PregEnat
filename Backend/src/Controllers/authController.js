@@ -60,7 +60,7 @@ passport.use(
     {
       clientID: process.env.GOOGLE_CLIENT_ID,
       clientSecret: process.env.GOOGLE_CLIENT_SECRETE,
-      callbackURL: "http://localhost:5000/api/auth/google/callback",
+      callbackURL: "https://pregenat.onrender.com/api/auth/google/callback",
     },
 
     async (accessToken, refreshToken, profile, done) => {
@@ -104,16 +104,16 @@ export const googleCallback = async (req, res) => {
       maxAge: 24 * 60 * 60 * 1000,
     });
     if (!user.onboardingCompleted) {
-      return res.redirect("http://localhost:5173/journey");
+      return res.redirect("https://pregenat.onrender.com/journey");
     }
 
     if (user.journey === "child") {
-      return res.redirect("http://localhost:5173/baby-dash");
+      return res.redirect("https://pregenat.onrender.com/baby-dash");
     }
     if (user.journey === "mother") {
-      return res.redirect("http://localhost:5173/mother-dash");
+      return res.redirect("https://pregenat.onrender.com/mother-dash");
     }
-    return res.redirect("http://localhost:5173/journey");
+    return res.redirect("https://pregenat.onrender.com/journey");
   } catch (error) {
     console.error("Google callback error:", error);
 
