@@ -60,7 +60,7 @@ passport.use(
     {
       clientID: process.env.GOOGLE_CLIENT_ID,
       clientSecret: process.env.GOOGLE_CLIENT_SECRETE,
-      callbackURL: "https://pregenat.onrender.com/api/auth/google/callback",
+      callbackURL: "https://pregenat.onrender.com/api/auth/google",
     },
 
     async (accessToken, refreshToken, profile, done) => {
